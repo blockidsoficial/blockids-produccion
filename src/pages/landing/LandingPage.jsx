@@ -1,4 +1,4 @@
-﻿import React from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import styles from './LandingPage.css';
@@ -95,8 +95,66 @@ const rutaDashboard = (rol) => {
     }
 };
 
+const DIAPOSITIVAS_HERO = [
+    {
+        inicio: '¡Crea, programa',
+        resaltado: 'y sueña en grande!',
+        bloques: [
+            { tipo: 'Evento', texto: 'al presionar', detalle: 'bandera verde' },
+            { tipo: 'Movimiento', texto: 'mover', detalle: '10 pasos' },
+            { tipo: 'Apariencia', texto: 'decir', detalle: '¡Tú puedes!' },
+            { tipo: 'Control', texto: 'por siempre', detalle: '↻' },
+        ],
+    },
+    {
+        inicio: 'Cada idea puede',
+        resaltado: 'convertirse en algo increíble.',
+        bloques: [
+            { tipo: 'Evento', texto: 'al presionar', detalle: 'tecla espacio' },
+            { tipo: 'Apariencia', texto: 'decir', detalle: '¡Tengo una idea!' },
+            { tipo: 'Movimiento', texto: 'girar', detalle: '15 grados' },
+            { tipo: 'Control', texto: 'repetir', detalle: '10 veces' },
+        ],
+    },
+    {
+        inicio: 'El futuro comienza',
+        resaltado: 'con tu imaginación.',
+        bloques: [
+            { tipo: 'Evento', texto: 'al hacer clic', detalle: 'en este objeto' },
+            { tipo: 'Movimiento', texto: 'ir a', detalle: 'posición inicial' },
+            { tipo: 'Apariencia', texto: 'pensar', detalle: '¡Puedo lograrlo!' },
+            { tipo: 'Control', texto: 'esperar', detalle: '1 segundo' },
+        ],
+    },
+    {
+        inicio: 'Aprende jugando,',
+        resaltado: '¡crea sin límites!',
+        bloques: [
+            { tipo: 'Evento', texto: 'cuando', detalle: 'comience el juego' },
+            { tipo: 'Movimiento', texto: 'deslizar', detalle: 'a una nueva idea' },
+            { tipo: 'Apariencia', texto: 'mostrar', detalle: 'tu creatividad' },
+            { tipo: 'Control', texto: 'por siempre', detalle: 'seguir creando ↻' },
+        ],
+    },
+];
+
 const LandingPage = ({ session, rolPerfil }) => {
     useDocumentTitle('Inicio');
+    const [diapositivaActual, setDiapositivaActual] = useState(0);
+
+    useEffect(() => {
+        const intervalo = window.setInterval(() => {
+            setDiapositivaActual((actual) => (actual + 1) % DIAPOSITIVAS_HERO.length);
+        }, 5000);
+
+        return () => window.clearInterval(intervalo);
+    }, []);
+
+    const cambiarDiapositiva = (direccion) => {
+        setDiapositivaActual((actual) =>
+            (actual + direccion + DIAPOSITIVAS_HERO.length) % DIAPOSITIVAS_HERO.length
+        );
+    };
 
     const urlDashboard = session ? rutaDashboard(rolPerfil) : '/registro';
 
@@ -113,34 +171,81 @@ const LandingPage = ({ session, rolPerfil }) => {
                 style={{ backgroundImage: `url(${fondoNubes})` }}
             >
                 {/* Elementos decorativos flotantes */}
-                <img src={bloqueAzul}  className={`${styles.deco} ${styles.decoB1}`} alt="" aria-hidden="true" />
+                <img src={bloqueAzul} className={`${styles.deco} ${styles.decoB1}`} alt="" aria-hidden="true" />
                 <img src={bloqueVerde} className={`${styles.deco} ${styles.decoB2}`} alt="" aria-hidden="true" />
                 <img src={bloqueAmari} className={`${styles.deco} ${styles.decoB3}`} alt="" aria-hidden="true" />
-                <img src={bloqueRojo}  className={`${styles.deco} ${styles.decoB4}`} alt="" aria-hidden="true" />
-                <img src={estrellaAm}  className={`${styles.deco} ${styles.decoS1}`} alt="" aria-hidden="true" />
-                <img src={estrellaAm}  className={`${styles.deco} ${styles.decoS2}`} alt="" aria-hidden="true" />
+                <img src={bloqueRojo} className={`${styles.deco} ${styles.decoB4}`} alt="" aria-hidden="true" />
+                <img src={estrellaAm} className={`${styles.deco} ${styles.decoS1}`} alt="" aria-hidden="true" />
+                <img src={estrellaAm} className={`${styles.deco} ${styles.decoS2}`} alt="" aria-hidden="true" />
 
                 <div className={styles.heroContent}>
                     <div className={styles.heroLeft}>
-                        {/* <div className={styles.heroBadges}>
-                            <span className={styles.badge}>Para niños de primaria</span>
-                            <span className={styles.badgeYellow}>Pequeños códigos, grandes ideas</span>
-                        </div> */}
-                        <h1 className={styles.heroTitle}>
-                            Aprende a{' '}
-                            <span className={styles.heroAzul}>programar</span>{' '}
-                            <span className={styles.heroVerde}>jugando</span>
-                        </h1>
-                        <p className={styles.heroDesc}>
-                            En Blockids enseñamos lógica y programación a niños de forma divertida con bloques y tecnología interactiva.
-                        </p>
+                        <div className={styles.heroCarousel}>
+                            <div className={styles.heroCarouselEtiqueta}>
+                                <span className={styles.heroCarouselPunto} />
+                                APRENDE PROGRAMANDO
+                            </div>
+
+                            <div className={styles.heroSlide} key={diapositivaActual}>
+                                <div className={styles.scratchBlocks} aria-label="Ejemplo de bloques de programación">
+                                    {DIAPOSITIVAS_HERO[diapositivaActual].bloques.map((bloque, indice) => (
+                                        <div
+                                            key={`${diapositivaActual}-${indice}`}
+                                            className={`${styles.scratchBlock} ${styles[`scratch${bloque.tipo}`]}`}
+                                            style={{ animationDelay: `${indice * 100}ms` }}
+                                        >
+                                            <span>{bloque.texto}</span>
+                                            <strong>{bloque.detalle}</strong>
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <div className={styles.heroFrase}>
+                                    <span className={styles.heroFraseMini}>BLOCKIDS TE INSPIRA</span>
+                                    <h1>
+                                        {DIAPOSITIVAS_HERO[diapositivaActual].inicio}{' '}
+                                        <span>{DIAPOSITIVAS_HERO[diapositivaActual].resaltado}</span>
+                                    </h1>
+                                    <p>Imagina, experimenta y convierte tus ideas en proyectos increíbles.</p>
+                                </div>
+                            </div>
+
+                            <div className={styles.heroCarouselControles}>
+                                <button
+                                    type="button"
+                                    className={styles.heroFlecha}
+                                    onClick={() => cambiarDiapositiva(-1)}
+                                    aria-label="Ver diapositiva anterior"
+                                >
+                                    ‹
+                                </button>
+                                <div className={styles.heroIndicadores} aria-label="Seleccionar diapositiva">
+                                    {DIAPOSITIVAS_HERO.map((diapositiva, indice) => (
+                                        <button
+                                            key={diapositiva.inicio}
+                                            type="button"
+                                            className={`${styles.heroIndicador} ${indice === diapositivaActual ? styles.heroIndicadorActivo : ''}`}
+                                            onClick={() => setDiapositivaActual(indice)}
+                                            aria-label={`Ir a la diapositiva ${indice + 1}`}
+                                            aria-current={indice === diapositivaActual ? 'true' : undefined}
+                                        />
+                                    ))}
+                                </div>
+                                <button
+                                    type="button"
+                                    className={styles.heroFlecha}
+                                    onClick={() => cambiarDiapositiva(1)}
+                                    aria-label="Ver siguiente diapositiva"
+                                >
+                                    ›
+                                </button>
+                            </div>
+                        </div>
+
                         <div className={styles.heroButtons}>
                             <Link to={urlDashboard} className={styles.btnPrimario}>
-                                {session ? 'Ir a mi panel →' : 'Comenzar ahora →'}
+                                {session ? 'Ir a mi panel →' : '¡Comienza a crear! →'}
                             </Link>
-                            {/* <a href={urlDashboard} className={styles.btnSecundario}>
-                                Ver mas
-                            </a> */}
                         </div>
                     </div>
 
