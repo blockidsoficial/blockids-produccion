@@ -43,11 +43,12 @@ const mensajesDiarios = [
 ];
 
 // ============================================
-// FUNCIONES DE ACTIVIDAD DEL USUARIO
+// FECHAS Y REGISTRO DE ACTIVIDAD
 // ============================================
 
 const obtenerFechaActual = () => {
     const fecha = new Date();
+
     const anio = fecha.getFullYear();
     const mes = String(fecha.getMonth() + 1).padStart(2, '0');
     const dia = String(fecha.getDate()).padStart(2, '0');
@@ -56,7 +57,7 @@ const obtenerFechaActual = () => {
 };
 
 const calcularDias = (fechaAnterior, fechaActual) => {
-    if (!fechaAnterior) return null;
+    if (!fechaAnterior || !fechaActual) return null;
 
     const anterior = new Date(`${fechaAnterior}T12:00:00`);
     const actual = new Date(`${fechaActual}T12:00:00`);
@@ -66,6 +67,7 @@ const calcularDias = (fechaAnterior, fechaActual) => {
     );
 };
 
+// Cada usuario tendrá su propio registro local
 const obtenerClaveUsuario = (usuario) => {
     return `blockids_actividad_${encodeURIComponent(
         usuario.trim().toLowerCase()
@@ -73,7 +75,7 @@ const obtenerClaveUsuario = (usuario) => {
 };
 
 const obtenerActividad = (usuario) => {
-    if (!usuario.trim()) return null;
+    if (!usuario || !usuario.trim()) return null;
 
     try {
         const datos = localStorage.getItem(obtenerClaveUsuario(usuario));
@@ -84,32 +86,28 @@ const obtenerActividad = (usuario) => {
 };
 
 // ============================================
-// MENSAJE DE BIENVENIDA PERSONALIZADO
+// MENSAJES SEGÚN LA ACTIVIDAD DEL USUARIO
 // ============================================
 
 const obtenerMensajeBienvenida = (usuario) => {
-    const diaSemana = new Date().getDay();
+    const diaSemana = (new Date().getDay() + 6) % 7;
     const mensajeDiario = mensajesDiarios[diaSemana];
 
-    const mensajePredeterminado = {
-        titulo: '¡Bienvenido a BLOCKIDS!',
-        texto: mensajeDiario.texto,
-        etiqueta: 'MOTIVACIÓN DEL DÍA'
-    };
-
+    // Mensaje predeterminado
     if (!usuario.trim()) {
         return {
-            ...mensajePredeterminado,
-            titulo: mensajeDiario.titulo
+            titulo: mensajeDiario.titulo,
+            texto: mensajeDiario.texto
         };
     }
 
     const actividad = obtenerActividad(usuario);
 
+    // Primera vez que escribe su usuario
     if (!actividad) {
         return {
-            ...mensajePredeterminado,
-            titulo: '¡Qué bueno tenerte por aquí!'
+            titulo: '¡Bienvenido a BLOCKIDS!',
+            texto: 'Tu aventura de aprendizaje comienza hoy. ¡Prepárate para descubrir cosas increíbles!'
         };
     }
 
@@ -120,8 +118,7 @@ const obtenerMensajeBienvenida = (usuario) => {
     if (diasAusente >= 30) {
         return {
             titulo: '¡Cuánto tiempo sin verte!',
-            texto: 'Ha pasado un tiempo, pero nunca es tarde para continuar aprendiendo. ¡Bienvenido nuevamente!',
-            etiqueta: 'NOS ALEGRA TU REGRESO'
+            texto: 'Ha pasado un tiempo, pero nunca es tarde para continuar aprendiendo. ¡Nos alegra tenerte nuevamente!'
         };
     }
 
@@ -129,65 +126,61 @@ const obtenerMensajeBienvenida = (usuario) => {
     if (diasAusente >= 7) {
         return {
             titulo: '¡Te extrañábamos!',
-            texto: 'Hay nuevas aventuras y conocimientos esperándote. ¡Qué bueno tenerte de vuelta!',
-            etiqueta: 'BIENVENIDO NUEVAMENTE'
+            texto: 'Hay nuevas aventuras y conocimientos esperándote. ¡Qué bueno tenerte de vuelta!'
         };
     }
 
-    // Calculamos la racha que tendrá si inicia sesión hoy
-    let rachaActual = actividad.racha || 1;
+    // Calcular la posible racha de hoy
+    let racha = actividad.racha || 1;
 
     if (diasAusente === 1) {
-        rachaActual++;
+        racha++;
     } else if (diasAusente > 1) {
-        rachaActual = 1;
+        racha = 1;
     }
 
-    // Reconocimientos por constancia
+    // Reconocimientos por días consecutivos
     const reconocimientos = {
         3: {
             titulo: '¡Tres días aprendiendo!',
-            texto: 'Tu constancia comienza a dar frutos. ¡Sigue avanzando!',
-            etiqueta: '3 DÍAS DE ACTIVIDAD'
+            texto: 'Tu constancia comienza a dar frutos. ¡Sigue avanzando!'
         },
         7: {
             titulo: '¡Una semana de aprendizaje!',
-            texto: '¡Excelente trabajo! Una semana de esfuerzo merece celebrarse.',
-            etiqueta: '7 DÍAS DE ACTIVIDAD'
+            texto: '¡Excelente trabajo! Una semana de esfuerzo merece celebrarse.'
         },
         15: {
             titulo: '¡Quince días de constancia!',
-            texto: 'Tu dedicación es admirable. ¡Continúa descubriendo cosas nuevas!',
-            etiqueta: '15 DÍAS DE ACTIVIDAD'
+            texto: 'Tu dedicación es admirable. ¡Continúa descubriendo cosas nuevas!'
         },
         30: {
             titulo: '¡Un mes aprendiendo!',
-            texto: '¡Increíble! Has mantenido tu compromiso durante un mes. ¡Sigue así!',
-            etiqueta: '30 DÍAS DE ACTIVIDAD'
+            texto: '¡Increíble! Has mantenido tu compromiso durante un mes. ¡Sigue así!'
         }
     };
 
-    if (diasAusente === 1 && reconocimientos[rachaActual]) {
-        return reconocimientos[rachaActual];
+    // Mostrar reconocimiento al alcanzar una nueva racha
+    if (diasAusente === 1 && reconocimientos[racha]) {
+        return reconocimientos[racha];
     }
 
+    // Si ya inició sesión hoy
     if (diasAusente === 0) {
         return {
             titulo: '¡Qué bueno verte de nuevo!',
-            texto: 'Cada momento es una oportunidad para descubrir y aprender algo nuevo.',
-            etiqueta: 'SIGUE APRENDIENDO'
+            texto: 'Cada momento es una oportunidad para descubrir y aprender algo nuevo.'
         };
     }
 
+    // Mensaje motivacional del día
     return {
         titulo: mensajeDiario.titulo,
-        texto: mensajeDiario.texto,
-        etiqueta: 'TU MOTIVACIÓN DEL DÍA'
+        texto: mensajeDiario.texto
     };
 };
 
 // ============================================
-// REGISTRAR INICIO DE SESIÓN EXITOSO
+// GUARDAR ACTIVIDAD DESPUÉS DEL LOGIN
 // ============================================
 
 const registrarInicioSesion = (usuario) => {
@@ -198,17 +191,29 @@ const registrarInicioSesion = (usuario) => {
         const anterior = obtenerActividad(usuario);
 
         let racha = 1;
-        let total = 1;
+        let totalDiasActivos = 1;
 
         if (anterior) {
-            const diferencia = calcularDias(anterior.ultimoInicio, hoy);
+            const diferencia = calcularDias(
+                anterior.ultimoInicio,
+                hoy
+            );
 
-            total = (anterior.totalInicios || 0) + 1;
+            totalDiasActivos = anterior.totalDiasActivos || 1;
 
             if (diferencia === 0) {
+                // No aumentar la racha ni los días activos
+                // si inicia sesión varias veces el mismo día.
                 racha = anterior.racha || 1;
+
             } else if (diferencia === 1) {
                 racha = (anterior.racha || 0) + 1;
+                totalDiasActivos++;
+
+            } else {
+                // Si deja pasar días, la racha vuelve a comenzar.
+                racha = 1;
+                totalDiasActivos++;
             }
         }
 
@@ -216,13 +221,19 @@ const registrarInicioSesion = (usuario) => {
             primerInicio: anterior?.primerInicio || hoy,
             ultimoInicio: hoy,
             racha: racha,
-            totalInicios: total
+            totalDiasActivos: totalDiasActivos
         };
 
-        localStorage.setItem(clave, JSON.stringify(nuevoRegistro));
+        localStorage.setItem(
+            clave,
+            JSON.stringify(nuevoRegistro)
+        );
 
     } catch (error) {
-        console.warn('No se pudo guardar la actividad local:', error);
+        console.warn(
+            'No se pudo guardar la actividad local:',
+            error
+        );
     }
 };
 
@@ -239,17 +250,20 @@ const Login = ({ mensajeSistema }) => {
 
     const history = useHistory();
 
-    // Mensaje que cambia según el usuario y el día
+    // Mensaje dinámico según el usuario y el día
     const mensajeBienvenida = obtenerMensajeBienvenida(username);
 
     const handleLogin = async (e) => {
         e.preventDefault();
+
         setLoading(true);
         setError('');
 
         try {
             const entrada = username.trim();
 
+            // Profesores y administradores entran con correo.
+            // Alumnos utilizan su usuario habitual.
             const correo = entrada.includes('@')
                 ? entrada.toLowerCase()
                 : `${entrada.replace(/\s+/g, '-').toLowerCase()}@blockids.com`;
@@ -261,7 +275,9 @@ const Login = ({ mensajeSistema }) => {
 
             if (authError) throw authError;
 
-            const { data: { user } } = await supabase.auth.getUser();
+            const {
+                data: { user }
+            } = await supabase.auth.getUser();
 
             const { data: perfil } = await supabase
                 .from('perfiles')
@@ -272,31 +288,41 @@ const Login = ({ mensajeSistema }) => {
             // Bloqueo de cuenta desactivada
             if (perfil?.activo === false) {
                 await supabase.auth.signOut();
-                setError('Tu cuenta ha sido desactivada. Contacta al administrador de tu escuela.');
+
+                setError(
+                    'Tu cuenta ha sido desactivada. Contacta al administrador de tu escuela.'
+                );
+
                 return;
             }
 
-            // Guardar actividad únicamente después de un inicio exitoso
+            // Registrar actividad después de autenticar correctamente
             registrarInicioSesion(entrada);
 
             const rol = perfil?.rol;
 
             if (rol === 'superadmin' || rol === 'admin_escuela') {
                 history.push('/admin');
+
             } else if (rol === 'profesor') {
                 history.push('/profesor');
+
             } else if (rol === 'alumno') {
                 history.push('/alumno');
+
             } else {
                 history.push('/');
             }
 
         } catch (err) {
             if (err.message.includes('Invalid login credentials')) {
-                setError('Usuario o contraseña incorrectos. ¡Vuelve a intentarlo!');
+                setError(
+                    'Usuario o contraseña incorrectos. ¡Vuelve a intentarlo!'
+                );
             } else {
                 setError(err.message);
             }
+
         } finally {
             setLoading(false);
         }
@@ -305,6 +331,7 @@ const Login = ({ mensajeSistema }) => {
     return (
         <div className={styles.splitScreen}>
 
+            {/* COLUMNA IZQUIERDA */}
             <div className={styles.leftColumn}>
 
                 <img
@@ -321,12 +348,9 @@ const Login = ({ mensajeSistema }) => {
                     {mensajeBienvenida.texto}
                 </p>
 
-                <span className={styles.welcomeBadge}>
-                    ✨ {mensajeBienvenida.etiqueta}
-                </span>
-
             </div>
 
+            {/* COLUMNA DERECHA */}
             <div className={styles.rightColumn}>
 
                 <img
@@ -348,7 +372,11 @@ const Login = ({ mensajeSistema }) => {
                 <form onSubmit={handleLogin} className={styles.form}>
 
                     <div className={styles.fieldGroup}>
-                        <label className={styles.label} htmlFor="login-username">
+
+                        <label
+                            className={styles.label}
+                            htmlFor="login-username"
+                        >
                             Usuario
                         </label>
 
@@ -362,14 +390,20 @@ const Login = ({ mensajeSistema }) => {
                             onChange={(e) => setUsername(e.target.value)}
                             className={styles.input}
                         />
+
                     </div>
 
                     <div className={styles.fieldGroup}>
-                        <label className={styles.label} htmlFor="login-password">
+
+                        <label
+                            className={styles.label}
+                            htmlFor="login-password"
+                        >
                             Contraseña
                         </label>
 
                         <div className={styles.passwordWrapper}>
+
                             <input
                                 id="login-password"
                                 type={showPassword ? 'text' : 'password'}
@@ -385,11 +419,17 @@ const Login = ({ mensajeSistema }) => {
                                 type="button"
                                 className={styles.eyeButton}
                                 onClick={() => setShowPassword(!showPassword)}
-                                aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+                                aria-label={
+                                    showPassword
+                                        ? 'Ocultar contraseña'
+                                        : 'Mostrar contraseña'
+                                }
                             >
                                 <IconoOjo visible={showPassword} />
                             </button>
+
                         </div>
+
                     </div>
 
                     <button
@@ -418,11 +458,19 @@ const Login = ({ mensajeSistema }) => {
                     </p>
 
                     <p className={styles.footerLegal}>
-                        <Link to="/terminos-y-condiciones" className={styles.linkMuted}>
+                        <Link
+                            to="/terminos-y-condiciones"
+                            className={styles.linkMuted}
+                        >
                             Términos y Condiciones
                         </Link>
+
                         {' | '}
-                        <Link to="/aviso-de-privacidad" className={styles.linkMuted}>
+
+                        <Link
+                            to="/aviso-de-privacidad"
+                            className={styles.linkMuted}
+                        >
                             Aviso de Privacidad
                         </Link>
                     </p>
@@ -432,9 +480,11 @@ const Login = ({ mensajeSistema }) => {
                     </p>
 
                 </div>
+
             </div>
         </div>
     );
 };
 
 export default Login;
+
