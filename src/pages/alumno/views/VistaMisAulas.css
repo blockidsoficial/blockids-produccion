@@ -1,4 +1,7 @@
-﻿
+﻿ 
+
+
+
 /* ============================================================
    BLOCKIDS — Alumno / VistaMisAulas
    Estilos originales + evaluaciones de profesores
@@ -844,3 +847,120 @@
         transition: none;
     }
 }
+
+/* ============================================================
+   ASISTENCIA DEL ALUMNO
+============================================================ */
+
+.headerAcciones {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btnActualizarAsistencia {
+    padding: 10px 14px;
+    border: 1.5px solid var(--color-azul-claro);
+    border-radius: var(--radio-md);
+    background: var(--color-azul-bg);
+    color: var(--color-azul-fuerte);
+    font-size: .82rem;
+    font-weight: 700;
+    font-family: var(--font-principal);
+    cursor: pointer;
+}
+
+.btnActualizarAsistencia:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.errorAsistencia {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border: 1px solid #e53e3e;
+    border-radius: var(--radio-md);
+    background: #fff0f0;
+    color: #c53030;
+    font-size: .83rem;
+    font-family: var(--font-principal);
+}
+
+.asistenciaAlumno {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 10px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-md);
+    background: var(--color-fondo-suave, #f8fafc);
+}
+
+.asistenciaAlumnoEstado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.asistenciaAlumnoTitulo {
+    color: var(--color-texto-oscuro);
+    font-size: .78rem;
+    font-weight: 800;
+    font-family: var(--font-principal);
+}
+
+.asistenciaRegistrada,
+.asistenciaAbierta,
+.asistenciaCerrada {
+    font-size: .72rem;
+    font-weight: 800;
+    font-family: var(--font-principal);
+}
+
+.asistenciaRegistrada {
+    color: #16834a;
+}
+
+.asistenciaAbierta {
+    color: #a66a00;
+}
+
+.asistenciaCerrada {
+    color: var(--color-texto-muted);
+}
+
+.btnRegistrarAsistencia {
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: var(--radio-md);
+    background: var(--color-verde-primario);
+    color: var(--color-blanco);
+    font-size: .8rem;
+    font-weight: 800;
+    font-family: var(--font-principal);
+    cursor: pointer;
+    transition: background .2s, opacity .2s;
+}
+
+.btnRegistrarAsistencia:hover:not(:disabled) {
+    background: var(--color-verde-hover);
+}
+
+.btnRegistrarAsistencia:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.mensajeAsistencia {
+    margin: 0;
+    color: var(--color-texto-muted);
+    font-size: .74rem;
+    line-height: 1.4;
+    font-family: var(--font-principal);
+}
+

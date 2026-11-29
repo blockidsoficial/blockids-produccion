@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { supabase } from '../../../config/supabaseClient';
 import styles from './VistaMisAulas.css';
@@ -82,6 +82,134 @@ const VistaMisAulas = ({
     const [guardandoEvaluacion, setGuardandoEvaluacion] = useState(false);
     const [errorEvaluacion, setErrorEvaluacion] = useState('');
     const [exitoEvaluacion, setExitoEvaluacion] = useState('');
+
+    // ── Asistencia del alumno ──────────────────────────────────
+    const [sesionesActivas, setSesionesActivas] = useState({});
+    const [asistenciasPropias, setAsistenciasPropias] = useState({});
+    const [cargandoAsistencia, setCargandoAsistencia] = useState(false);
+    const [registrandoAsistencia, setRegistrandoAsistencia] = useState({});
+    const [mensajeAsistencia, setMensajeAsistencia] = useState({});
+    const [errorAsistencia, setErrorAsistencia] = useState('');
+
+    const cargarAsistencia = async () => {
+        if (!userId || misAulas.length === 0) {
+            setSesionesActivas({});
+            setAsistenciasPropias({});
+            return;
+        }
+
+        setCargandoAsistencia(true);
+        setErrorAsistencia('');
+
+        try {
+            const idsAulas = misAulas.map((aula) => aula.id);
+
+            const { data: sesiones, error: sesionesError } = await supabase
+                .from('sesiones_asistencia')
+                .select('id, aula_id, fecha, hora_apertura')
+                .in('aula_id', idsAulas)
+                .eq('activa', true);
+
+            if (sesionesError) throw sesionesError;
+
+            const sesionesPorAula = {};
+            (sesiones || []).forEach((sesion) => {
+                sesionesPorAula[sesion.aula_id] = sesion;
+            });
+            setSesionesActivas(sesionesPorAula);
+
+            const idsSesiones = (sesiones || []).map((sesion) => sesion.id);
+
+            if (idsSesiones.length === 0) {
+                setAsistenciasPropias({});
+                return;
+            }
+
+            const { data: registros, error: registrosError } = await supabase
+                .from('asistencias')
+                .select('id, sesion_id, hora_registro')
+                .eq('alumno_id', userId)
+                .in('sesion_id', idsSesiones);
+
+            if (registrosError) throw registrosError;
+
+            const registrosPorSesion = {};
+            (registros || []).forEach((registro) => {
+                registrosPorSesion[registro.sesion_id] = registro;
+            });
+            setAsistenciasPropias(registrosPorSesion);
+        } catch (err) {
+            console.error('Error consultando asistencia:', err);
+            setErrorAsistencia(
+                'No se pudo consultar la asistencia. Intenta actualizar o verifica los permisos de Supabase.'
+            );
+        } finally {
+            setCargandoAsistencia(false);
+        }
+    };
+
+    useEffect(() => {
+        cargarAsistencia();
+        // Se actualiza al entrar a Mis Aulas o cuando cambia la lista de aulas.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [userId, misAulas]);
+
+    const registrarAsistencia = async (aula) => {
+        const sesion = sesionesActivas[aula.id];
+        if (!sesion || !userId || registrandoAsistencia[aula.id]) return;
+
+        setRegistrandoAsistencia((actual) => ({
+            ...actual,
+            [aula.id]: true
+        }));
+        setMensajeAsistencia((actual) => ({ ...actual, [aula.id]: '' }));
+        setErrorAsistencia('');
+
+        try {
+            const { data, error: insertError } = await supabase
+                .from('asistencias')
+                .insert({
+                    sesion_id: sesion.id,
+                    aula_id: aula.id,
+                    alumno_id: userId,
+                    estado: 'presente'
+                })
+                .select('id, sesion_id, hora_registro')
+                .single();
+
+            if (insertError) {
+                if (insertError.code === '23505') {
+                    setMensajeAsistencia((actual) => ({
+                        ...actual,
+                        [aula.id]: 'Tu asistencia ya estaba registrada.'
+                    }));
+                    await cargarAsistencia();
+                    return;
+                }
+                throw insertError;
+            }
+
+            setAsistenciasPropias((actual) => ({
+                ...actual,
+                [sesion.id]: data
+            }));
+            setMensajeAsistencia((actual) => ({
+                ...actual,
+                [aula.id]: '¡Asistencia registrada correctamente!'
+            }));
+        } catch (err) {
+            console.error('Error registrando asistencia:', err);
+            setMensajeAsistencia((actual) => ({
+                ...actual,
+                [aula.id]: 'No se pudo registrar. Actualiza la lista e inténtalo de nuevo.'
+            }));
+        } finally {
+            setRegistrandoAsistencia((actual) => ({
+                ...actual,
+                [aula.id]: false
+            }));
+        }
+    };
 
     const abrirModal = () => {
         setCodigo('');
@@ -649,10 +777,26 @@ const VistaMisAulas = ({
 
             <div className={styles.headerRow}>
                 <h2 className={styles.pageTitle}>Mis Aulas</h2>
-                <button className={styles.btnNuevo} onClick={abrirModal}>
-                    + Unirse a una Aula
-                </button>
+                <div className={styles.headerAcciones}>
+                    <button
+                        type="button"
+                        className={styles.btnActualizarAsistencia}
+                        onClick={cargarAsistencia}
+                        disabled={cargandoAsistencia}
+                    >
+                        {cargandoAsistencia ? 'Actualizando...' : '↻ Actualizar asistencia'}
+                    </button>
+                    <button className={styles.btnNuevo} onClick={abrirModal}>
+                        + Unirse a una Aula
+                    </button>
+                </div>
             </div>
+
+            {errorAsistencia && (
+                <p className={styles.errorAsistencia} role="alert">
+                    {errorAsistencia}
+                </p>
+            )}
 
             <div className={styles.aulasGrid}>
                 {misAulas.map((aula) => (
@@ -675,6 +819,54 @@ const VistaMisAulas = ({
                         </div>
 
                         <div className={styles.aulaAcciones}>
+                            <div className={styles.asistenciaAlumno}>
+                                <div className={styles.asistenciaAlumnoEstado}>
+                                    <span className={styles.asistenciaAlumnoTitulo}>
+                                        Asistencia
+                                    </span>
+                                    {sesionesActivas[aula.id] ? (
+                                        asistenciasPropias[sesionesActivas[aula.id].id] ? (
+                                            <span className={styles.asistenciaRegistrada}>
+                                                ✓ Registrada
+                                            </span>
+                                        ) : (
+                                            <span className={styles.asistenciaAbierta}>
+                                                Lista abierta
+                                            </span>
+                                        )
+                                    ) : (
+                                        <span className={styles.asistenciaCerrada}>
+                                            Lista cerrada
+                                        </span>
+                                    )}
+                                </div>
+
+                                {sesionesActivas[aula.id] && (
+                                    <button
+                                        type="button"
+                                        className={styles.btnRegistrarAsistencia}
+                                        onClick={() => registrarAsistencia(aula)}
+                                        disabled={
+                                            !!asistenciasPropias[sesionesActivas[aula.id].id] ||
+                                            !!registrandoAsistencia[aula.id] ||
+                                            cargandoAsistencia
+                                        }
+                                    >
+                                        {registrandoAsistencia[aula.id]
+                                            ? 'Registrando...'
+                                            : asistenciasPropias[sesionesActivas[aula.id].id]
+                                                ? 'Asistencia registrada'
+                                                : '✓ Registrar asistencia'}
+                                    </button>
+                                )}
+
+                                {mensajeAsistencia[aula.id] && (
+                                    <p className={styles.mensajeAsistencia}>
+                                        {mensajeAsistencia[aula.id]}
+                                    </p>
+                                )}
+                            </div>
+
                             <button
                                 type="button"
                                 className={styles.btnVerAula}
