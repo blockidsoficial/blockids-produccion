@@ -1,4 +1,6 @@
-/* ── Lista de aulas ───────────────────────────────────────────────────────── */
+
+/* ── Lista de aulas ───────────────────────────────────────── */
+
 .aulasList {
     display: flex;
     flex-direction: column;
@@ -82,11 +84,13 @@
     font-family: var(--font-principal);
 }
 
-/* ── Botones de acción de la fila ─────────────────────────────────────────── */
+/* ── Botones de acción ───────────────────────────────────── */
+
 .aulaRowActions {
     display: flex;
     align-items: center;
     gap: 6px;
+    flex-wrap: wrap;
 }
 
 .btnAccionAula {
@@ -104,7 +108,6 @@
     font-family: var(--font-principal);
 }
 
-/* Iconos nuevos = ilustraciones a color, se muestran a color completo. */
 .btnAccionAula img {
     width: 18px;
     height: 18px;
@@ -126,7 +129,152 @@
     transform: translateY(-1px);
 }
 
-/* ── Botón confirmar eliminación ──────────────────────────────────────────── */
+/* ── Botón de asistencia en cada aula ────────────────────── */
+
+.btnAsistencia {
+    padding: 7px 12px;
+    border: 1px solid #b8d9f5;
+    border-radius: 8px;
+    background: #edf6ff;
+    color: #1763a6;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-principal);
+    font-size: .75rem;
+    transition: background .2s, transform .2s;
+}
+
+.btnAsistencia:hover {
+    background: #dceeff;
+    transform: translateY(-1px);
+}
+
+/* ── Panel de asistencia ─────────────────────────────────── */
+
+.panelAsistencia {
+    margin: 14px 0 18px;
+    padding: 18px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-md);
+    background: var(--color-blanco);
+}
+
+.panelAsistenciaHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.panelAsistenciaHeader h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-texto-oscuro);
+}
+
+.panelAsistenciaHeader p {
+    margin: 4px 0 0;
+    color: var(--color-texto-muted);
+    font-size: .8rem;
+}
+
+.btnCerrarPanel {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btnCerrarPanel:hover {
+    background: var(--color-verde-bg);
+}
+
+.estadoSesion {
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.resumenAsistencia {
+    font-size: .85rem;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.btnAbrirAsistencia,
+.btnCerrarAsistencia,
+.btnActualizarAsistencia {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-principal);
+    transition: opacity .2s, transform .2s;
+}
+
+.btnAbrirAsistencia {
+    background: var(--color-verde-primario);
+}
+
+.btnCerrarAsistencia {
+    margin-top: 14px;
+    background: #d9534f;
+}
+
+.btnActualizarAsistencia {
+    margin-bottom: 12px;
+    background: #2878b9;
+}
+
+.btnAbrirAsistencia:hover,
+.btnCerrarAsistencia:hover,
+.btnActualizarAsistencia:hover {
+    transform: translateY(-1px);
+}
+
+.btnAbrirAsistencia:disabled,
+.btnCerrarAsistencia:disabled,
+.btnActualizarAsistencia:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.listaAlumnosAsistencia {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.alumnoAsistencia {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 8px;
+    font-size: .82rem;
+}
+
+.estadoPresente {
+    color: #23833b;
+    font-weight: 700;
+}
+
+.estadoPendiente {
+    color: #a66b00;
+    font-weight: 700;
+}
+
+/* ── Botón confirmar eliminación ─────────────────────────── */
+
 .btnEliminarConfirm {
     padding: 10px 20px;
     border-radius: var(--radio-md);
@@ -145,7 +293,8 @@
     cursor: not-allowed;
 }
 
-/* ── Botón Nueva Aula (inferior, ancho completo) ──────────────────────────── */
+/* ── Botón Nueva Aula ────────────────────────────────────── */
+
 .btnNuevaAulaBottom {
     width: 100%;
     padding: 12px;
@@ -165,4 +314,29 @@
     background: var(--color-verde-hover);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(109, 191, 38, 0.4);
+}
+
+/* ── Adaptación para pantallas pequeñas ───────────────────── */
+
+@media (max-width: 600px) {
+    .aulaRow {
+        flex-wrap: wrap;
+    }
+
+    .aulaRowInfo {
+        flex-basis: calc(100% - 40px);
+    }
+
+    .aulaRowActions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .aulaRowMeta {
+        flex-wrap: wrap;
+    }
+
+    .panelAsistencia {
+        padding: 13px;
+    }
 }

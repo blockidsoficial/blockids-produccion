@@ -1,52 +1,74 @@
+
 import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../config/supabaseClient';
-import iconCurso   from '../../../assets/iconos-ui/ui-curso.svg';
-import iconInicio  from '../../../assets/iconos-ui/ui-inicio.svg';
-import iconEditar   from '../../../assets/iconos-ui/editar.svg';
+import iconCurso from '../../../assets/iconos-ui/ui-curso.svg';
+import iconInicio from '../../../assets/iconos-ui/ui-inicio.svg';
+import iconEditar from '../../../assets/iconos-ui/editar.svg';
 import iconEliminar from '../../../assets/iconos-ui/eliminar.svg';
-import dash   from '../Dashboard.css';
+import dash from '../Dashboard.css';
 import styles from './VistaMisAulas.css';
 
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
 const generarCodigoAula = () => {
     let s = '';
-    for (let i = 0; i < 4; i++) s += CHARS[Math.floor(Math.random() * CHARS.length)];
+    for (let i = 0; i < 4; i++) {
+        s += CHARS[Math.floor(Math.random() * CHARS.length)];
+    }
     return `BLK-${s}`;
 };
 
 const formatearFecha = (iso) => {
     if (!iso) return '—';
-    return new Date(iso).toLocaleDateString('es-MX', { year: 'numeric', month: 'short', day: 'numeric' });
+    return new Date(iso).toLocaleDateString('es-MX', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
 };
 
 const VistaMisAulas = ({ userId, escuelaId }) => {
-    const [aulas,          setAulas]          = useState([]);
-    const [cargandoAulas,  setCargandoAulas]  = useState(false);
-    const [modalAbierto,   setModalAbierto]   = useState(false);
-    const [nombreAula,     setNombreAula]     = useState('');
-    const [enviando,       setEnviando]       = useState(false);
-    const [alerta,         setAlerta]         = useState(null);
+    const [aulas, setAulas] = useState([]);
+    const [cargandoAulas, setCargandoAulas] = useState(false);
+    const [modalAbierto, setModalAbierto] = useState(false);
+    const [nombreAula, setNombreAula] = useState('');
+    const [enviando, setEnviando] = useState(false);
+    const [alerta, setAlerta] = useState(null);
 
-    const [modalEditarAbierto,   setModalEditarAbierto]   = useState(false);
+    const [modalEditarAbierto, setModalEditarAbierto] = useState(false);
     const [modalEliminarAbierto, setModalEliminarAbierto] = useState(false);
-    const [aulaSeleccionada,     setAulaSeleccionada]     = useState(null);
-    const [nuevoNombreAula,      setNuevoNombreAula]      = useState('');
+    const [aulaSeleccionada, setAulaSeleccionada] = useState(null);
+    const [nuevoNombreAula, setNuevoNombreAula] = useState('');
 
-    useEffect(() => { if (userId) cargarAulas(); }, [userId]);
+    // ── Estados de asistencia ────────────────────────────────
+    const [aulaAsistencia, setAulaAsistencia] = useState(null);
+    const [sesionAsistencia, setSesionAsistencia] = useState(null);
+    const [listaAsistencia, setListaAsistencia] = useState([]);
+    const [cargandoAsistencia, setCargandoAsistencia] = useState(false);
+    const [procesandoAsistencia, setProcesandoAsistencia] = useState(false);
 
-    // ── Carga de aulas con conteo de alumnos ──────────────────────────────────
+    useEffect(() => {
+        if (userId) cargarAulas();
+    }, [userId]);
+
+    // ── Carga de aulas con conteo de alumnos ──────────────────
     const cargarAulas = async () => {
         setCargandoAulas(true);
 
-        const { data: aulasRaw } = await supabase
+        const { data: aulasRaw, error: errorAulas } = await supabase
             .from('aulas')
             .select('id, nombre, codigo_aula, created_at')
             .eq('profesor_id', userId)
             .order('created_at', { ascending: false });
 
+        if (errorAulas) {
+            mostrarAlerta('error', 'No se pudieron cargar las aulas.');
+            setCargandoAulas(false);
+            return;
+        }
+
         const aulasBase = aulasRaw || [];
-        const aulaIds   = aulasBase.map(a => a.id);
+        const aulaIds = aulasBase.map(a => a.id);
 
         if (aulaIds.length > 0) {
             const { data: alumnosData } = await supabase
@@ -55,10 +77,17 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                 .in('aula_id', aulaIds);
 
             const conteoMap = {};
+
             (alumnosData || []).forEach(r => {
                 conteoMap[r.aula_id] = (conteoMap[r.aula_id] || 0) + 1;
             });
-            setAulas(aulasBase.map(a => ({ ...a, totalAlumnos: conteoMap[a.id] || 0 })));
+
+            setAulas(
+                aulasBase.map(a => ({
+                    ...a,
+                    totalAlumnos: conteoMap[a.id] || 0
+                }))
+            );
         } else {
             setAulas([]);
         }
@@ -71,16 +100,203 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
         setTimeout(() => setAlerta(null), 4500);
     };
 
-    // ── Modal: Crear ──────────────────────────────────────────────────────────
-    const abrirModal  = () => { setNombreAula(''); setModalAbierto(true); };
-    const cerrarModal = () => { if (enviando) return; setModalAbierto(false); setNombreAula(''); };
+    // ── Asistencia: abrir panel ──────────────────────────────
+    const abrirPanelAsistencia = async (aula) => {
+        setAulaAsistencia(aula);
+        setSesionAsistencia(null);
+        setListaAsistencia([]);
+        setCargandoAsistencia(true);
 
-    // ── Modal: Editar ─────────────────────────────────────────────────────────
+        try {
+            const { data, error } = await supabase
+                .from('sesiones_asistencia')
+                .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
+                .eq('aula_id', aula.id)
+                .eq('activa', true)
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (data) {
+                setSesionAsistencia(data);
+                await cargarListaAsistencia(data, aula);
+            }
+        } catch (error) {
+            mostrarAlerta(
+                'error',
+                'No se pudo consultar la asistencia: ' + error.message
+            );
+        } finally {
+            setCargandoAsistencia(false);
+        }
+    };
+
+    // ── Asistencia: cargar alumnos y registros ───────────────
+    const cargarListaAsistencia = async (sesion, aula) => {
+        const { data: inscritos, error: errorInscritos } = await supabase
+            .from('aula_alumnos')
+            .select('alumno_id')
+            .eq('aula_id', aula.id);
+
+        if (errorInscritos) throw errorInscritos;
+
+        const ids = (inscritos || []).map(item => item.alumno_id);
+
+        if (ids.length === 0) {
+            setListaAsistencia([]);
+            return;
+        }
+
+        const { data: perfiles, error: errorPerfiles } = await supabase
+            .from('perfiles')
+            .select('id, nombre, apellido, apellido_paterno, apellido_materno, username')
+            .in('id', ids);
+
+        if (errorPerfiles) throw errorPerfiles;
+
+        const { data: registros, error: errorRegistros } = await supabase
+            .from('asistencias')
+            .select('alumno_id, hora_registro, estado')
+            .eq('sesion_id', sesion.id);
+
+        if (errorRegistros) throw errorRegistros;
+
+        const lista = (perfiles || []).map(alumno => {
+            const registro = (registros || []).find(
+                item => item.alumno_id === alumno.id
+            );
+
+            const nombre = [
+                alumno.nombre,
+                alumno.apellido_paterno || alumno.apellido,
+                alumno.apellido_materno
+            ].filter(Boolean).join(' ');
+
+            return {
+                id: alumno.id,
+                nombre: nombre || alumno.username || 'Alumno',
+                registro
+            };
+        });
+
+        setListaAsistencia(lista);
+    };
+
+    // ── Asistencia: actualizar lista manualmente ─────────────
+    const actualizarListaAsistencia = async () => {
+        if (!sesionAsistencia || !aulaAsistencia) return;
+
+        setCargandoAsistencia(true);
+
+        try {
+            await cargarListaAsistencia(sesionAsistencia, aulaAsistencia);
+        } catch (error) {
+            mostrarAlerta('error', 'No se pudo actualizar la lista: ' + error.message);
+        } finally {
+            setCargandoAsistencia(false);
+        }
+    };
+
+    // ── Asistencia: abrir sesión ─────────────────────────────
+    const abrirSesionAsistencia = async () => {
+        if (!aulaAsistencia || !userId) return;
+
+        setProcesandoAsistencia(true);
+
+        try {
+            const { data, error } = await supabase
+                .from('sesiones_asistencia')
+                .insert({
+                    aula_id: aulaAsistencia.id,
+                    profesor_id: userId,
+                    activa: true
+                })
+                .select()
+                .single();
+
+            if (error) {
+                if (error.code === '23505') {
+                    throw new Error(
+                        'Ya existe una lista de asistencia abierta para esta aula.'
+                    );
+                }
+                throw error;
+            }
+
+            setSesionAsistencia(data);
+            await cargarListaAsistencia(data, aulaAsistencia);
+
+            mostrarAlerta(
+                'success',
+                'La lista de asistencia se abrió correctamente.'
+            );
+        } catch (error) {
+            mostrarAlerta('error', error.message);
+        } finally {
+            setProcesandoAsistencia(false);
+        }
+    };
+
+    // ── Asistencia: cerrar sesión ────────────────────────────
+    const cerrarSesionAsistencia = async () => {
+        if (!sesionAsistencia) return;
+
+        setProcesandoAsistencia(true);
+
+        try {
+            const { error } = await supabase
+                .from('sesiones_asistencia')
+                .update({
+                    activa: false,
+                    hora_cierre: new Date().toISOString()
+                })
+                .eq('id', sesionAsistencia.id);
+
+            if (error) throw error;
+
+            setSesionAsistencia(null);
+            setListaAsistencia([]);
+
+            mostrarAlerta(
+                'success',
+                'La lista de asistencia se cerró correctamente.'
+            );
+        } catch (error) {
+            mostrarAlerta(
+                'error',
+                'No se pudo cerrar la lista: ' + error.message
+            );
+        } finally {
+            setProcesandoAsistencia(false);
+        }
+    };
+
+    // ── Asistencia: cerrar panel ─────────────────────────────
+    const cerrarPanelAsistencia = () => {
+        setAulaAsistencia(null);
+        setSesionAsistencia(null);
+        setListaAsistencia([]);
+    };
+
+    // ── Modal: Crear ─────────────────────────────────────────
+    const abrirModal = () => {
+        setNombreAula('');
+        setModalAbierto(true);
+    };
+
+    const cerrarModal = () => {
+        if (enviando) return;
+        setModalAbierto(false);
+        setNombreAula('');
+    };
+
+    // ── Modal: Editar ────────────────────────────────────────
     const abrirModalEditar = (aula) => {
         setAulaSeleccionada(aula);
         setNuevoNombreAula(aula.nombre);
         setModalEditarAbierto(true);
     };
+
     const cerrarModalEditar = () => {
         if (enviando) return;
         setModalEditarAbierto(false);
@@ -88,17 +304,22 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
         setNuevoNombreAula('');
     };
 
-    // ── Modal: Eliminar ───────────────────────────────────────────────────────
-    const abrirModalEliminar  = (aula) => { setAulaSeleccionada(aula); setModalEliminarAbierto(true); };
+    // ── Modal: Eliminar ──────────────────────────────────────
+    const abrirModalEliminar = (aula) => {
+        setAulaSeleccionada(aula);
+        setModalEliminarAbierto(true);
+    };
+
     const cerrarModalEliminar = () => {
         if (enviando) return;
         setModalEliminarAbierto(false);
         setAulaSeleccionada(null);
     };
 
-    // ── CRUD handlers ─────────────────────────────────────────────────────────
+    // ── CRUD: Crear aula ─────────────────────────────────────
     const handleCrearAula = async (e) => {
         e.preventDefault();
+
         const nombre = nombreAula.trim();
         if (!nombre) return;
 
@@ -108,58 +329,90 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
         const { error } = await supabase.from('aulas').insert([{
             nombre,
             profesor_id: userId,
-            escuela_id:  escuelaId,
-            codigo_aula: codigoAula,
+            escuela_id: escuelaId,
+            codigo_aula: codigoAula
         }]);
+
         setEnviando(false);
 
-        if (error) { mostrarAlerta('error', `Error al crear el aula: ${error.message}`); return; }
+        if (error) {
+            mostrarAlerta('error', `Error al crear el aula: ${error.message}`);
+            return;
+        }
+
         cerrarModal();
-        mostrarAlerta('success', `¡Aula "${nombre}" creada! Código: ${codigoAula}`);
+        mostrarAlerta(
+            'success',
+            `¡Aula "${nombre}" creada! Código: ${codigoAula}`
+        );
         cargarAulas();
     };
 
+    // ── CRUD: Editar aula ────────────────────────────────────
     const handleEditarAula = async (e) => {
         e.preventDefault();
+
         const nombre = nuevoNombreAula.trim();
         if (!nombre || !aulaSeleccionada) return;
 
         setEnviando(true);
+
         const { error } = await supabase
             .from('aulas')
             .update({ nombre })
             .eq('id', aulaSeleccionada.id);
+
         setEnviando(false);
 
-        if (error) { mostrarAlerta('error', `Error al editar el aula: ${error.message}`); return; }
+        if (error) {
+            mostrarAlerta('error', `Error al editar el aula: ${error.message}`);
+            return;
+        }
+
         cerrarModalEditar();
-        mostrarAlerta('success', `¡Aula renombrada a "${nombre}" correctamente!`);
+        mostrarAlerta(
+            'success',
+            `¡Aula renombrada a "${nombre}" correctamente!`
+        );
         cargarAulas();
     };
 
+    // ── CRUD: Eliminar aula ──────────────────────────────────
     const handleEliminarAula = async () => {
         if (!aulaSeleccionada) return;
 
         setEnviando(true);
+
         const { error } = await supabase
             .from('aulas')
             .delete()
             .eq('id', aulaSeleccionada.id);
+
         setEnviando(false);
 
-        if (error) { mostrarAlerta('error', `Error al eliminar el aula: ${error.message}`); return; }
+        if (error) {
+            mostrarAlerta('error', `Error al eliminar el aula: ${error.message}`);
+            return;
+        }
+
         cerrarModalEliminar();
-        mostrarAlerta('success', `Aula "${aulaSeleccionada.nombre}" eliminada.`);
+        mostrarAlerta(
+            'success',
+            `Aula "${aulaSeleccionada.nombre}" eliminada.`
+        );
         cargarAulas();
     };
 
-    // ── Render ────────────────────────────────────────────────────────────────
+    // ── Render ──────────────────────────────────────────────
     return (
         <div>
             {/* ══ Modal: Crear Aula ══ */}
             {modalAbierto && (
                 <div className={dash.modalOverlay} onClick={cerrarModal}>
-                    <div className={dash.modalCard} onClick={e => e.stopPropagation()}>
+                    <div
+                        className={dash.modalCard}
+                        onClick={e => e.stopPropagation()}
+                    >
                         <div className={dash.modalHeader}>
                             <div className={dash.modalHeaderLeft}>
                                 <div className={dash.modalIconWrap}>
@@ -167,15 +420,27 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                 </div>
                                 <div>
                                     <h3 className={dash.modalTitle}>Nueva Aula</h3>
-                                    <p className={dash.modalSubtitle}>Se generará un código único automáticamente</p>
+                                    <p className={dash.modalSubtitle}>
+                                        Se generará un código único automáticamente
+                                    </p>
                                 </div>
                             </div>
-                            <button className={dash.modalClose} onClick={cerrarModal} disabled={enviando}>✕</button>
+
+                            <button
+                                className={dash.modalClose}
+                                onClick={cerrarModal}
+                                disabled={enviando}
+                            >
+                                ✕
+                            </button>
                         </div>
+
                         <form onSubmit={handleCrearAula} className={dash.modalForm}>
                             <div className={dash.modalBody}>
                                 <div className={dash.fieldGroup}>
-                                    <label className={dash.fieldLabel} htmlFor="nombre-aula">Nombre del Aula</label>
+                                    <label className={dash.fieldLabel} htmlFor="nombre-aula">
+                                        Nombre del Aula
+                                    </label>
                                     <input
                                         id="nombre-aula"
                                         type="text"
@@ -189,12 +454,25 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                     />
                                 </div>
                             </div>
+
                             <div className={dash.modalFooter}>
-                                <button type="button" className={dash.btnCancelar} onClick={cerrarModal} disabled={enviando}>
+                                <button
+                                    type="button"
+                                    className={dash.btnCancelar}
+                                    onClick={cerrarModal}
+                                    disabled={enviando}
+                                >
                                     Cancelar
                                 </button>
-                                <button type="submit" className={dash.btnCrearConfirm} disabled={enviando || !nombreAula.trim()}>
-                                    {enviando ? <><span className={dash.btnSpinner} />Creando...</> : '✓ Crear Aula'}
+
+                                <button
+                                    type="submit"
+                                    className={dash.btnCrearConfirm}
+                                    disabled={enviando || !nombreAula.trim()}
+                                >
+                                    {enviando
+                                        ? <><span className={dash.btnSpinner} />Creando...</>
+                                        : '✓ Crear Aula'}
                                 </button>
                             </div>
                         </form>
@@ -205,7 +483,10 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
             {/* ══ Modal: Editar Aula ══ */}
             {modalEditarAbierto && (
                 <div className={dash.modalOverlay} onClick={cerrarModalEditar}>
-                    <div className={dash.modalCard} onClick={e => e.stopPropagation()}>
+                    <div
+                        className={dash.modalCard}
+                        onClick={e => e.stopPropagation()}
+                    >
                         <div className={dash.modalHeader}>
                             <div className={dash.modalHeaderLeft}>
                                 <div className={dash.modalIconWrap}>
@@ -216,12 +497,22 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                     <p className={dash.modalSubtitle}>Cambia el nombre del aula</p>
                                 </div>
                             </div>
-                            <button className={dash.modalClose} onClick={cerrarModalEditar} disabled={enviando}>✕</button>
+
+                            <button
+                                className={dash.modalClose}
+                                onClick={cerrarModalEditar}
+                                disabled={enviando}
+                            >
+                                ✕
+                            </button>
                         </div>
+
                         <form onSubmit={handleEditarAula} className={dash.modalForm}>
                             <div className={dash.modalBody}>
                                 <div className={dash.fieldGroup}>
-                                    <label className={dash.fieldLabel} htmlFor="editar-nombre-aula">Nombre del Aula</label>
+                                    <label className={dash.fieldLabel} htmlFor="editar-nombre-aula">
+                                        Nombre del Aula
+                                    </label>
                                     <input
                                         id="editar-nombre-aula"
                                         type="text"
@@ -235,12 +526,25 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                     />
                                 </div>
                             </div>
+
                             <div className={dash.modalFooter}>
-                                <button type="button" className={dash.btnCancelar} onClick={cerrarModalEditar} disabled={enviando}>
+                                <button
+                                    type="button"
+                                    className={dash.btnCancelar}
+                                    onClick={cerrarModalEditar}
+                                    disabled={enviando}
+                                >
                                     Cancelar
                                 </button>
-                                <button type="submit" className={dash.btnCrearConfirm} disabled={enviando || !nuevoNombreAula.trim()}>
-                                    {enviando ? <><span className={dash.btnSpinner} />Guardando...</> : '✓ Guardar Cambios'}
+
+                                <button
+                                    type="submit"
+                                    className={dash.btnCrearConfirm}
+                                    disabled={enviando || !nuevoNombreAula.trim()}
+                                >
+                                    {enviando
+                                        ? <><span className={dash.btnSpinner} />Guardando...</>
+                                        : '✓ Guardar Cambios'}
                                 </button>
                             </div>
                         </form>
@@ -251,7 +555,10 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
             {/* ══ Modal: Confirmar Eliminación ══ */}
             {modalEliminarAbierto && aulaSeleccionada && (
                 <div className={dash.modalOverlay} onClick={cerrarModalEliminar}>
-                    <div className={dash.modalCard} onClick={e => e.stopPropagation()}>
+                    <div
+                        className={dash.modalCard}
+                        onClick={e => e.stopPropagation()}
+                    >
                         <div className={dash.modalHeader}>
                             <div className={dash.modalHeaderLeft}>
                                 <div className={dash.modalIconWrap}>
@@ -259,28 +566,48 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                 </div>
                                 <div>
                                     <h3 className={dash.modalTitle}>Eliminar Aula</h3>
-                                    <p className={dash.modalSubtitle}>Esta acción no se puede deshacer</p>
+                                    <p className={dash.modalSubtitle}>
+                                        Esta acción no se puede deshacer
+                                    </p>
                                 </div>
                             </div>
-                            <button className={dash.modalClose} onClick={cerrarModalEliminar} disabled={enviando}>✕</button>
+
+                            <button
+                                className={dash.modalClose}
+                                onClick={cerrarModalEliminar}
+                                disabled={enviando}
+                            >
+                                ✕
+                            </button>
                         </div>
+
                         <div className={dash.modalBody}>
                             <p className={dash.fieldLabel}>
-                                ¿Estás seguro de eliminar el aula <strong>"{aulaSeleccionada.nombre}"</strong>?
+                                ¿Estás seguro de eliminar el aula{' '}
+                                <strong>"{aulaSeleccionada.nombre}"</strong>?
                                 Esta acción no se puede deshacer.
                             </p>
                         </div>
+
                         <div className={dash.modalFooter}>
-                            <button type="button" className={dash.btnCancelar} onClick={cerrarModalEliminar} disabled={enviando}>
+                            <button
+                                type="button"
+                                className={dash.btnCancelar}
+                                onClick={cerrarModalEliminar}
+                                disabled={enviando}
+                            >
                                 Cancelar
                             </button>
+
                             <button
                                 type="button"
                                 className={styles.btnEliminarConfirm}
                                 onClick={handleEliminarAula}
                                 disabled={enviando}
                             >
-                                {enviando ? <><span className={dash.btnSpinner} />Eliminando...</> : '✕ Eliminar Aula'}
+                                {enviando
+                                    ? <><span className={dash.btnSpinner} />Eliminando...</>
+                                    : '✕ Eliminar Aula'}
                             </button>
                         </div>
                     </div>
@@ -298,16 +625,24 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
             <div className={dash.columnCard}>
                 <div className={dash.columnHeader}>
                     <h2 className={dash.columnTitle}>Mis Aulas</h2>
-                    <span className={dash.countBadge}>{aulas.length} aula{aulas.length !== 1 ? 's' : ''}</span>
+                    <span className={dash.countBadge}>
+                        {aulas.length} aula{aulas.length !== 1 ? 's' : ''}
+                    </span>
                 </div>
 
                 {cargandoAulas ? (
                     <div className={dash.loadingAulas}>Cargando aulas...</div>
                 ) : aulas.length === 0 ? (
                     <div className={dash.emptyAula}>
-                        <img src={iconCurso} alt="" className={dash.emptyAulaIcon} />
+                        <img
+                            src={iconCurso}
+                            alt=""
+                            className={dash.emptyAulaIcon}
+                        />
                         <p className={dash.emptyAulaTitle}>Aún no tienes aulas</p>
-                        <p className={dash.emptyAulaDesc}>Crea tu primera aula y comienza a gestionar a tus alumnos</p>
+                        <p className={dash.emptyAulaDesc}>
+                            Crea tu primera aula y comienza a gestionar a tus alumnos
+                        </p>
                     </div>
                 ) : (
                     <div className={styles.aulasList}>
@@ -317,31 +652,64 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                 className={styles.aulaRow}
                                 style={{ animationDelay: `${i * 0.07}s` }}
                             >
-                                <img src={iconInicio} alt="" className={styles.aulaRowIcon} />
+                                <img
+                                    src={iconInicio}
+                                    alt=""
+                                    className={styles.aulaRowIcon}
+                                />
+
                                 <div className={styles.aulaRowInfo}>
-                                    <span className={styles.aulaRowNombre}>{aula.nombre}</span>
+                                    <span className={styles.aulaRowNombre}>
+                                        {aula.nombre}
+                                    </span>
+
                                     <span className={styles.aulaRowMeta}>
-                                        <span className={styles.aulaRowCodigo}>{aula.codigo_aula}</span>
+                                        <span className={styles.aulaRowCodigo}>
+                                            {aula.codigo_aula}
+                                        </span>
+
                                         <span className={styles.aulaRowAlumnos}>
                                             {aula.totalAlumnos} alumno{aula.totalAlumnos !== 1 ? 's' : ''}
                                         </span>
-                                        <span className={styles.aulaRowFecha}>{formatearFecha(aula.created_at)}</span>
+
+                                        <span className={styles.aulaRowFecha}>
+                                            {formatearFecha(aula.created_at)}
+                                        </span>
                                     </span>
                                 </div>
-                                <div className={styles.aulaRowActions} onClick={e => e.stopPropagation()}>
+
+                                <div
+                                    className={styles.aulaRowActions}
+                                    onClick={e => e.stopPropagation()}
+                                >
                                     <button
                                         className={`${styles.btnAccionAula} ${styles.btnEditarAula}`}
                                         title="Editar aula"
-                                        onClick={(e) => { e.stopPropagation(); abrirModalEditar(aula); }}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            abrirModalEditar(aula);
+                                        }}
                                     >
                                         <img src={iconEditar} alt="Editar" />
                                     </button>
+
                                     <button
                                         className={`${styles.btnAccionAula} ${styles.btnEliminarAula}`}
                                         title="Eliminar aula"
-                                        onClick={(e) => { e.stopPropagation(); abrirModalEliminar(aula); }}
+                                        onClick={(e) => {
+                                            e.stopPropagation();
+                                            abrirModalEliminar(aula);
+                                        }}
                                     >
                                         <img src={iconEliminar} alt="Eliminar" />
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className={styles.btnAsistencia}
+                                        onClick={() => abrirPanelAsistencia(aula)}
+                                    >
+                                        📋 Asistencia
                                     </button>
                                 </div>
                             </div>
@@ -349,7 +717,112 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                     </div>
                 )}
 
-                <button className={styles.btnNuevaAulaBottom} onClick={abrirModal}>
+                {/* ══ Panel de asistencia ══ */}
+                {aulaAsistencia && (
+                    <div className={styles.panelAsistencia}>
+                        <div className={styles.panelAsistenciaHeader}>
+                            <div>
+                                <h3>Lista de asistencia</h3>
+                                <p>{aulaAsistencia.nombre}</p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={cerrarPanelAsistencia}
+                                className={styles.btnCerrarPanel}
+                                aria-label="Cerrar panel"
+                            >
+                                ✕
+                            </button>
+                        </div>
+
+                        {cargandoAsistencia ? (
+                            <p>Cargando lista...</p>
+                        ) : (
+                            <>
+                                <div className={styles.estadoSesion}>
+                                    {sesionAsistencia
+                                        ? '🟢 Lista abierta'
+                                        : '⚪ Lista cerrada'}
+                                </div>
+
+                                {!sesionAsistencia ? (
+                                    <button
+                                        type="button"
+                                        className={styles.btnAbrirAsistencia}
+                                        onClick={abrirSesionAsistencia}
+                                        disabled={procesandoAsistencia}
+                                    >
+                                        {procesandoAsistencia
+                                            ? 'Abriendo...'
+                                            : 'Abrir lista de asistencia'}
+                                    </button>
+                                ) : (
+                                    <>
+                                        <p className={styles.resumenAsistencia}>
+                                            Registrados:{' '}
+                                            {listaAsistencia.filter(a => a.registro).length}
+                                            {' / '}
+                                            {listaAsistencia.length} alumnos
+                                        </p>
+
+                                        <button
+                                            type="button"
+                                            className={styles.btnActualizarAsistencia}
+                                            onClick={actualizarListaAsistencia}
+                                            disabled={cargandoAsistencia}
+                                        >
+                                            ↻ Actualizar lista
+                                        </button>
+
+                                        <div className={styles.listaAlumnosAsistencia}>
+                                            {listaAsistencia.length === 0 ? (
+                                                <p>
+                                                    Todavía no hay alumnos inscritos en esta aula.
+                                                </p>
+                                            ) : (
+                                                listaAsistencia.map(alumno => (
+                                                    <div
+                                                        key={alumno.id}
+                                                        className={styles.alumnoAsistencia}
+                                                    >
+                                                        <span>{alumno.nombre}</span>
+
+                                                        <span className={
+                                                            alumno.registro
+                                                                ? styles.estadoPresente
+                                                                : styles.estadoPendiente
+                                                        }>
+                                                            {alumno.registro
+                                                                ? '✓ Presente'
+                                                                : 'Pendiente'}
+                                                        </span>
+                                                    </div>
+                                                ))
+                                            )}
+                                        </div>
+
+                                        <button
+                                            type="button"
+                                            className={styles.btnCerrarAsistencia}
+                                            onClick={cerrarSesionAsistencia}
+                                            disabled={procesandoAsistencia}
+                                        >
+                                            {procesandoAsistencia
+                                                ? 'Cerrando...'
+                                                : 'Cerrar lista'}
+                                        </button>
+                                    </>
+                                )}
+                            </>
+                        )}
+                    </div>
+                )}
+
+                <button
+                    className={styles.btnNuevaAulaBottom}
+                    onClick={abrirModal}
+                >
                     + Nueva Aula
                 </button>
             </div>
