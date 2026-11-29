@@ -27,6 +27,24 @@ const formatearFecha = (iso) => {
     });
 };
 
+// Fecha del día en la zona horaria de Matamoros, para identificar
+// la misma sesión durante todo el día local.
+const obtenerFechaLocal = () => {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Matamoros',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(new Date());
+
+    const valores = {};
+    partes.forEach(({ type, value }) => {
+        if (type !== 'literal') valores[type] = value;
+    });
+
+    return `${valores.year}-${valores.month}-${valores.day}`;
+};
+
 const VistaMisAulas = ({ userId, escuelaId }) => {
     const [aulas, setAulas] = useState([]);
     const [cargandoAulas, setCargandoAulas] = useState(false);
@@ -108,11 +126,17 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
         setCargandoAsistencia(true);
 
         try {
+            const fechaHoy = obtenerFechaLocal();
+
+            // Buscar la sesión de HOY aunque esté cerrada, para conservar
+            // los registros cuando el profesor vuelva a abrir la lista.
             const { data, error } = await supabase
                 .from('sesiones_asistencia')
                 .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
                 .eq('aula_id', aula.id)
-                .eq('activa', true)
+                .eq('fecha', fechaHoy)
+                .order('hora_apertura', { ascending: false })
+                .limit(1)
                 .maybeSingle();
 
             if (error) throw error;
@@ -197,38 +221,79 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
         }
     };
 
-    // ── Asistencia: abrir sesión ─────────────────────────────
+    // ── Asistencia: abrir o reabrir sesión del día ────────────
     const abrirSesionAsistencia = async () => {
         if (!aulaAsistencia || !userId) return;
 
         setProcesandoAsistencia(true);
 
         try {
-            const { data, error } = await supabase
-                .from('sesiones_asistencia')
-                .insert({
-                    aula_id: aulaAsistencia.id,
-                    profesor_id: userId,
-                    activa: true
-                })
-                .select()
-                .single();
+            const fechaHoy = obtenerFechaLocal();
 
-            if (error) {
-                if (error.code === '23505') {
-                    throw new Error(
-                        'Ya existe una lista de asistencia abierta para esta aula.'
-                    );
+            // Si ya existe una sesión de hoy, se reutiliza. Así los alumnos
+            // que ya registraron asistencia no necesitan volver a hacerlo.
+            const { data: sesionHoy, error: errorBusqueda } = await supabase
+                .from('sesiones_asistencia')
+                .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
+                .eq('aula_id', aulaAsistencia.id)
+                .eq('fecha', fechaHoy)
+                .order('hora_apertura', { ascending: false })
+                .limit(1)
+                .maybeSingle();
+
+            if (errorBusqueda) throw errorBusqueda;
+
+            let sesion;
+
+            if (sesionHoy) {
+                if (sesionHoy.activa) {
+                    sesion = sesionHoy;
+                } else {
+                    const { data, error } = await supabase
+                        .from('sesiones_asistencia')
+                        .update({
+                            activa: true,
+                            hora_cierre: null
+                        })
+                        .eq('id', sesionHoy.id)
+                        .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
+                        .single();
+
+                    if (error) throw error;
+                    sesion = data;
                 }
-                throw error;
+            } else {
+                const { data, error } = await supabase
+                    .from('sesiones_asistencia')
+                    .insert({
+                        aula_id: aulaAsistencia.id,
+                        profesor_id: userId,
+                        fecha: fechaHoy,
+                        activa: true
+                    })
+                    .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
+                    .single();
+
+                if (error) {
+                    if (error.code === '23505') {
+                        throw new Error(
+                            'Ya existe una lista de asistencia abierta para esta aula. Actualiza el panel.'
+                        );
+                    }
+                    throw error;
+                }
+
+                sesion = data;
             }
 
-            setSesionAsistencia(data);
-            await cargarListaAsistencia(data, aulaAsistencia);
+            setSesionAsistencia(sesion);
+            await cargarListaAsistencia(sesion, aulaAsistencia);
 
             mostrarAlerta(
                 'success',
-                'La lista de asistencia se abrió correctamente.'
+                sesionHoy
+                    ? 'La lista de hoy se abrió nuevamente. Se conservaron las asistencias registradas.'
+                    : 'La lista de asistencia se abrió correctamente.'
             );
         } catch (error) {
             mostrarAlerta('error', error.message);
@@ -254,12 +319,16 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
 
             if (error) throw error;
 
-            setSesionAsistencia(null);
-            setListaAsistencia([]);
+            // Mantener la sesión y los registros visibles en el panel.
+            // La sesión queda cerrada y puede reabrirse durante el mismo día.
+            setSesionAsistencia(prev => prev
+                ? { ...prev, activa: false, hora_cierre: new Date().toISOString() }
+                : prev
+            );
 
             mostrarAlerta(
                 'success',
-                'La lista de asistencia se cerró correctamente.'
+                'La lista de asistencia se cerró. Los registros de hoy se conservaron.'
             );
         } catch (error) {
             mostrarAlerta(
@@ -741,23 +810,12 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                         ) : (
                             <>
                                 <div className={styles.estadoSesion}>
-                                    {sesionAsistencia
+                                    {sesionAsistencia?.activa
                                         ? '🟢 Lista abierta'
                                         : '⚪ Lista cerrada'}
                                 </div>
 
-                                {!sesionAsistencia ? (
-                                    <button
-                                        type="button"
-                                        className={styles.btnAbrirAsistencia}
-                                        onClick={abrirSesionAsistencia}
-                                        disabled={procesandoAsistencia}
-                                    >
-                                        {procesandoAsistencia
-                                            ? 'Abriendo...'
-                                            : 'Abrir lista de asistencia'}
-                                    </button>
-                                ) : (
+                                {sesionAsistencia && (
                                     <>
                                         <p className={styles.resumenAsistencia}>
                                             Registrados:{' '}
@@ -801,18 +859,33 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                                 ))
                                             )}
                                         </div>
-
-                                        <button
-                                            type="button"
-                                            className={styles.btnCerrarAsistencia}
-                                            onClick={cerrarSesionAsistencia}
-                                            disabled={procesandoAsistencia}
-                                        >
-                                            {procesandoAsistencia
-                                                ? 'Cerrando...'
-                                                : 'Cerrar lista'}
-                                        </button>
                                     </>
+                                )}
+
+                                {!sesionAsistencia?.activa ? (
+                                    <button
+                                        type="button"
+                                        className={styles.btnAbrirAsistencia}
+                                        onClick={abrirSesionAsistencia}
+                                        disabled={procesandoAsistencia}
+                                    >
+                                        {procesandoAsistencia
+                                            ? 'Abriendo...'
+                                            : sesionAsistencia
+                                                ? 'Reabrir lista de hoy'
+                                                : 'Abrir lista de asistencia'}
+                                    </button>
+                                ) : (
+                                    <button
+                                        type="button"
+                                        className={styles.btnCerrarAsistencia}
+                                        onClick={cerrarSesionAsistencia}
+                                        disabled={procesandoAsistencia}
+                                    >
+                                        {procesandoAsistencia
+                                            ? 'Cerrando...'
+                                            : 'Cerrar lista'}
+                                    </button>
                                 )}
                             </>
                         )}
