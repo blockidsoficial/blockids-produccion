@@ -756,3 +756,34 @@
         height: 96px;
     }
 }
+
+
+/* ── Ajuste de tamaño de fotografías en la tabla de profesores ── */
+
+.userCell img,
+.fotoDocente {
+    width: 45px !important;
+    height: 45px !important;
+    min-width: 45px !important;
+    max-width: 45px !important;
+    min-height: 45px !important;
+    max-height: 45px !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border-radius: 50% !important;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Evitar que la fotografía agrande la fila */
+.userCell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+}
+
+/* Mantener el nombre del profesor junto a su fotografía */
+.userCell > div {
+    min-width: 0;
+}
