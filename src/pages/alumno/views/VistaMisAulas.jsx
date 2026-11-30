@@ -1,4 +1,6 @@
-﻿import React, { useState, useEffect } from 'react';
+﻿VistaMisAulas.jsx
+
+import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { supabase } from '../../../config/supabaseClient';
 import styles from './VistaMisAulas.css';
@@ -82,6 +84,8 @@ const VistaMisAulas = ({
     const [guardandoEvaluacion, setGuardandoEvaluacion] = useState(false);
     const [errorEvaluacion, setErrorEvaluacion] = useState('');
     const [exitoEvaluacion, setExitoEvaluacion] = useState('');
+    const [docenteEvaluacion, setDocenteEvaluacion] = useState(null);
+    const [fotoDocenteUrl, setFotoDocenteUrl] = useState('');
 
     // ── Asistencia del alumno ──────────────────────────────────
     const [sesionesActivas, setSesionesActivas] = useState({});
@@ -324,6 +328,33 @@ const VistaMisAulas = ({
 
             setAulaSeleccionada(datosAula);
 
+            // Consultar al profesor asignado al aula y su fotografía.
+            setDocenteEvaluacion(null);
+            setFotoDocenteUrl('');
+
+            const { data: docente, error: docenteError } = await supabase
+                .from('perfiles')
+                .select('id, nombre, apellido, apellido_paterno, apellido_materno, username, foto_url')
+                .eq('id', datosAula.profesor_id)
+                .single();
+
+            if (docenteError) throw docenteError;
+            setDocenteEvaluacion(docente);
+
+            // El bucket es privado: crear un enlace temporal para mostrar la foto.
+            if (docente.foto_url) {
+                const { data: foto, error: fotoError } = await supabase
+                    .storage
+                    .from('fotos-docentes')
+                    .createSignedUrl(docente.foto_url, 3600);
+
+                if (fotoError) {
+                    console.error('Error obteniendo fotografía del profesor:', fotoError);
+                } else {
+                    setFotoDocenteUrl(foto?.signedUrl || '');
+                }
+            }
+
             const { data, error: opinionesError } = await supabase
                 .from('evaluaciones_profesores')
                 .select(
@@ -360,6 +391,8 @@ const VistaMisAulas = ({
         if (guardandoEvaluacion) return;
         setModalEvaluacion(false);
         setAulaSeleccionada(null);
+        setDocenteEvaluacion(null);
+        setFotoDocenteUrl('');
         setErrorEvaluacion('');
         setExitoEvaluacion('');
     };
@@ -557,13 +590,38 @@ const VistaMisAulas = ({
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className={styles.modalHeader}>
-                        <div>
-                            <h3 className={styles.modalTitle}>
-                                Evaluar a mi profesor
-                            </h3>
-                            <p className={styles.modalSubtitle}>
-                                {aulaSeleccionada.nombre}
-                            </p>
+                        <div className={styles.encabezadoDocenteEvaluacion}>
+                            {fotoDocenteUrl ? (
+                                <img
+                                    src={fotoDocenteUrl}
+                                    alt="Fotografía del profesor"
+                                    className={styles.fotoProfesorEvaluacion}
+                                />
+                            ) : (
+                                <div className={styles.avatarProfesorEvaluacion}>
+                                    {(docenteEvaluacion?.nombre || docenteEvaluacion?.username || 'P')
+                                        .charAt(0)
+                                        .toUpperCase()}
+                                </div>
+                            )}
+
+                            <div className={styles.datosProfesorEvaluacion}>
+                                <h3 className={styles.modalTitle}>
+                                    Evaluar a mi profesor
+                                </h3>
+                                <p className={styles.nombreProfesorEvaluacion}>
+                                    {docenteEvaluacion
+                                        ? [
+                                            docenteEvaluacion.nombre,
+                                            docenteEvaluacion.apellido_paterno,
+                                            docenteEvaluacion.apellido_materno
+                                        ].filter(Boolean).join(' ') || docenteEvaluacion.username
+                                        : 'Profesor'}
+                                </p>
+                                <p className={styles.modalSubtitle}>
+                                    {aulaSeleccionada.nombre}
+                                </p>
+                            </div>
                         </div>
 
                         <button
@@ -891,4 +949,3 @@ const VistaMisAulas = ({
 };
 
 export default VistaMisAulas;
-

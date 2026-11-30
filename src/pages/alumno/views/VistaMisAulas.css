@@ -1,8 +1,4 @@
-﻿ 
-
-
-
-/* ============================================================
+﻿/* ============================================================
    BLOCKIDS — Alumno / VistaMisAulas
    Estilos originales + evaluaciones de profesores
 ============================================================ */
@@ -963,4 +959,78 @@
     line-height: 1.4;
     font-family: var(--font-principal);
 }
+
+/* ============================================================
+   FOTOGRAFÍA DEL PROFESOR EN EL MODAL DE EVALUACIONES
+============================================================ */
+
+.encabezadoDocenteEvaluacion {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.fotoProfesorEvaluacion,
+.avatarProfesorEvaluacion {
+    width: 76px;
+    height: 76px;
+    min-width: 76px;
+    max-width: 76px;
+    min-height: 76px;
+    max-height: 76px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fotoProfesorEvaluacion {
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid var(--color-azul-bg);
+    background: var(--color-fondo-claro);
+}
+
+.avatarProfesorEvaluacion {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-azul-bg);
+    color: var(--color-azul-fuerte);
+    font-size: 1.8rem;
+    font-weight: 800;
+    border: 3px solid var(--color-azul-claro);
+}
+
+.datosProfesorEvaluacion {
+    min-width: 0;
+}
+
+.nombreProfesorEvaluacion {
+    margin: 4px 0;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    font-family: var(--font-principal);
+}
+
+@media (max-width: 480px) {
+    .fotoProfesorEvaluacion,
+    .avatarProfesorEvaluacion {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        max-width: 60px;
+        min-height: 60px;
+        max-height: 60px;
+    }
+
+    .avatarProfesorEvaluacion {
+        font-size: 1.4rem;
+    }
+
+    .encabezadoDocenteEvaluacion {
+        gap: 10px;
+    }
+}
+
 
