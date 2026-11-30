@@ -1,5 +1,4 @@
-﻿VistaMisAulas.jsx
-
+﻿
 import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { supabase } from '../../../config/supabaseClient';
