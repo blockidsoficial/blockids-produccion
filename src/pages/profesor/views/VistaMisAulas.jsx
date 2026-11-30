@@ -10,6 +10,9 @@ import styles from './VistaMisAulas.css';
 
 const CHARS = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 
+// Tiempo máximo para registrar asistencia desde la primera apertura del día.
+const LIMITE_ASISTENCIA_MS = 2 * 60 * 60 * 1000;
+
 const generarCodigoAula = () => {
     let s = '';
     for (let i = 0; i < 4; i++) {
@@ -64,10 +67,25 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
     const [listaAsistencia, setListaAsistencia] = useState([]);
     const [cargandoAsistencia, setCargandoAsistencia] = useState(false);
     const [procesandoAsistencia, setProcesandoAsistencia] = useState(false);
+    const [relojAsistencia, setRelojAsistencia] = useState(Date.now());
 
     useEffect(() => {
         if (userId) cargarAulas();
     }, [userId]);
+
+    // Mantiene actualizado el estado visual del límite de dos horas.
+    useEffect(() => {
+        const intervalo = setInterval(() => setRelojAsistencia(Date.now()), 1000);
+        return () => clearInterval(intervalo);
+    }, []);
+
+    const horaLimiteAsistencia = sesionAsistencia?.hora_apertura
+        ? new Date(sesionAsistencia.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS
+        : null;
+    const plazoAsistenciaTerminado = Boolean(
+        horaLimiteAsistencia && relojAsistencia >= horaLimiteAsistencia
+    );
+    const alumnosPendientes = listaAsistencia.filter(alumno => !alumno.registro);
 
     // ── Carga de aulas con conteo de alumnos ──────────────────
     const cargarAulas = async () => {
@@ -246,6 +264,11 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
             let sesion;
 
             if (sesionHoy) {
+                const limiteSesion = new Date(sesionHoy.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS;
+                if (Date.now() >= limiteSesion) {
+                    throw new Error('El plazo de dos horas ya terminó. Ya no se puede reabrir el registro; revisa y confirma las faltas.');
+                }
+
                 if (sesionHoy.activa) {
                     sesion = sesionHoy;
                 } else {
@@ -335,6 +358,72 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                 'error',
                 'No se pudo cerrar la lista: ' + error.message
             );
+        } finally {
+            setProcesandoAsistencia(false);
+        }
+    };
+
+    // ── Asistencia: confirmar faltas al terminar las dos horas ──
+    const confirmarFaltasAsistencia = async () => {
+        if (!sesionAsistencia || !aulaAsistencia) return;
+
+        const limite = new Date(sesionAsistencia.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS;
+        if (Date.now() < limite) {
+            mostrarAlerta('error', 'Todavía no termina el plazo de dos horas.');
+            return;
+        }
+
+        setProcesandoAsistencia(true);
+
+        try {
+            const pendientes = listaAsistencia.filter(alumno => !alumno.registro);
+            const faltas = pendientes.map(alumno => ({
+                sesion_id: sesionAsistencia.id,
+                aula_id: aulaAsistencia.id,
+                alumno_id: alumno.id,
+                estado: 'falta'
+            }));
+
+            // ignoreDuplicates evita duplicar registros si se repite la confirmación.
+            if (faltas.length > 0) {
+                const { error: errorFaltas } = await supabase
+                    .from('asistencias')
+                    .upsert(faltas, {
+                        onConflict: 'sesion_id,alumno_id',
+                        ignoreDuplicates: true
+                    });
+
+                if (errorFaltas) throw errorFaltas;
+            }
+
+            const horaCierre = new Date().toISOString();
+            const { error: errorCierre } = await supabase
+                .from('sesiones_asistencia')
+                .update({
+                    activa: false,
+                    hora_cierre: horaCierre
+                })
+                .eq('id', sesionAsistencia.id);
+
+            if (errorCierre) throw errorCierre;
+
+            const sesionActualizada = {
+                ...sesionAsistencia,
+                activa: false,
+                hora_cierre: horaCierre
+            };
+
+            setSesionAsistencia(sesionActualizada);
+            await cargarListaAsistencia(sesionActualizada, aulaAsistencia);
+
+            mostrarAlerta(
+                'success',
+                pendientes.length > 0
+                    ? `Se confirmaron ${pendientes.length} falta(s). La lista quedó cerrada.`
+                    : 'No había alumnos pendientes. La lista quedó cerrada.'
+            );
+        } catch (error) {
+            mostrarAlerta('error', 'No se pudieron confirmar las faltas: ' + error.message);
         } finally {
             setProcesandoAsistencia(false);
         }
@@ -810,18 +899,27 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                         ) : (
                             <>
                                 <div className={styles.estadoSesion}>
-                                    {sesionAsistencia?.activa
-                                        ? '🟢 Lista abierta'
-                                        : '⚪ Lista cerrada'}
+                                    {plazoAsistenciaTerminado
+                                        ? '⏱️ Tiempo de registro terminado'
+                                        : sesionAsistencia?.activa
+                                            ? '🟢 Lista abierta'
+                                            : '⚪ Lista cerrada'}
                                 </div>
+
+                                {sesionAsistencia?.hora_apertura && (
+                                    <p className={styles.resumenAsistencia}>
+                                        {plazoAsistenciaTerminado
+                                            ? 'El plazo de 2 horas terminó. Los alumnos ya no pueden registrar asistencia.'
+                                            : `Registro disponible hasta ${new Date(horaLimiteAsistencia).toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}.`}
+                                    </p>
+                                )}
 
                                 {sesionAsistencia && (
                                     <>
                                         <p className={styles.resumenAsistencia}>
-                                            Registrados:{' '}
-                                            {listaAsistencia.filter(a => a.registro).length}
-                                            {' / '}
-                                            {listaAsistencia.length} alumnos
+                                            Presentes: {listaAsistencia.filter(a => a.registro && a.registro.estado !== 'falta').length}
+                                            {' · '}Faltas: {listaAsistencia.filter(a => a.registro?.estado === 'falta').length}
+                                            {' · '}Pendientes: {alumnosPendientes.length}
                                         </p>
 
                                         <button
@@ -846,14 +944,23 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                                     >
                                                         <span>{alumno.nombre}</span>
 
-                                                        <span className={
-                                                            alumno.registro
-                                                                ? styles.estadoPresente
-                                                                : styles.estadoPendiente
-                                                        }>
-                                                            {alumno.registro
-                                                                ? '✓ Presente'
-                                                                : 'Pendiente'}
+                                                        <span
+                                                            className={
+                                                                alumno.registro?.estado === 'falta'
+                                                                    ? styles.estadoPendiente
+                                                                    : alumno.registro
+                                                                        ? styles.estadoPresente
+                                                                        : styles.estadoPendiente
+                                                            }
+                                                            style={alumno.registro?.estado === 'falta'
+                                                                ? { color: '#b42318', backgroundColor: '#fee4e2' }
+                                                                : undefined}
+                                                        >
+                                                            {alumno.registro?.estado === 'falta'
+                                                                ? '✕ Falta'
+                                                                : alumno.registro
+                                                                    ? '✓ Presente'
+                                                                    : 'Pendiente'}
                                                         </span>
                                                     </div>
                                                 ))
@@ -862,7 +969,25 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
                                     </>
                                 )}
 
-                                {!sesionAsistencia?.activa ? (
+                                {sesionAsistencia && plazoAsistenciaTerminado ? (
+                                    (alumnosPendientes.length > 0 || sesionAsistencia.activa) && (
+                                        <div style={{ marginTop: '14px', padding: '14px', borderRadius: '12px', background: '#fff7e6', border: '1px solid #f0d69a' }}>
+                                            <p style={{ margin: '0 0 10px', color: '#795400', fontWeight: 600 }}>
+                                                El tiempo terminó. Revisa los alumnos pendientes y confirma las faltas.
+                                            </p>
+                                            <button
+                                                type="button"
+                                                className={styles.btnCerrarAsistencia}
+                                                onClick={confirmarFaltasAsistencia}
+                                                disabled={procesandoAsistencia}
+                                            >
+                                                {procesandoAsistencia
+                                                    ? 'Confirmando...'
+                                                    : `Confirmar faltas (${alumnosPendientes.length}) y cerrar lista`}
+                                            </button>
+                                        </div>
+                                    )
+                                ) : !sesionAsistencia?.activa ? (
                                     <button
                                         type="button"
                                         className={styles.btnAbrirAsistencia}
