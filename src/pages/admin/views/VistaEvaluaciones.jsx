@@ -1,4 +1,3 @@
-
 import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from '../../../config/supabaseClient';
 import styles from './VistaEvaluaciones.css';
@@ -10,6 +9,7 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
     const [mensaje, setMensaje] = useState('');
     const [busqueda, setBusqueda] = useState('');
     const [filtroCalificacion, setFiltroCalificacion] = useState('todas');
+    const [escuelaSeleccionada, setEscuelaSeleccionada] = useState('todas');
     const [eliminandoId, setEliminandoId] = useState(null);
 
     const esAdministradorPlataforma =
@@ -293,10 +293,38 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
     };
 
     // ==========================================
+    // ESCUELAS DISPONIBLES PARA EL SELECTOR
+    // ==========================================
+    const escuelasDisponibles = useMemo(() => {
+        const unicas = new Map();
+        evaluaciones.forEach(e => {
+            if (e.escuelaId && !unicas.has(e.escuelaId)) {
+                unicas.set(e.escuelaId, {
+                    id: e.escuelaId,
+                    nombre: e.nombreEscuela
+                });
+            }
+        });
+        return Array.from(unicas.values()).sort((a, b) =>
+            a.nombre.localeCompare(b.nombre)
+        );
+    }, [evaluaciones]);
+
+    // ==========================================
+    // FILTRO GENERAL POR ESCUELA
+    // ==========================================
+    const evaluacionesPorEscuela = useMemo(() => {
+        if (escuelaSeleccionada === 'todas') return evaluaciones;
+        return evaluaciones.filter(
+            e => String(e.escuelaId) === String(escuelaSeleccionada)
+        );
+    }, [evaluaciones, escuelaSeleccionada]);
+
+    // ==========================================
     // FILTROS Y BÚSQUEDA
     // ==========================================
     const evaluacionesFiltradas = useMemo(() => {
-        return evaluaciones.filter(e => {
+        return evaluacionesPorEscuela.filter(e => {
             const texto = `
                 ${e.nombreProfesor}
                 ${e.nombreAula}
@@ -314,12 +342,12 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
 
             return coincideBusqueda && coincideCalificacion;
         });
-    }, [evaluaciones, busqueda, filtroCalificacion]);
+    }, [evaluacionesPorEscuela, busqueda, filtroCalificacion]);
 
     // ==========================================
     // ESTADÍSTICAS GENERALES
     // ==========================================
-    const total = evaluaciones.length;
+    const total = evaluacionesPorEscuela.length;
 
     const promedio = total
         ? evaluaciones.reduce(
@@ -329,11 +357,11 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
         : 0;
 
     const profesoresUnicos = new Set(
-        evaluaciones.map(e => e.profesor_id).filter(Boolean)
+        evaluacionesPorEscuela.map(e => e.profesor_id).filter(Boolean)
     ).size;
 
     const escuelasUnicas = new Set(
-        evaluaciones.map(e => e.escuelaId).filter(Boolean)
+        evaluacionesPorEscuela.map(e => e.escuelaId).filter(Boolean)
     ).size;
 
     // ==========================================
@@ -342,7 +370,7 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
     const estadisticasEscuelas = useMemo(() => {
         const grupos = new Map();
 
-        evaluaciones.forEach(e => {
+        evaluacionesPorEscuela.forEach(e => {
             if (!e.escuelaId) return;
 
             if (!grupos.has(e.escuelaId)) {
@@ -423,7 +451,7 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
                 };
             })
             .sort((a, b) => a.nombre.localeCompare(b.nombre));
-    }, [evaluaciones]);
+    }, [evaluacionesPorEscuela]);
 
     // ==========================================
     // CARGANDO
@@ -554,6 +582,24 @@ const VistaEvaluaciones = ({ perfil, esSuperAdmin }) => {
                                     Promedio de calificaciones y cantidad de
                                     evaluaciones recibidas.
                                 </p>
+                            </div>
+
+                            <div className={styles.filtroEscuela}>
+                                <label htmlFor="filtroEscuelaEvaluaciones">
+                                    Mostrar escuela
+                                </label>
+                                <select
+                                    id="filtroEscuelaEvaluaciones"
+                                    value={escuelaSeleccionada}
+                                    onChange={e => setEscuelaSeleccionada(e.target.value)}
+                                >
+                                    <option value="todas">Todas las escuelas</option>
+                                    {escuelasDisponibles.map(escuela => (
+                                        <option key={escuela.id} value={String(escuela.id)}>
+                                            {escuela.nombre}
+                                        </option>
+                                    ))}
+                                </select>
                             </div>
                         </div>
 

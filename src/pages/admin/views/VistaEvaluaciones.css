@@ -1,4 +1,3 @@
-
 .panel {
     width: 100%;
     animation: fadeEvaluaciones .3s ease;
@@ -812,3 +811,40 @@
         flex-wrap: wrap;
     }
 }
+
+/* SELECTOR DE ESCUELA */
+.filtroEscuela {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 220px;
+}
+
+.filtroEscuela label {
+    color: var(--color-texto-medio);
+    font-size: .76rem;
+    font-weight: 750;
+}
+
+.filtroEscuela select {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1.5px solid var(--color-borde);
+    border-radius: 11px;
+    background: var(--color-blanco);
+    color: var(--color-texto-oscuro);
+    font-size: .84rem;
+    outline: none;
+}
+
+.filtroEscuela select:focus {
+    border-color: var(--color-azul-fuerte);
+}
+
+@media (max-width: 520px) {
+    .filtroEscuela {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
