@@ -1,4 +1,3 @@
-
 /* ── Lista de aulas ───────────────────────────────────────── */
 
 .aulasList {
@@ -339,4 +338,67 @@
     .panelAsistencia {
         padding: 13px;
     }
+}
+
+
+/* ── Exportación de asistencia a Excel ─────────────────────── */
+.exportarAsistencia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 10px;
+    background: #f8fbff;
+}
+.exportarAsistencia h4 {
+    margin: 0;
+    color: var(--color-texto-oscuro);
+    font-size: .9rem;
+}
+.btnExportarExcel,
+.btnExportarExcelSecundario {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #217346;
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-principal);
+    cursor: pointer;
+}
+.btnExportarExcel:hover,
+.btnExportarExcelSecundario:hover { filter: brightness(.95); }
+.btnExportarExcel:disabled,
+.btnExportarExcelSecundario:disabled { opacity: .6; cursor: not-allowed; }
+.exportarFiltro {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+.exportarFiltro label {
+    min-width: 82px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+}
+.exportarFiltro input {
+    min-width: 145px;
+    padding: 8px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 7px;
+    font: inherit;
+}
+.btnExportarExcelSecundario { padding: 8px 11px; font-size: .78rem; }
+.exportarAsistencia small {
+    color: var(--color-texto-muted);
+    font-size: .73rem;
+    line-height: 1.4;
+}
+@media (max-width: 600px) {
+    .exportarFiltro { align-items: stretch; flex-direction: column; }
+    .exportarFiltro input,
+    .btnExportarExcelSecundario { width: 100%; }
 }

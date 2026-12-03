@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import * as XLSX from 'xlsx';
 import { supabase } from '../../../config/supabaseClient';
 import iconCurso from '../../../assets/iconos-ui/ui-curso.svg';
 import iconInicio from '../../../assets/iconos-ui/ui-inicio.svg';
@@ -68,6 +69,9 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
     const [cargandoAsistencia, setCargandoAsistencia] = useState(false);
     const [procesandoAsistencia, setProcesandoAsistencia] = useState(false);
     const [relojAsistencia, setRelojAsistencia] = useState(Date.now());
+    const [exportandoExcel, setExportandoExcel] = useState(false);
+    const [fechaExportacion, setFechaExportacion] = useState(obtenerFechaLocal());
+    const [fechaSemana, setFechaSemana] = useState(obtenerFechaLocal());
 
     useEffect(() => {
         if (userId) cargarAulas();
@@ -426,6 +430,192 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
             mostrarAlerta('error', 'No se pudieron confirmar las faltas: ' + error.message);
         } finally {
             setProcesandoAsistencia(false);
+        }
+    };
+
+
+    // ── Exportar asistencia a Excel ───────────────────────────
+    const fechaLocalDesdeDate = (fecha) => {
+        const year = fecha.getFullYear();
+        const month = String(fecha.getMonth() + 1).padStart(2, '0');
+        const day = String(fecha.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
+    const descargarExcelAsistencia = async (tipo) => {
+        if (!aulaAsistencia || exportandoExcel) return;
+
+        let fechaInicio = null;
+        let fechaFin = null;
+        let sufijo = 'historial';
+
+        if (tipo === 'dia') {
+            if (!fechaExportacion) {
+                mostrarAlerta('error', 'Selecciona una fecha para exportar.');
+                return;
+            }
+            fechaInicio = fechaExportacion;
+            fechaFin = fechaExportacion;
+            sufijo = `dia_${fechaExportacion}`;
+        }
+
+        if (tipo === 'semana') {
+            if (!fechaSemana) {
+                mostrarAlerta('error', 'Selecciona una fecha de la semana.');
+                return;
+            }
+            const seleccion = new Date(`${fechaSemana}T12:00:00`);
+            const diferenciaLunes = (seleccion.getDay() + 6) % 7;
+            const lunes = new Date(seleccion);
+            lunes.setDate(seleccion.getDate() - diferenciaLunes);
+            const domingo = new Date(lunes);
+            domingo.setDate(lunes.getDate() + 6);
+            fechaInicio = fechaLocalDesdeDate(lunes);
+            fechaFin = fechaLocalDesdeDate(domingo);
+            sufijo = `semana_${fechaInicio}_a_${fechaFin}`;
+        }
+
+        setExportandoExcel(true);
+        try {
+            let consultaSesiones = supabase
+                .from('sesiones_asistencia')
+                .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
+                .eq('aula_id', aulaAsistencia.id)
+                .order('fecha', { ascending: true });
+
+            if (fechaInicio && fechaFin) {
+                consultaSesiones = consultaSesiones
+                    .gte('fecha', fechaInicio)
+                    .lte('fecha', fechaFin);
+            }
+
+            const { data: sesiones, error: errorSesiones } = await consultaSesiones;
+            if (errorSesiones) throw errorSesiones;
+            if (!sesiones || sesiones.length === 0) {
+                mostrarAlerta('error', 'No hay sesiones de asistencia en el periodo seleccionado.');
+                return;
+            }
+
+            const idsSesiones = sesiones.map(sesion => sesion.id);
+            const { data: registros, error: errorRegistros } = await supabase
+                .from('asistencias')
+                .select('sesion_id, aula_id, alumno_id, hora_registro, estado')
+                .in('sesion_id', idsSesiones);
+            if (errorRegistros) throw errorRegistros;
+
+            const { data: inscritos, error: errorInscritos } = await supabase
+                .from('aula_alumnos')
+                .select('alumno_id, joined_at')
+                .eq('aula_id', aulaAsistencia.id);
+            if (errorInscritos) throw errorInscritos;
+
+            const idsAlumnos = [...new Set([
+                ...(inscritos || []).map(item => item.alumno_id),
+                ...(registros || []).map(item => item.alumno_id)
+            ])];
+
+            let perfiles = [];
+            if (idsAlumnos.length > 0) {
+                const { data, error: errorPerfiles } = await supabase
+                    .from('perfiles')
+                    .select('id, nombre, apellido, apellido_paterno, apellido_materno, username')
+                    .in('id', idsAlumnos);
+                if (errorPerfiles) throw errorPerfiles;
+                perfiles = data || [];
+            }
+
+            const nombrePorId = new Map(perfiles.map(alumno => {
+                const nombre = [
+                    alumno.nombre,
+                    alumno.apellido_paterno || alumno.apellido,
+                    alumno.apellido_materno
+                ].filter(Boolean).join(' ');
+                return [alumno.id, nombre || alumno.username || 'Alumno'];
+            }));
+
+            const filas = [];
+
+            sesiones.forEach(sesion => {
+                const registrosSesion = (registros || []).filter(
+                    registro => registro.sesion_id === sesion.id
+                );
+                // Considerar inscritos a quienes ya pertenecían al aula en la fecha
+                // de la sesión; así no se marcan como pendientes alumnos incorporados después.
+                const idsInscritosEnEsaFecha = (inscritos || [])
+                    .filter(item => {
+                        if (!item.joined_at) return true;
+                        const fechaIngreso = new Intl.DateTimeFormat('en-CA', {
+                            timeZone: 'America/Matamoros',
+                            year: 'numeric',
+                            month: '2-digit',
+                            day: '2-digit'
+                        }).format(new Date(item.joined_at));
+                        return fechaIngreso <= sesion.fecha;
+                    })
+                    .map(item => item.alumno_id);
+
+                const idsDeSesion = [...new Set([
+                    ...idsInscritosEnEsaFecha,
+                    ...registrosSesion.map(registro => registro.alumno_id)
+                ])];
+
+                idsDeSesion.forEach(alumnoId => {
+                    const registro = registrosSesion.find(item => item.alumno_id === alumnoId);
+                    filas.push({
+                        'Aula': aulaAsistencia.nombre,
+                        'Alumno': nombrePorId.get(alumnoId) || 'Alumno',
+                        'Fecha': sesion.fecha,
+                        'Hora de apertura': sesion.hora_apertura
+                            ? new Date(sesion.hora_apertura).toLocaleTimeString('es-MX')
+                            : '—',
+                        'Hora de registro': registro?.hora_registro
+                            ? new Date(registro.hora_registro).toLocaleTimeString('es-MX')
+                            : '—',
+                        'Estado': registro?.estado === 'falta'
+                            ? 'Falta'
+                            : registro
+                                ? (registro.estado === 'retardo' ? 'Retardo' : 'Presente')
+                                : 'Pendiente',
+                        'Lista cerrada': sesion.activa ? 'No' : 'Sí'
+                    });
+                });
+            });
+
+            const totalPresentes = filas.filter(fila => fila.Estado === 'Presente').length;
+            const totalRetardos = filas.filter(fila => fila.Estado === 'Retardo').length;
+            const totalFaltas = filas.filter(fila => fila.Estado === 'Falta').length;
+            const totalPendientes = filas.filter(fila => fila.Estado === 'Pendiente').length;
+
+            const hojaAsistencias = XLSX.utils.json_to_sheet(filas);
+            hojaAsistencias['!cols'] = [
+                { wch: 24 }, { wch: 30 }, { wch: 14 }, { wch: 18 },
+                { wch: 18 }, { wch: 16 }, { wch: 16 }
+            ];
+            const resumen = [
+                { 'Concepto': 'Aula', 'Total': aulaAsistencia.nombre },
+                { 'Concepto': 'Sesiones incluidas', 'Total': sesiones.length },
+                { 'Concepto': 'Presentes', 'Total': totalPresentes },
+                { 'Concepto': 'Retardos', 'Total': totalRetardos },
+                { 'Concepto': 'Faltas', 'Total': totalFaltas },
+                { 'Concepto': 'Pendientes', 'Total': totalPendientes }
+            ];
+            const hojaResumen = XLSX.utils.json_to_sheet(resumen);
+            hojaResumen['!cols'] = [{ wch: 24 }, { wch: 30 }];
+
+            const libro = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(libro, hojaAsistencias, 'Asistencias');
+            XLSX.utils.book_append_sheet(libro, hojaResumen, 'Resumen');
+
+            const nombreSeguro = (aulaAsistencia.nombre || 'aula')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-zA-Z0-9_-]+/g, '_');
+            XLSX.writeFile(libro, `Asistencias_${nombreSeguro}_${sufijo}.xlsx`);
+            mostrarAlerta('success', 'El archivo Excel se generó correctamente.');
+        } catch (error) {
+            mostrarAlerta('error', 'No se pudo exportar el Excel: ' + error.message);
+        } finally {
+            setExportandoExcel(false);
         }
     };
 
@@ -916,6 +1106,53 @@ const VistaMisAulas = ({ userId, escuelaId }) => {
 
                                 {sesionAsistencia && (
                                     <>
+                                        <div className={styles.exportarAsistencia}>
+                                            <h4>📊 Descargar asistencia en Excel</h4>
+                                            <button
+                                                type="button"
+                                                className={styles.btnExportarExcel}
+                                                onClick={() => descargarExcelAsistencia('aula')}
+                                                disabled={exportandoExcel}
+                                            >
+                                                {exportandoExcel ? 'Generando Excel...' : 'Descargar historial del aula'}
+                                            </button>
+                                            <div className={styles.exportarFiltro}>
+                                                <label htmlFor="fecha-exportar-asistencia">Por día</label>
+                                                <input
+                                                    id="fecha-exportar-asistencia"
+                                                    type="date"
+                                                    value={fechaExportacion}
+                                                    onChange={e => setFechaExportacion(e.target.value)}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    className={styles.btnExportarExcelSecundario}
+                                                    onClick={() => descargarExcelAsistencia('dia')}
+                                                    disabled={exportandoExcel}
+                                                >
+                                                    Descargar día
+                                                </button>
+                                            </div>
+                                            <div className={styles.exportarFiltro}>
+                                                <label htmlFor="fecha-exportar-semana">Por semana</label>
+                                                <input
+                                                    id="fecha-exportar-semana"
+                                                    type="date"
+                                                    value={fechaSemana}
+                                                    onChange={e => setFechaSemana(e.target.value)}
+                                                />
+                                                <button
+                                                    type="button"
+                                                    className={styles.btnExportarExcelSecundario}
+                                                    onClick={() => descargarExcelAsistencia('semana')}
+                                                    disabled={exportandoExcel}
+                                                >
+                                                    Descargar semana
+                                                </button>
+                                            </div>
+                                            <small>La semana se calcula de lunes a domingo. Los alumnos sin registro aparecen como pendientes.</small>
+                                        </div>
+
                                         <p className={styles.resumenAsistencia}>
                                             Presentes: {listaAsistencia.filter(a => a.registro && a.registro.estado !== 'falta').length}
                                             {' · '}Faltas: {listaAsistencia.filter(a => a.registro?.estado === 'falta').length}
