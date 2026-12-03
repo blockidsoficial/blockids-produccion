@@ -12,6 +12,21 @@ import { celebrarLogrosNuevos } from '../../../services/gamificationService';
  * Agrega o modifica términos según las reglas de BLOCKIDS.
  * Este filtro de interfaz no sustituye la validación del servidor.
  */
+// El alumno puede registrar asistencia durante las primeras dos horas.
+const LIMITE_ASISTENCIA_MS = 2 * 60 * 60 * 1000;
+
+const obtenerFechaLocal = () => {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/Matamoros',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(new Date());
+
+    const obtener = (tipo) => partes.find((parte) => parte.type === tipo)?.value;
+    return `${obtener('year')}-${obtener('month')}-${obtener('day')}`;
+};
+
 const PALABRAS_PROHIBIDAS = [
     'puta','puto','putas','putos','mierda','mierdas','pendejo','pendeja','pendejos','pendejas','cabron','cabrona','cabrones',
     'chingar','chingada','chingado','chingados','chingada madre','verga','vergas','culero','culera','culeros','idiota',
@@ -93,6 +108,12 @@ const VistaMisAulas = ({
     const [registrandoAsistencia, setRegistrandoAsistencia] = useState({});
     const [mensajeAsistencia, setMensajeAsistencia] = useState({});
     const [errorAsistencia, setErrorAsistencia] = useState('');
+    const [relojAsistencia, setRelojAsistencia] = useState(Date.now());
+
+    useEffect(() => {
+        const intervalo = setInterval(() => setRelojAsistencia(Date.now()), 1000);
+        return () => clearInterval(intervalo);
+    }, []);
 
     const cargarAsistencia = async () => {
         if (!userId || misAulas.length === 0) {
@@ -107,17 +128,23 @@ const VistaMisAulas = ({
         try {
             const idsAulas = misAulas.map((aula) => aula.id);
 
+            // Consultar la sesión de hoy aunque esté cerrada, para que el
+            // alumno pueda ver la falta después de que el profesor la confirme.
             const { data: sesiones, error: sesionesError } = await supabase
                 .from('sesiones_asistencia')
-                .select('id, aula_id, fecha, hora_apertura')
+                .select('id, aula_id, fecha, hora_apertura, hora_cierre, activa')
                 .in('aula_id', idsAulas)
-                .eq('activa', true);
+                .eq('fecha', obtenerFechaLocal())
+                .order('hora_apertura', { ascending: false });
 
             if (sesionesError) throw sesionesError;
 
             const sesionesPorAula = {};
             (sesiones || []).forEach((sesion) => {
-                sesionesPorAula[sesion.aula_id] = sesion;
+                // La consulta viene ordenada de más reciente a más antigua.
+                if (!sesionesPorAula[sesion.aula_id]) {
+                    sesionesPorAula[sesion.aula_id] = sesion;
+                }
             });
             setSesionesActivas(sesionesPorAula);
 
@@ -130,7 +157,7 @@ const VistaMisAulas = ({
 
             const { data: registros, error: registrosError } = await supabase
                 .from('asistencias')
-                .select('id, sesion_id, hora_registro')
+                .select('id, sesion_id, hora_registro, estado')
                 .eq('alumno_id', userId)
                 .in('sesion_id', idsSesiones);
 
@@ -159,7 +186,15 @@ const VistaMisAulas = ({
 
     const registrarAsistencia = async (aula) => {
         const sesion = sesionesActivas[aula.id];
-        if (!sesion || !userId || registrandoAsistencia[aula.id]) return;
+        if (!sesion || !sesion.activa || !userId || registrandoAsistencia[aula.id]) return;
+        const limite = new Date(sesion.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS;
+        if (Date.now() >= limite) {
+            setMensajeAsistencia((actual) => ({
+                ...actual,
+                [aula.id]: 'El tiempo para registrar asistencia terminó. El profesor confirmará las faltas.'
+            }));
+            return;
+        }
 
         setRegistrandoAsistencia((actual) => ({
             ...actual,
@@ -177,7 +212,7 @@ const VistaMisAulas = ({
                     alumno_id: userId,
                     estado: 'presente'
                 })
-                .select('id, sesion_id, hora_registro')
+                .select('id, sesion_id, hora_registro, estado')
                 .single();
 
             if (insertError) {
@@ -881,41 +916,77 @@ const VistaMisAulas = ({
                                     <span className={styles.asistenciaAlumnoTitulo}>
                                         Asistencia
                                     </span>
-                                    {sesionesActivas[aula.id] ? (
-                                        asistenciasPropias[sesionesActivas[aula.id].id] ? (
-                                            <span className={styles.asistenciaRegistrada}>
-                                                ✓ Registrada
+                                    {sesionesActivas[aula.id] ? (() => {
+                                        const sesion = sesionesActivas[aula.id];
+                                        const registro = asistenciasPropias[sesion.id];
+                                        const horaLimite = new Date(sesion.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS;
+                                        const plazoTerminado = relojAsistencia >= horaLimite;
+
+                                        if (registro?.estado === 'falta') {
+                                            return (
+                                                <span className={styles.asistenciaCerrada}>
+                                                    ✕ Falta confirmada
+                                                </span>
+                                            );
+                                        }
+                                        if (registro) {
+                                            return (
+                                                <span className={styles.asistenciaRegistrada}>
+                                                    ✓ Presente
+                                                </span>
+                                            );
+                                        }
+                                        if (plazoTerminado) {
+                                            return (
+                                                <span className={styles.asistenciaCerrada}>
+                                                    Tiempo de registro terminado
+                                                </span>
+                                            );
+                                        }
+                                        if (sesion.activa) {
+                                            return (
+                                                <span className={styles.asistenciaAbierta}>
+                                                    Lista abierta
+                                                </span>
+                                            );
+                                        }
+                                        return (
+                                            <span className={styles.asistenciaCerrada}>
+                                                Lista cerrada
                                             </span>
-                                        ) : (
-                                            <span className={styles.asistenciaAbierta}>
-                                                Lista abierta
-                                            </span>
-                                        )
-                                    ) : (
+                                        );
+                                    })() : (
                                         <span className={styles.asistenciaCerrada}>
-                                            Lista cerrada
+                                            Sin lista de hoy
                                         </span>
                                     )}
                                 </div>
 
-                                {sesionesActivas[aula.id] && (
-                                    <button
-                                        type="button"
-                                        className={styles.btnRegistrarAsistencia}
-                                        onClick={() => registrarAsistencia(aula)}
-                                        disabled={
-                                            !!asistenciasPropias[sesionesActivas[aula.id].id] ||
-                                            !!registrandoAsistencia[aula.id] ||
-                                            cargandoAsistencia
-                                        }
-                                    >
-                                        {registrandoAsistencia[aula.id]
-                                            ? 'Registrando...'
-                                            : asistenciasPropias[sesionesActivas[aula.id].id]
-                                                ? 'Asistencia registrada'
+                                {sesionesActivas[aula.id] && (() => {
+                                    const sesion = sesionesActivas[aula.id];
+                                    const registro = asistenciasPropias[sesion.id];
+                                    const plazoTerminado = relojAsistencia >= (
+                                        new Date(sesion.hora_apertura).getTime() + LIMITE_ASISTENCIA_MS
+                                    );
+                                    const puedeRegistrar = sesion.activa && !plazoTerminado && !registro;
+
+                                    if (!puedeRegistrar) return null;
+                                    return (
+                                        <button
+                                            type="button"
+                                            className={styles.btnRegistrarAsistencia}
+                                            onClick={() => registrarAsistencia(aula)}
+                                            disabled={
+                                                !!registrandoAsistencia[aula.id] ||
+                                                cargandoAsistencia
+                                            }
+                                        >
+                                            {registrandoAsistencia[aula.id]
+                                                ? 'Registrando...'
                                                 : '✓ Registrar asistencia'}
-                                    </button>
-                                )}
+                                        </button>
+                                    );
+                                })()}
 
                                 {mensajeAsistencia[aula.id] && (
                                     <p className={styles.mensajeAsistencia}>

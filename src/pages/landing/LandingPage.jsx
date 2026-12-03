@@ -181,64 +181,77 @@ const LandingPage = ({ session, rolPerfil }) => {
                 <div className={styles.heroContent}>
                     <div className={styles.heroLeft}>
                         <div className={styles.heroCarousel}>
-                            <div className={styles.heroCarouselEtiqueta}>
-                                <span className={styles.heroCarouselPunto} />
-                                APRENDE PROGRAMANDO
+                            <div className={styles.heroCarouselEncabezado}>
+                                <div className={styles.heroCarouselEtiqueta}>
+                                    <span className={styles.heroCarouselPunto} />
+                                    IDEAS QUE SE CONVIERTEN EN CÓDIGO
+                                </div>
+                                <div className={styles.heroCarouselControles}>
+                                    <button
+                                        type="button"
+                                        className={styles.heroFlecha}
+                                        onClick={() => cambiarDiapositiva(-1)}
+                                        aria-label="Ver tarjetas anteriores"
+                                    >
+                                        ‹
+                                    </button>
+                                    <div className={styles.heroIndicadores} aria-label="Seleccionar frase">
+                                        {DIAPOSITIVAS_HERO.map((diapositiva, indice) => (
+                                            <button
+                                                key={diapositiva.inicio}
+                                                type="button"
+                                                className={`${styles.heroIndicador} ${indice === diapositivaActual ? styles.heroIndicadorActivo : ''}`}
+                                                onClick={() => setDiapositivaActual(indice)}
+                                                aria-label={`Mostrar frase ${indice + 1}`}
+                                                aria-current={indice === diapositivaActual ? 'true' : undefined}
+                                            />
+                                        ))}
+                                    </div>
+                                    <button
+                                        type="button"
+                                        className={styles.heroFlecha}
+                                        onClick={() => cambiarDiapositiva(1)}
+                                        aria-label="Ver tarjetas siguientes"
+                                    >
+                                        ›
+                                    </button>
+                                </div>
                             </div>
 
-                            <div className={styles.heroSlide} key={diapositivaActual}>
-                                <div className={styles.scratchBlocks} aria-label="Ejemplo de bloques de programación">
-                                    {DIAPOSITIVAS_HERO[diapositivaActual].bloques.map((bloque, indice) => (
-                                        <div
-                                            key={`${diapositivaActual}-${indice}`}
-                                            className={`${styles.scratchBlock} ${styles[`scratch${bloque.tipo}`]}`}
-                                            style={{ animationDelay: `${indice * 100}ms` }}
+                            <div className={styles.heroCarruselVentana} aria-label="Carrusel horizontal de bloques de programación y frases motivacionales">
+                                <div
+                                    className={styles.heroCarruselPista}
+                                    style={{ transform: `translateX(-${diapositivaActual * 264}px)` }}
+                                >
+                                    {[...DIAPOSITIVAS_HERO, ...DIAPOSITIVAS_HERO].map((diapositiva, indiceTarjeta) => (
+                                        <article
+                                            key={`${diapositiva.inicio}-${indiceTarjeta}`}
+                                            className={styles.heroTarjeta}
+                                            aria-hidden={indiceTarjeta >= DIAPOSITIVAS_HERO.length}
                                         >
-                                            <span>{bloque.texto}</span>
-                                            <strong>{bloque.detalle}</strong>
-                                        </div>
+                                            <div className={styles.heroTarjetaBloques} aria-label="Bloques de programación">
+                                                {diapositiva.bloques.slice(0, 3).map((bloque, indice) => (
+                                                    <div
+                                                        key={`${indiceTarjeta}-${indice}`}
+                                                        className={`${styles.scratchBlock} ${styles[`scratch${bloque.tipo}`]}`}
+                                                        style={{ animationDelay: `${indice * 90}ms` }}
+                                                    >
+                                                        <span>{bloque.texto}</span>
+                                                        <strong>{bloque.detalle}</strong>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                            <div className={styles.heroTarjetaTexto}>
+                                                <span className={styles.heroTarjetaEtiqueta}>BLOCKIDS TE INSPIRA</span>
+                                                <h2>
+                                                    {diapositiva.inicio}{' '}
+                                                    <span>{diapositiva.resaltado}</span>
+                                                </h2>
+                                                <p>Imagina, experimenta y crea algo increíble.</p>
+                                            </div>
+                                        </article>
                                     ))}
                                 </div>
-
-                                <div className={styles.heroFrase}>
-                                    <span className={styles.heroFraseMini}>BLOCKIDS TE INSPIRA</span>
-                                    <h1>
-                                        {DIAPOSITIVAS_HERO[diapositivaActual].inicio}{' '}
-                                        <span>{DIAPOSITIVAS_HERO[diapositivaActual].resaltado}</span>
-                                    </h1>
-                                    <p>Imagina, experimenta y convierte tus ideas en proyectos increíbles.</p>
-                                </div>
-                            </div>
-
-                            <div className={styles.heroCarouselControles}>
-                                <button
-                                    type="button"
-                                    className={styles.heroFlecha}
-                                    onClick={() => cambiarDiapositiva(-1)}
-                                    aria-label="Ver diapositiva anterior"
-                                >
-                                    ‹
-                                </button>
-                                <div className={styles.heroIndicadores} aria-label="Seleccionar diapositiva">
-                                    {DIAPOSITIVAS_HERO.map((diapositiva, indice) => (
-                                        <button
-                                            key={diapositiva.inicio}
-                                            type="button"
-                                            className={`${styles.heroIndicador} ${indice === diapositivaActual ? styles.heroIndicadorActivo : ''}`}
-                                            onClick={() => setDiapositivaActual(indice)}
-                                            aria-label={`Ir a la diapositiva ${indice + 1}`}
-                                            aria-current={indice === diapositivaActual ? 'true' : undefined}
-                                        />
-                                    ))}
-                                </div>
-                                <button
-                                    type="button"
-                                    className={styles.heroFlecha}
-                                    onClick={() => cambiarDiapositiva(1)}
-                                    aria-label="Ver siguiente diapositiva"
-                                >
-                                    ›
-                                </button>
                             </div>
                         </div>
 
