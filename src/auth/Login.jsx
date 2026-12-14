@@ -1,10 +1,10 @@
-﻿
+
 import React, { useState } from 'react';
 import { useHistory, Link } from 'react-router-dom';
 import { supabase } from '../config/supabaseClient';
 import styles from './Login.css';
 import xolotlSaludando from '../assets/xolotl/xolotl-saludando.svg';
-import logoXolotl from '../assets/logos/logo-horizontal-colores.svg';
+import logoGatito from '../assets/logos/logo-horizontal-colores.svg';
 import IconoOjo from '../components/IconoOjo/IconoOjo';
 
 // ============================================
@@ -336,7 +336,7 @@ const Login = ({ mensajeSistema }) => {
 
                 <img
                     src={xolotlSaludando}
-                    alt="Xolotl saludando"
+                    alt="Gatito saludando"
                     className={styles.xolotlImg}
                 />
 
@@ -354,7 +354,7 @@ const Login = ({ mensajeSistema }) => {
             <div className={styles.rightColumn}>
 
                 <img
-                    src={logoXolotl}
+                    src={logoGatito}
                     alt="Blockids"
                     className={styles.logoImg}
                 />

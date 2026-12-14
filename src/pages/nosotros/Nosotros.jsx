@@ -7,7 +7,7 @@ import Navbar from '../landing/Navbar.jsx';
 import Footer from '../landing/Footer.jsx';
 import Aliados from '../landing/Aliados.jsx';
 
-/* ── Xolotl ───────────────────────────────────────────────── */
+/* ── Gatito ───────────────────────────────────────────────── */
 import xolotlN1      from '../../assets/xolotl/xolotl-explorando.svg';
 import xolotlN4     from '../../assets/xolotl/xolotl-excelente.svg';
 import xolotlN2      from '../../assets/xolotl/xolotl-levantandobloque.svg';
@@ -179,7 +179,7 @@ const Nosotros = ({ session, rolPerfil }) => {
                             </p>
                         </div>
                         <div className={styles.nosotrosHeroImagen}>
-                            <img src={xolotlN1} alt="Xolotl explorando ideas de programación" />
+                            <img src={xolotlN1} alt="Gatito explorando ideas de programación" />
                         </div>
                     </div>
                 </div>
@@ -210,7 +210,7 @@ const Nosotros = ({ session, rolPerfil }) => {
                 <div className={styles.container}>
                     <div className={styles.padresGrid}>
                         <div className={styles.padresImgWrap}>
-                            <img src={xolotlPadres} alt="Para maestros y alumnos" className={styles.padresXolotl} />
+                            <img src={xolotlPadres} alt="Para maestros y alumnos" className={styles.padresGatito} />
                         </div>
                         <div className={styles.padresTexto}>
                             <h2 className={styles.secTitulo} style={{ textAlign: 'left' }}>
@@ -254,7 +254,7 @@ const Nosotros = ({ session, rolPerfil }) => {
                     <div className={styles.nivelesGrid}>
                         {NIVELES.map((n) => (
                             <div key={n.titulo} className={styles.nivelCard}>
-                                <img src={n.xolotl} alt={n.titulo} className={styles.nivelXolotl} />
+                                <img src={n.xolotl} alt={n.titulo} className={styles.nivelGatito} />
                                 <span
                                     className={styles.nivelBadge}
                                     style={{ background: n.badgeColor }}

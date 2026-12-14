@@ -2,7 +2,7 @@ import React from 'react';
 import PropTypes from 'prop-types';
 import {avatarDePerfil} from '../../lib/avatares';
 
-// Avatar redondo con la ilustración de Xolotl del perfil (o la que le toca por
+// Avatar redondo con la ilustración de Gatito del perfil (o la que le toca por
 // defecto según su usuario). `avatarUrl` es perfiles.avatar_url.
 const AvatarUsuario = ({avatarUrl, username, size = 40, title}) => {
     const avatar = avatarDePerfil(avatarUrl, username);

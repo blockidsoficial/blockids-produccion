@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { supabase } from '../../config/supabaseClient';
 import styles from './EntornoWrapper.css';
@@ -289,7 +289,7 @@ const EntornoWrapper = ({ children }) => {
         return (
             <div className={styles.blocker}>
                 <img src={logoHorizontal} alt="Blockids" className={styles.blockerLogo} />
-                <img src={xolotlSorprendido} alt="Xolotl sorprendido" className={styles.blockerXolotl} />
+                <img src={xolotlSorprendido} alt="Gatito sorprendido" className={styles.blockerGatito} />
                 <h2 className={styles.blockerTitulo}>¡Ups! Necesitamos más espacio.</h2>
                 <p className={styles.blockerDesc}>
                     Para poder construir proyectos increíbles, Blockids necesita una pantalla más grande.

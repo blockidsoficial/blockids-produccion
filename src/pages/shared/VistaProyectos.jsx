@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { supabase } from '../../config/supabaseClient';
 import styles from './VistaProyectos.css';
@@ -373,7 +373,7 @@ const VistaProyectos = ({ userId }) => {
             </div>
 
             <div className={styles.infoTip}>
-                <img src={xolotlIdea} alt="" className={styles.infoXolotl} />
+                <img src={xolotlIdea} alt="" className={styles.infoGatito} />
                 <p>Tus proyectos se guardan automáticamente. ¡Sigue creando!</p>
             </div>
         </div>

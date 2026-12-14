@@ -1,6 +1,6 @@
-﻿import messages from './tag-messages.js';
+import messages from './tag-messages.js';
 export default [
-    {tag: 'xolotls',              intlLabel: messages.xolotls},
+    {tag: 'gatitos',              intlLabel: messages.gatitos},
     {tag: 'humanos',              intlLabel: messages.humanos},
     {tag: 'personajes',           intlLabel: messages.personajes},
     {tag: 'animales',             intlLabel: messages.animales},

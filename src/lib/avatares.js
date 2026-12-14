@@ -1,4 +1,4 @@
-// Avatares de los alumnos: ilustraciones de Xolotl.
+// Avatares de los alumnos: ilustraciones de Gatito.
 //
 // En perfiles.avatar_url se guarda solo la CLAVE ("xolotl-idea"), no una URL:
 // así los archivos pueden cambiar de hash/ubicación sin tocar la base de datos.

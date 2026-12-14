@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { supabase } from '../../config/supabaseClient';
 import DashboardLayout from '../../layouts/DashboardLayout';
@@ -268,7 +268,7 @@ const DashboardProfesor = () => {
                         ))}
                     </div>
 
-                    {/* Grid inferior: Actividad + Xolotl */}
+                    {/* Grid inferior: Actividad + Gatito */}
                     <div className={styles.mainGridInicio}>
 
                         {/* Actividad Reciente */}
@@ -307,11 +307,11 @@ const DashboardProfesor = () => {
                             )}
                         </div>
 
-                        {/* Xolotl motivacional (mensaje rotativo, cambia una vez por día) */}
+                        {/* Gatito motivacional (mensaje rotativo, cambia una vez por día) */}
                         <div className={styles.xolotlCard}>
                             <img
                                 src={xolotlMotivacional}
-                                alt="Xolotl motivacional"
+                                alt="Gatito motivacional"
                                 className={styles.xolotlImg}
                                 width="70"
                             />

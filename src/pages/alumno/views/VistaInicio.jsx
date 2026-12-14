@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHistory } from 'react-router-dom';
 import { supabase } from '../../../config/supabaseClient';
 import { tipDelDia } from '../../../lib/frase-del-dia';
@@ -143,7 +143,7 @@ const VistaInicio = ({ userId, misAulas, aulaIds, onNavigate }) => {
                         ¡Ir a Programar!
                     </button>
                 </div>
-                <img src={xolotlBravo} alt="" className={styles.heroXolotl} />
+                <img src={xolotlBravo} alt="" className={styles.heroGatito} />
             </div>
 
             {/* ── Fila 1: Mi(s) Aula(s) + Mis Logros ── */}
@@ -198,7 +198,7 @@ const VistaInicio = ({ userId, misAulas, aulaIds, onNavigate }) => {
                         <img src={iconFavorito} alt="" className={styles.cardHeaderIcon} />
                         <span className={styles.cardHeaderLabel}>Mis Logros</span>
                     </div>
-                    <img src={xolotlGanador} alt="Xolotl ganador" width="80" className={styles.logrosXolotl} />
+                    <img src={xolotlGanador} alt="Gatito ganador" width="80" className={styles.logrosGatito} />
                     <p className={styles.nivelLabel}>Nivel {xpInfo.nivel}</p>
                     <div className={styles.xpBarWrap}>
                         <div className={styles.xpBar}>
@@ -282,7 +282,7 @@ const VistaInicio = ({ userId, misAulas, aulaIds, onNavigate }) => {
 
             {/* ── Fila 3: Tip del Día (rotativo, cambia una vez por día) ── */}
             <div className={styles.tipBanner}>
-                <img src={xolotlIdea} alt="Xolotl con idea" width="50" className={styles.tipXolotl} />
+                <img src={xolotlIdea} alt="Gatito con idea" width="50" className={styles.tipGatito} />
                 <p className={styles.tipTexto}>
                     <strong>Tip del día:</strong> {tipDelDia()}
                 </p>

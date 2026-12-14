@@ -1,0 +1,254 @@
+[
+    {
+        "name": "Default",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "aefb944448888d5c6793ebd59ba205fb",
+        "bitmapResolution": 1,
+        "md5ext": "aefb944448888d5c6793ebd59ba205fb.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 239.94,
+        "rotationCenterY": 180.15
+    },
+    {
+        "name": "Baseball",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "15e9697fbc111fcb4dbd18e4393bbcc6",
+        "bitmapResolution": 1,
+        "md5ext": "15e9697fbc111fcb4dbd18e4393bbcc6.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 306.32,
+        "rotationCenterY": 231.84
+    },
+    {
+        "name": "Cuarto",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "8a18274fde1291d5fdad966670bffeff",
+        "bitmapResolution": 1,
+        "md5ext": "8a18274fde1291d5fdad966670bffeff.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 570.5,
+        "rotationCenterY": 401.5
+    },
+    {
+        "name": "Cuarto 2",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "19da99d62f6f7348f37a67283a25fbd7",
+        "bitmapResolution": 1,
+        "md5ext": "19da99d62f6f7348f37a67283a25fbd7.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 569.5,
+        "rotationCenterY": 402
+    },
+    {
+        "name": "Cielo Azul",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "f6a0a74168bdb788d6b1586d2e351de8",
+        "bitmapResolution": 1,
+        "md5ext": "f6a0a74168bdb788d6b1586d2e351de8.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 245.78,
+        "rotationCenterY": 182.93
+    },
+    {
+        "name": "Campo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "c4939233760215ebd5b77654f86b566c",
+        "bitmapResolution": 1,
+        "md5ext": "c4939233760215ebd5b77654f86b566c.png",
+        "dataFormat": "png",
+        "rotationCenterX": 247,
+        "rotationCenterY": 179.5
+    },
+    {
+        "name": "Castillo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "951765ee7f7370f120c9df20b577c22f",
+        "bitmapResolution": 2,
+        "md5ext": "951765ee7f7370f120c9df20b577c22f.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Ciudad Noche con Calle",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "14443ad7907b6479d7562a12b8ae0efb",
+        "bitmapResolution": 2,
+        "md5ext": "14443ad7907b6479d7562a12b8ae0efb.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Ciudad Noche",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "6fdc795ff487204f72740567be5f64f9",
+        "bitmapResolution": 2,
+        "md5ext": "6fdc795ff487204f72740567be5f64f9.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Cuidad",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "b789f372a627af3c6bb878b59dfd6456",
+        "bitmapResolution": 1,
+        "md5ext": "b789f372a627af3c6bb878b59dfd6456.png",
+        "dataFormat": "png",
+        "rotationCenterX": 245,
+        "rotationCenterY": 163.5
+    },
+    {
+        "name": "Escuela",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "267558ee819e075ece52e1be50a4c64a",
+        "bitmapResolution": 1,
+        "md5ext": "267558ee819e075ece52e1be50a4c64a.png",
+        "dataFormat": "png",
+        "rotationCenterX": 240,
+        "rotationCenterY": 173.5
+    },
+    {
+        "name": "Galaxia",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "5fab1922f254ae9fd150162c3e392bef",
+        "bitmapResolution": 2,
+        "md5ext": "5fab1922f254ae9fd150162c3e392bef.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Granja",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "87ac560211004b174213bf34f899dcb0",
+        "bitmapResolution": 1,
+        "md5ext": "87ac560211004b174213bf34f899dcb0.png",
+        "dataFormat": "png",
+        "rotationCenterX": 240,
+        "rotationCenterY": 180
+    },
+    {
+        "name": "Invierno",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "69c0d879a9d73c9adda08d129ccb6994",
+        "bitmapResolution": 1,
+        "md5ext": "69c0d879a9d73c9adda08d129ccb6994.svg",
+        "dataFormat": "svg",
+        "rotationCenterX": 241.08,
+        "rotationCenterY": 177.78
+    },
+    {
+        "name": "Noche",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "c64f83f6c221c69511c8aab0ec3d60e1",
+        "bitmapResolution": 1,
+        "md5ext": "c64f83f6c221c69511c8aab0ec3d60e1.jpg",
+        "dataFormat": "jpg",
+        "rotationCenterX": 240,
+        "rotationCenterY": 180
+    },
+    {
+        "name": "Pared",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "5a2889152e0a22efe36945b3b43eee78",
+        "bitmapResolution": 2,
+        "md5ext": "5a2889152e0a22efe36945b3b43eee78.jpg",
+        "dataFormat": "jpg",
+        "rotationCenterX": 960,
+        "rotationCenterY": 960
+    },
+    {
+        "name": "Pasillo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "ea86ca30b346f27ca5faf1254f6a31e3",
+        "bitmapResolution": 2,
+        "md5ext": "ea86ca30b346f27ca5faf1254f6a31e3.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    },
+    {
+        "name": "Pesca",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "8170f5fdcdd02cf5b1ce3ec75ac88575",
+        "bitmapResolution": 1,
+        "md5ext": "8170f5fdcdd02cf5b1ce3ec75ac88575.png",
+        "dataFormat": "png",
+        "rotationCenterX": 240,
+        "rotationCenterY": 180.5
+    },
+    {
+        "name": "Playa",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "63206b27ca11194470626feef6777801",
+        "bitmapResolution": 1,
+        "md5ext": "63206b27ca11194470626feef6777801.png",
+        "dataFormat": "png",
+        "rotationCenterX": 240,
+        "rotationCenterY": 180
+    },
+    {
+        "name": "Teatro - Escenario",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "185c5f6cdb0dac29a88860481d28439d",
+        "bitmapResolution": 1,
+        "md5ext": "185c5f6cdb0dac29a88860481d28439d.png",
+        "dataFormat": "png",
+        "rotationCenterX": 240,
+        "rotationCenterY": 180
+    },
+    {
+        "name": "X Y - Fondo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "4eec0e1db92b8dea3e5bee25105e8f46",
+        "bitmapResolution": 2,
+        "md5ext": "4eec0e1db92b8dea3e5bee25105e8f46.png",
+        "dataFormat": "png",
+        "rotationCenterX": 480,
+        "rotationCenterY": 360
+    }
+]

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useHistory, useLocation } from 'react-router-dom';
 import { supabase } from '../../config/supabaseClient';
 import DashboardLayout from '../../layouts/DashboardLayout';
@@ -435,9 +435,9 @@ const DashboardAlumno = () => {
 
                         <img
                             src={xolotlExplicando}
-                            alt="Xolotl explicando"
+                            alt="Gatito explicando"
                             width="120"
-                            className={styles.joinXolotl}
+                            className={styles.joinGatito}
                         />
 
                         <h2 className={styles.joinTitle}>

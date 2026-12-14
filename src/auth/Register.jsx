@@ -3,7 +3,7 @@ import { useHistory, useLocation, Link } from 'react-router-dom';
 import { supabase } from '../config/supabaseClient';
 import styles from './Register.css';
 import xolotlIdea from '../assets/xolotl/xolotl-idea.svg';
-import logoXolotl from '../assets/logos/logo-horizontal-colores.svg';
+import logoGatito from '../assets/logos/logo-horizontal-colores.svg';
 import iconClase from '../assets/iconos/icon-clase.svg';
 import iconEscuela from '../assets/iconos/icon-escuela.svg';
 import iconBienvenidaProfesor from '../assets/iconos/icon-bienvenida-profesor.svg';
@@ -339,7 +339,7 @@ const Register = () => {
     return (
         <div className={styles.splitScreen}>
             <div className={styles.leftColumn}>
-                <img src={xolotlIdea} alt="Xolotl con idea" className={styles.xolotlImg} />
+                <img src={xolotlIdea} alt="Gatito con idea" className={styles.xolotlImg} />
                 <h1 className={styles.leftTitle}>¡Crea tu cuenta!</h1>
                 <p className={styles.leftSubtitle}>
                     Únete a Blockids y forma parte de una comunidad que inspira.
@@ -347,7 +347,7 @@ const Register = () => {
             </div>
 
             <div className={styles.rightColumn}>
-                <img src={logoXolotl} alt="Blockids" className={styles.logoImg} />
+                <img src={logoGatito} alt="Blockids" className={styles.logoImg} />
 
                 {success ? (
                     <div className={styles.successContainer}>

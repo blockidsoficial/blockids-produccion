@@ -1,8 +1,8 @@
-﻿[
+[
   {
-    "name": "Xolotl Normal",
+    "name": "Gatito Normal",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "ec9a85543fad18a8ebc0d623147d9b1d",
@@ -13,9 +13,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Constructor",
+    "name": "Gatito Constructor",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "cb1dc161ca16284e3cb680035cc52d90",
@@ -26,9 +26,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Ninja",
+    "name": "Gatito Ninja",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "34c5fe9129173e285f70bac56de5022f",
@@ -39,9 +39,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Astronauta",
+    "name": "Gatito Astronauta",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "f46c8a449952586c514b2db081ef1350",
@@ -52,9 +52,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Científico",
+    "name": "Gatito Científico",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "9bf221d3d463a0d468f7f93b1a3f18a8",
@@ -65,9 +65,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Mago",
+    "name": "Gatito Mago",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "50867250276ab7db452c44713866becd",
@@ -78,9 +78,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Explorador",
+    "name": "Gatito Explorador",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "4688b7d4396677a1f902771a6f832211",
@@ -91,9 +91,9 @@
     "rotationCenterY": 50
   },
   {
-    "name": "Xolotl Gamer",
+    "name": "Gatito Gamer",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "assetId": "066e6ae1bfa66c4fd53a8acacaf68b87",

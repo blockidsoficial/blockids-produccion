@@ -238,7 +238,7 @@ const VistaConfiguracion = ({ userId, mostrarAlerta, onPerfilActualizado }) => {
                 <div className={`${styles.card} ${styles.cardStacked}`}>
                     <div className={styles.cardHeader}>
                         <h2 className={styles.cardTitle}>Mi avatar</h2>
-                        <p className={styles.cardSubtitle}>Elige a tu Xolotl favorito</p>
+                        <p className={styles.cardSubtitle}>Elige a tu Gatito favorito</p>
                     </div>
                     <div className={styles.avatarGrid}>
                         {AVATARES.map(a => {
@@ -370,7 +370,7 @@ const VistaConfiguracion = ({ userId, mostrarAlerta, onPerfilActualizado }) => {
                 <div className={`${styles.card} ${styles.cardStacked}`}>
                     <div className={styles.cardHeader}>
                         <h2 className={styles.cardTitle}>Mi avatar</h2>
-                        <p className={styles.cardSubtitle}>Elige a tu Xolotl favorito</p>
+                        <p className={styles.cardSubtitle}>Elige a tu Gatito favorito</p>
                     </div>
                     <div className={styles.avatarGrid}>
                         {AVATARES.map(a => {

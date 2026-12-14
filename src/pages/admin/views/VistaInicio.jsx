@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { supabase } from '../../../config/supabaseClient';
 import {
     ResponsiveContainer,
@@ -196,7 +196,7 @@ const VistaInicio = ({
                                 <img src={iconInicio} alt="" className={styles.cardHeaderIcon} />
                                 <span className={styles.cardHeaderLabel}>Resumen de tu Escuela</span>
                             </div>
-                            <img src={xolotlEscuela} alt="" width="80" className={styles.escuelaXolotl} />
+                            <img src={xolotlEscuela} alt="" width="80" className={styles.escuelaGatito} />
                             <h2 className={styles.escuelaNombre}>{miEscuela?.nombre || 'Tu Escuela'}</h2>
                             <div className={styles.escuelaMeta}>
                                 <div className={styles.escuelaMetaItem}>

@@ -1,4 +1,4 @@
-﻿/* BLOCKIDS — Shared / VistaProyectos */
+/* BLOCKIDS — Shared / VistaProyectos */
 
 @keyframes fadeSlideUp {
     from { opacity: 0; transform: translateY(20px); }
@@ -415,7 +415,7 @@
     margin: 0;
 }
 
-.infoXolotl {
+.infoGatito {
     width: 32px;
     height: 32px;
     object-fit: contain;

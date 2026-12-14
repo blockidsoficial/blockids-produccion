@@ -51,7 +51,7 @@
     text-align: left;
 }
 
-.heroXolotl {
+.heroGatito {
     width: 130px;
     height: auto;
     flex-shrink: 0;
@@ -361,7 +361,7 @@
     padding: 3rem 1.5rem;
 }
 
-.estadoXolotl {
+.estadoGatito {
     width: 110px;
     height: auto;
     margin-bottom: 0.5rem;
@@ -408,7 +408,7 @@
         gap: 1rem;
     }
 
-    .heroXolotl {
+    .heroGatito {
         width: 100px;
     }
 

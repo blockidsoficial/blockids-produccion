@@ -1,4 +1,4 @@
-﻿import {addLocaleData} from 'react-intl';
+import {addLocaleData} from 'react-intl';
 
 import {localeData, isRtl} from 'scratch-l10n';
 import editorMessages from 'scratch-l10n/locales/editor-msgs';
@@ -14,7 +14,7 @@ const blockidsMessages = {
     'gui.gui.cancel': 'Cancelar',
     'gui.gui.deleteAssetHeading': 'Confirmar eliminación',
     'gui.libraryTags.all': 'Todos',
-    'gui.libraryTags.xolotls': 'Xolotls',
+    'gui.libraryTags.gatitos': 'Gatitos',
     'gui.libraryTags.humanos': 'Humanos',
     'gui.libraryTags.personajes': 'Personajes',
     'gui.libraryTags.animales': 'Animales',

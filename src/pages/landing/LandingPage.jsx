@@ -1,4 +1,4 @@
-﻿
+
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
@@ -478,7 +478,7 @@ const LandingPage = ({ session, rolPerfil }) => {
                                 <img
                                     src={p.xolotl}
                                     alt={p.titulo}
-                                    className={styles.pasoXolotl}
+                                    className={styles.pasoGatito}
                                 />
 
                                 <div
@@ -562,8 +562,8 @@ const LandingPage = ({ session, rolPerfil }) => {
 
                             <img
                                 src={xolotlDemo}
-                                alt="Xolotl Blockids"
-                                className={styles.demoXolotl}
+                                alt="Gatito Blockids"
+                                className={styles.demoGatito}
                             />
 
                         </div>
@@ -586,7 +586,7 @@ const LandingPage = ({ session, rolPerfil }) => {
                     src={xolotlCta}
                     alt=""
                     aria-hidden="true"
-                    className={styles.ctaXolotl}
+                    className={styles.ctaGatito}
                 />
 
                 <img

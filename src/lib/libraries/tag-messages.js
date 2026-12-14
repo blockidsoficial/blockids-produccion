@@ -1,4 +1,4 @@
-﻿import {defineMessages} from 'react-intl';
+import {defineMessages} from 'react-intl';
 
 export default defineMessages({
     all: {
@@ -6,10 +6,10 @@ export default defineMessages({
         description: 'Tag para filtrar toda la biblioteca',
         id: 'gui.libraryTags.all'
     },
-    xolotls: {
-        defaultMessage: 'Xolotls',
-        description: 'Tag para filtrar personajes xolotl de BLOCKIDS',
-        id: 'gui.libraryTags.xolotls'
+    gatitos: {
+        defaultMessage: 'Gatitos',
+        description: 'Tag para filtrar personajes gatito de BLOCKIDS',
+        id: 'gui.libraryTags.gatitos'
     },
     humanos: {
         defaultMessage: 'Humanos',

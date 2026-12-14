@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    BLOCKIDS — Dashboard Alumno
    Usa variables de src/styles/global.css
    ============================================================ */
@@ -70,7 +70,7 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
 }
 
-.joinXolotl {
+.joinGatito {
     object-fit: contain;
     animation: scaleIn .4s ease .1s both;
 }
@@ -283,7 +283,7 @@
     align-items: center; text-align: center;
 }
 
-.logrosXolotl {
+.logrosGatito {
     object-fit: contain;
     margin: 4px 0 8px;
 }
@@ -400,7 +400,7 @@
     position: relative;
 }
 
-.tipXolotl {
+.tipGatito {
     flex-shrink: 0; object-fit: contain;
 }
 

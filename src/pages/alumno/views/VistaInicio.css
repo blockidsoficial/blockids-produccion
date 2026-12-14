@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    BLOCKIDS — Alumno / VistaInicio (Dashboard principal)
    ============================================================ */
 
@@ -84,7 +84,7 @@
     transform: translateY(-2px) scale(1.03);
     box-shadow: 0 8px 20px rgba(0, 0, 0, .24);
 }
-.heroXolotl {
+.heroGatito {
     width: 130px;
     height: 130px;
     object-fit: contain;
@@ -223,7 +223,7 @@
     color: rgba(255, 255, 255, .85);
 }
 
-.logrosXolotl { object-fit: contain; margin: 4px 0 8px; }
+.logrosGatito { object-fit: contain; margin: 4px 0 8px; }
 
 .nivelLabel {
     font-size: 1.2rem; font-weight: 800;
@@ -361,7 +361,7 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
     overflow: hidden;
 }
-.tipXolotl { flex-shrink: 0; object-fit: contain; }
+.tipGatito { flex-shrink: 0; object-fit: contain; }
 .tipTexto {
     font-size: .9rem; font-weight: 500;
     color: #166534; line-height: 1.55;
@@ -386,5 +386,5 @@
     .aulaMetaRow { flex-direction: column; gap: 10px; }
     .heroProgramar { flex-direction: column; align-items: flex-start; gap: 12px; padding: 20px; }
     .heroTitulo { font-size: 1.25rem; }
-    .heroXolotl { align-self: center; width: 100px; height: 100px; margin-bottom: -20px; }
+    .heroGatito { align-self: center; width: 100px; height: 100px; margin-bottom: -20px; }
 }

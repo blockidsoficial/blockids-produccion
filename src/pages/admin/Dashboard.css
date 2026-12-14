@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    BLOCKIDS — Dashboard Admin (Superadmin + Admin Escuela)
    Usa variables de src/styles/global.css
    ============================================================ */
@@ -231,7 +231,7 @@
     position: relative;
     overflow: hidden;
 }
-.escuelaXolotl {
+.escuelaGatito {
     position: absolute; top: 16px; right: 16px;
     object-fit: contain; opacity: .9;
 }
@@ -770,7 +770,7 @@
     .mainGrid    { grid-template-columns: 1fr; }
     .usuariosHeader { display: none; }
     .usuarioRow { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 6px; }
-    .escuelaXolotl { display: none; }
+    .escuelaGatito { display: none; }
     .escuelaNombre { max-width: 100%; }
 }
 @media (max-width: 540px) {

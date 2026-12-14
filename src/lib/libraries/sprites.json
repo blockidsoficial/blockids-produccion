@@ -1,8 +1,8 @@
-﻿[
+[
   {
-    "name": "Xolotl Normal",
+    "name": "Gatito Normal",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -34,9 +34,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Constructor",
+    "name": "Gatito Constructor",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -68,9 +68,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Ninja",
+    "name": "Gatito Ninja",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -102,9 +102,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Astronauta",
+    "name": "Gatito Astronauta",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -136,9 +136,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Científico",
+    "name": "Gatito Científico",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -170,9 +170,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Mago",
+    "name": "Gatito Mago",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -204,9 +204,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Explorador",
+    "name": "Gatito Explorador",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,
@@ -238,9 +238,9 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Xolotl Gamer",
+    "name": "Gatito Gamer",
     "tags": [
-      "xolotls",
+      "gatitos",
       "blockids"
     ],
     "isStage": false,

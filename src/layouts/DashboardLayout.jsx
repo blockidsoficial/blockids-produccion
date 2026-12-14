@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import styles from './DashboardLayout.css';
 import Header from '../components/Header/Header';
@@ -107,7 +107,7 @@ const DashboardLayout = ({
 
                 {/* Parte inferior: xolotl */}
                 <div className={`${styles.sidebarBottom} ${menuAbierto ? styles.sidebarBottomOpen : ''}`}>
-                    <img src={xolotlImg} alt="" className={styles.sidebarXolotl} />
+                    <img src={xolotlImg} alt="" className={styles.sidebarGatito} />
                 </div>
             </aside>
 

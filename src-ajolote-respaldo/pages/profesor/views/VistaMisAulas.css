@@ -1,0 +1,404 @@
+/* ── Lista de aulas ───────────────────────────────────────── */
+
+.aulasList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.aulaRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radio-md);
+    border: 1.5px solid var(--color-borde-suave);
+    transition: border-color .2s, background .2s, transform .2s;
+    animation: fadeSlideUp .35s ease both;
+}
+
+.aulaRow:hover {
+    border-color: var(--color-verde-primario);
+    background: var(--color-verde-bg);
+    transform: translateX(3px);
+}
+
+.aulaRowIcon {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    flex-shrink: 0;
+    opacity: .65;
+}
+
+.aulaRowInfo {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.aulaRowNombre {
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-principal);
+}
+
+.aulaRowMeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.aulaRowCodigo {
+    font-family: 'Courier New', monospace;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--color-azul-fuerte);
+    background: var(--color-azul-bg);
+    padding: 1px 7px;
+    border-radius: 5px;
+    letter-spacing: .5px;
+}
+
+.aulaRowAlumnos {
+    font-size: .7rem;
+    font-weight: 600;
+    color: var(--color-verde-hover);
+    background: var(--color-verde-bg);
+    padding: 1px 7px;
+    border-radius: 5px;
+    font-family: var(--font-principal);
+}
+
+.aulaRowFecha {
+    font-size: .7rem;
+    color: var(--color-texto-muted);
+    font-family: var(--font-principal);
+}
+
+/* ── Botones de acción ───────────────────────────────────── */
+
+.aulaRowActions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.btnAccionAula {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1.5px solid var(--color-borde-suave);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all .18s ease;
+    background: var(--color-blanco);
+    font-size: .75rem;
+    font-family: var(--font-principal);
+}
+
+.btnAccionAula img {
+    width: 18px;
+    height: 18px;
+}
+
+.btnEditarAula:hover {
+    border-color: var(--color-azul-fuerte);
+    background: var(--color-azul-bg);
+    transform: translateY(-1px);
+}
+
+.btnEliminarAula {
+    color: #c5221f;
+}
+
+.btnEliminarAula:hover {
+    border-color: #f4b8b5;
+    background: var(--color-rosa-claro);
+    transform: translateY(-1px);
+}
+
+/* ── Botón de asistencia en cada aula ────────────────────── */
+
+.btnAsistencia {
+    padding: 7px 12px;
+    border: 1px solid #b8d9f5;
+    border-radius: 8px;
+    background: #edf6ff;
+    color: #1763a6;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-principal);
+    font-size: .75rem;
+    transition: background .2s, transform .2s;
+}
+
+.btnAsistencia:hover {
+    background: #dceeff;
+    transform: translateY(-1px);
+}
+
+/* ── Panel de asistencia ─────────────────────────────────── */
+
+.panelAsistencia {
+    margin: 14px 0 18px;
+    padding: 18px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-md);
+    background: var(--color-blanco);
+}
+
+.panelAsistenciaHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.panelAsistenciaHeader h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--color-texto-oscuro);
+}
+
+.panelAsistenciaHeader p {
+    margin: 4px 0 0;
+    color: var(--color-texto-muted);
+    font-size: .8rem;
+}
+
+.btnCerrarPanel {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+.btnCerrarPanel:hover {
+    background: var(--color-verde-bg);
+}
+
+.estadoSesion {
+    margin-bottom: 12px;
+    font-weight: 700;
+    font-size: .85rem;
+}
+
+.resumenAsistencia {
+    font-size: .85rem;
+    font-weight: 700;
+    margin: 12px 0;
+}
+
+.btnAbrirAsistencia,
+.btnCerrarAsistencia,
+.btnActualizarAsistencia {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-principal);
+    transition: opacity .2s, transform .2s;
+}
+
+.btnAbrirAsistencia {
+    background: var(--color-verde-primario);
+}
+
+.btnCerrarAsistencia {
+    margin-top: 14px;
+    background: #d9534f;
+}
+
+.btnActualizarAsistencia {
+    margin-bottom: 12px;
+    background: #2878b9;
+}
+
+.btnAbrirAsistencia:hover,
+.btnCerrarAsistencia:hover,
+.btnActualizarAsistencia:hover {
+    transform: translateY(-1px);
+}
+
+.btnAbrirAsistencia:disabled,
+.btnCerrarAsistencia:disabled,
+.btnActualizarAsistencia:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.listaAlumnosAsistencia {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.alumnoAsistencia {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 8px;
+    font-size: .82rem;
+}
+
+.estadoPresente {
+    color: #23833b;
+    font-weight: 700;
+}
+
+.estadoPendiente {
+    color: #a66b00;
+    font-weight: 700;
+}
+
+/* ── Botón confirmar eliminación ─────────────────────────── */
+
+.btnEliminarConfirm {
+    padding: 10px 20px;
+    border-radius: var(--radio-md);
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #e53e3e, #c53030);
+    color: #fff;
+    font-weight: 700;
+    font-size: .9rem;
+    font-family: var(--font-principal);
+    transition: opacity .18s ease;
+}
+
+.btnEliminarConfirm:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+/* ── Botón Nueva Aula ────────────────────────────────────── */
+
+.btnNuevaAulaBottom {
+    width: 100%;
+    padding: 12px;
+    background: var(--color-verde-primario);
+    color: var(--color-blanco);
+    border: none;
+    border-radius: var(--radio-md);
+    font-size: .9rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: var(--font-principal);
+    box-shadow: 0 4px 12px rgba(109, 191, 38, 0.3);
+    transition: background .2s, transform .2s, box-shadow .2s;
+}
+
+.btnNuevaAulaBottom:hover {
+    background: var(--color-verde-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(109, 191, 38, 0.4);
+}
+
+/* ── Adaptación para pantallas pequeñas ───────────────────── */
+
+@media (max-width: 600px) {
+    .aulaRow {
+        flex-wrap: wrap;
+    }
+
+    .aulaRowInfo {
+        flex-basis: calc(100% - 40px);
+    }
+
+    .aulaRowActions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .aulaRowMeta {
+        flex-wrap: wrap;
+    }
+
+    .panelAsistencia {
+        padding: 13px;
+    }
+}
+
+
+/* ── Exportación de asistencia a Excel ─────────────────────── */
+.exportarAsistencia {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 16px 0;
+    padding: 14px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 10px;
+    background: #f8fbff;
+}
+.exportarAsistencia h4 {
+    margin: 0;
+    color: var(--color-texto-oscuro);
+    font-size: .9rem;
+}
+.btnExportarExcel,
+.btnExportarExcelSecundario {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    background: #217346;
+    color: #fff;
+    font-weight: 700;
+    font-family: var(--font-principal);
+    cursor: pointer;
+}
+.btnExportarExcel:hover,
+.btnExportarExcelSecundario:hover { filter: brightness(.95); }
+.btnExportarExcel:disabled,
+.btnExportarExcelSecundario:disabled { opacity: .6; cursor: not-allowed; }
+.exportarFiltro {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+.exportarFiltro label {
+    min-width: 82px;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--color-texto-oscuro);
+}
+.exportarFiltro input {
+    min-width: 145px;
+    padding: 8px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: 7px;
+    font: inherit;
+}
+.btnExportarExcelSecundario { padding: 8px 11px; font-size: .78rem; }
+.exportarAsistencia small {
+    color: var(--color-texto-muted);
+    font-size: .73rem;
+    line-height: 1.4;
+}
+@media (max-width: 600px) {
+    .exportarFiltro { align-items: stretch; flex-direction: column; }
+    .exportarFiltro input,
+    .btnExportarExcelSecundario { width: 100%; }
+}

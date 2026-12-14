@@ -260,7 +260,7 @@ const ProyectosPublicos = ({ session, rolPerfil }) => {
             {/* ══════════ HERO ══════════ */}
             <section className={styles.hero}>
                 <div className={styles.heroContenido}>
-                    <img src={xolotlGanador} alt="Xolotl con trofeo" className={styles.heroXolotl} />
+                    <img src={xolotlGanador} alt="Gatito con trofeo" className={styles.heroGatito} />
                     <div>
                         <span className={styles.heroEyebrow}>Top 3 de la comunidad</span>
                         <h1 className={styles.heroTitulo}>Salón de la Fama Blockids</h1>
@@ -318,7 +318,7 @@ const ProyectosPublicos = ({ session, rolPerfil }) => {
 
                     {!cargando && error && (
                         <div className={styles.estadoVacio}>
-                            <img src={xolotlIdea} alt="" className={styles.estadoXolotl} />
+                            <img src={xolotlIdea} alt="" className={styles.estadoGatito} />
                             <h2 className={styles.estadoTitulo}>No pudimos cargar los proyectos</h2>
                             <p className={styles.estadoDesc}>Aún no hay proyectos destacados.</p>
                         </div>
@@ -326,7 +326,7 @@ const ProyectosPublicos = ({ session, rolPerfil }) => {
 
                     {sinResultados && (
                         <div className={styles.estadoVacio}>
-                            <img src={xolotlIdea} alt="" className={styles.estadoXolotl} />
+                            <img src={xolotlIdea} alt="" className={styles.estadoGatito} />
                             <h2 className={styles.estadoTitulo}>Aún no hay proyectos destacados</h2>
                             <p className={styles.estadoDesc}>
                                 el Top 3 aparecerá aquí.

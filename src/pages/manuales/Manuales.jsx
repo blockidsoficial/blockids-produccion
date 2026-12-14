@@ -102,7 +102,7 @@ const Manuales = ({ session, rolPerfil }) => {
             {/* ══════════ HERO ══════════ */}
             <section className={styles.hero}>
                 <div className={styles.heroContenido}>
-                    <img src={xolotlExplicandoCodigo} alt="Xolotl explicando" className={styles.heroXolotl} />
+                    <img src={xolotlExplicandoCodigo} alt="Gatito explicando" className={styles.heroGatito} />
                     <div>
                         <span className={styles.heroEyebrow}>Guías paso a paso</span>
                         <h1 className={styles.heroTitulo}>Manuales de Uso</h1>

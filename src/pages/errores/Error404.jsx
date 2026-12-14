@@ -9,7 +9,7 @@ const Error404 = () => (
             
             <img 
                 src={xolotlExplorando} 
-                alt="Xolotl buscando" 
+                alt="Gatito buscando" 
                 className={styles['error404-imagen']} 
             />
 

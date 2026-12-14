@@ -1,6 +1,6 @@
-﻿/* ============================================================
+/* ============================================================
    BLOCKIDS — Landing Page  (CSS Modules)
-   Diseño: Espacio / Cohetes / Mascota Xolotl
+   Diseño: Espacio / Cohetes / Mascota Gatito
    Paleta: morado #a569ff + rosa #ff4fd8 + verde #6BCB77 + azul #4D96FF
    ============================================================ */
 
@@ -559,7 +559,7 @@
   transform: translateY(-5px);
 }
 
-.pasoXolotl {
+.pasoGatito {
   width: 100px;
   height: auto;
   margin-bottom: 0.25rem;
@@ -624,7 +624,7 @@
   justify-content: center;
 }
 
-.padresXolotl {
+.padresGatito {
   max-width: 100%;
   width: 340px;
   height: auto;
@@ -715,7 +715,7 @@
   box-shadow: var(--sombra-panel);
 }
 
-.nivelXolotl {
+.nivelGatito {
   width: 90px;
   height: auto;
   margin-bottom: 0.25rem;
@@ -932,7 +932,7 @@
   animation: flotarY 3s ease-in-out infinite;
 }
 
-.demoXolotl {
+.demoGatito {
   position: absolute;
   bottom: -22px;
   right: -34px;
@@ -1192,7 +1192,7 @@
   overflow: hidden;
 }
 
-.ctaXolotl {
+.ctaGatito {
   position: absolute;
   bottom: 0;
   left: 3%;
@@ -1493,12 +1493,12 @@
   /* Padrse */
   .padresGrid { grid-template-columns: 1fr; gap: 2rem; }
   .padresImgWrap { order: -1; }
-  .padresXolotl { width: 200px; }
+  .padresGatito { width: 200px; }
 
   /* Demo */
   .demoCard { grid-template-columns: 1fr; gap: 2rem; }
   .demoImgWrap { justify-content: center; }
-  .demoXolotl { right: -10px; }
+  .demoGatito { right: -10px; }
 
   /* Paso arrows ocultos en mobile */
   .pasoArrow { display: none; }
@@ -1517,7 +1517,7 @@
   }
 
   /* CTA decoratives */
-  .ctaXolotl { width: 100px; }
+  .ctaGatito { width: 100px; }
   .ctaCohete { width: 54px; }
 }
 
@@ -1584,12 +1584,12 @@
   .faqSection { padding: 3.5rem 0; }
 
   .ctaSection { padding: 4rem 1.5rem; }
-  .ctaXolotl { display: none; }
+  .ctaGatito { display: none; }
   .ctaDiamantina { display: none; }
 
   .demoCard { padding: 1.75rem; }
   .demoPantalla { width: 180px; height: 150px; }
-  .demoXolotl { width: 92px; right: -14px; bottom: -16px; }
+  .demoGatito { width: 92px; right: -14px; bottom: -16px; }
 
   .footerGrid { grid-template-columns: 1fr; }
   .footerCol:first-child { grid-column: auto; }

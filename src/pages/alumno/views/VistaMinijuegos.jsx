@@ -454,7 +454,7 @@ function VistaMinijuegos({ onVolver }) {
                 )}
 
                 {/* ================================
-                    LABERINTO DE XOLOTL
+                    LABERINTO DEL GATITO
                 ================================= */}
                 {(filtroActivo === 'todos' || filtroActivo === 'logica') && (
                 <article className={styles.juegoCard}>
@@ -464,9 +464,9 @@ function VistaMinijuegos({ onVolver }) {
                     </div>
 
                     <div className={styles.juegoContenido}>
-                        <h2>Laberinto de Xolotl</h2>
+                        <h2>Laberinto del Gatito</h2>
                         <p className={styles.juegoDescripcion}>
-                            Ayuda a Xolotl a encontrar la salida. Planea tus movimientos,
+                            Ayuda a Gatito a encontrar la salida. Planea tus movimientos,
                             evita las paredes y supera tres laberintos.
                         </p>
 
@@ -1071,7 +1071,7 @@ const generarSecuencia = () => {
 
 
 // ============================================================
-// JUEGO 4 — LABERINTO DE XOLOTL
+// JUEGO 4 — LABERINTO DEL GATITO
 // ============================================================
 
 // Biblioteca de 50 patrones. Cada patrón usa una semilla distinta para
@@ -1174,7 +1174,7 @@ const JuegoLaberinto = ({ onVolver, ganarXP }) => {
     const [patronesPartida, setPatronesPartida] = useState(() => mezclarPatrones());
     const [posicion, setPosicion] = useState({ fila: 1, columna: 1 });
     const [movimientos, setMovimientos] = useState(0);
-    const [mensaje, setMensaje] = useState('¡Guía a Xolotl hasta la salida!');
+    const [mensaje, setMensaje] = useState('¡Guía a Gatito hasta la salida!');
     const [nivelCompletado, setNivelCompletado] = useState(false);
     const [juegoCompletado, setJuegoCompletado] = useState(false);
     const [guardando, setGuardando] = useState(false);
@@ -1241,7 +1241,7 @@ const JuegoLaberinto = ({ onVolver, ganarXP }) => {
         setNivelCompletado(false);
         setJuegoCompletado(false);
         setGuardando(false);
-        setMensaje('¡Guía a Xolotl hasta la salida!');
+        setMensaje('¡Guía a Gatito hasta la salida!');
     };
 
     return (
@@ -1256,7 +1256,7 @@ const JuegoLaberinto = ({ onVolver, ganarXP }) => {
                 </button>
 
                 <div className={styles.granIcono}>🧭</div>
-                <h1>Laberinto de Xolotl</h1>
+                <h1>Laberinto del Gatito</h1>
                 <p className={styles.laberintoSubtitulo}>
                     Nivel {nivel + 1} de {CONFIGURACION_DIFICULTAD.length}: {mapa.nombre}
                 </p>
@@ -1310,7 +1310,7 @@ const JuegoLaberinto = ({ onVolver, ganarXP }) => {
                 </div>
 
                 <div className={styles.laberintoLeyenda}>
-                    <span>🦎 Xolotl</span>
+                    <span>🐱 Gatito</span>
                     <span>🏁 Salida</span>
                     <span>⬛ Pared</span>
                 </div>
