@@ -1,4 +1,5 @@
-﻿import React, { useEffect, useState } from 'react';
+﻿
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import styles from './LandingPage.css';
@@ -7,51 +8,54 @@ import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import Aliados from './Aliados.jsx';
 
-/* ── Xolotl ───────────────────────────────────────────────── */
-// import xolotlHero    from '../assets/xolotl/xolotl-saludando.svg';
-// import xolotlHero    from '../assets/xolotl/xolotl-explicando.svg';
-import xolotlHero    from '../../assets/xolotl/xolotl-logro.svg'; //seccion 1 panel principal
+/* ── Mascota principal ───────────────────────────────────── */
+
+// NUEVA MASCOTA: GATO PROGRAMADOR
+import gatoProgramador from '../../assets/mascota/Gatito programador con laptop y auriculares.png';
 
 //seccion 3 ¿como funciona?
-import xolotlP1      from '../../assets/xolotl/xolotl-explicando-2.svg'; //
-import xolotlP2      from '../../assets/xolotl/xolotl-programando.svg';
-import xolotlP3      from '../../assets/xolotl/xolotl-aprendiendo.svg';
+import xolotlP1 from '../../assets/xolotl/xolotl-explicando-2.svg';
+import xolotlP2 from '../../assets/xolotl/xolotl-programando.svg';
+import xolotlP3 from '../../assets/xolotl/xolotl-aprendiendo.svg';
 
 //seccion 6 demo video
-// import xolotlDemo    from '../assets/xolotl/xolotl-excelente.svg';
-import xolotlDemo    from '../../assets/xolotl/xolotl-logro.svg';
+import xolotlDemo from '../../assets/xolotl/xolotl-logro.svg';
 
 //seccion 8 conocenos - registrarse
-import xolotlCta     from '../../assets/xolotl/xolotl-saludando.svg';
+import xolotlCta from '../../assets/xolotl/xolotl-saludando.svg';
 
 
 /* ── Iconos ────────────────────────────────────────────────── */
-//segunda seccion 3 cards
-import icoLogica   from '../../assets/iconos/icono-logica-divertida.svg';
-import icoBloques  from '../../assets/iconos/icono-logica-2.svg';
-import icoTecno    from '../../assets/iconos/icono-tecnologia-2.svg';
+
+import icoLogica from '../../assets/iconos/icono-logica-divertida.svg';
+import icoBloques from '../../assets/iconos/icono-logica-2.svg';
+import icoTecno from '../../assets/iconos/icono-tecnologia-2.svg';
+
 
 /* ── Elementos decorativos ─────────────────────────────────── */
-import cohete       from '../../assets/elementos/cohete-volando.svg';
-import estrellaAm   from '../../assets/elementos/estrella-amarilla.svg';
-import bloqueAzul   from '../../assets/elementos/bloque-azul.svg';
-import bloqueVerde  from '../../assets/elementos/bloque-verde.svg';
-import bloqueAmari  from '../../assets/elementos/bloque-amarillo.svg';
-import bloqueRojo   from '../../assets/elementos/bloque-rojo.svg';
-import diamantina   from '../../assets/elementos/diamantina-suelto.svg';
+
+import cohete from '../../assets/elementos/cohete-volando.svg';
+import estrellaAm from '../../assets/elementos/estrella-amarilla.svg';
+import bloqueAzul from '../../assets/elementos/bloque-azul.svg';
+import bloqueVerde from '../../assets/elementos/bloque-verde.svg';
+import bloqueAmari from '../../assets/elementos/bloque-amarillo.svg';
+import bloqueRojo from '../../assets/elementos/bloque-rojo.svg';
+import diamantina from '../../assets/elementos/diamantina-suelto.svg';
+
 
 /* ── Fondo Hero ────────────────────────────────────────────── */
-import fondoNubes   from '../../assets/fondos/fondo-nubes.svg';
 
-// Video "Cómo se usa el entorno en youutube en YouTube.
-// Es sólo el ID: en https://youtu.be/f5G2u3QJWu0  el ID es "f5G2u3QJWu0".
+import fondoNubes from '../../assets/fondos/fondo-nubes.svg';
+
+
+// Video del entorno de BLOCKIDS
 const VIDEO_ENTORNO_ID = 'f5G2u3QJWu0';
+
 const VIDEO_ENTORNO_EMBED =
     `https://www.youtube-nocookie.com/embed/${VIDEO_ENTORNO_ID}?rel=0&modestbranding=1`;
 
-// ─────────────────────────────────────────────────────────────────────────────
-// DATA dela seccion 2 de CARDS - 
-// ─────────────────────────────────────────────────────────────────────────────
+
+/* ── BENEFICIOS ───────────────────────────────────────────── */
 
 const BENEFICIOS = [
     {
@@ -75,25 +79,54 @@ const BENEFICIOS = [
 ];
 
 
+/* ── PASOS ─────────────────────────────────────────────────── */
+
 const PASOS = [
-    { num: '1', titulo: 'Construye', desc: 'Usa bloques digitales para crear tu idea.', xolotl: xolotlP1, color: '#4D96FF' },
-    { num: '2', titulo: 'Conecta',   desc: 'Conecta los bloques con la app de Blockids.', xolotl: xolotlP2, color: '#6BCB77' },
-    { num: '3', titulo: 'Aprende',   desc: 'Ve cómo tu código cobra vida y aprende jugando.', xolotl: xolotlP3, color: '#FFD93D' },
+    {
+        num: '1',
+        titulo: 'Construye',
+        desc: 'Usa bloques digitales para crear tu idea.',
+        xolotl: xolotlP1,
+        color: '#4D96FF'
+    },
+    {
+        num: '2',
+        titulo: 'Conecta',
+        desc: 'Conecta los bloques con la app de Blockids.',
+        xolotl: xolotlP2,
+        color: '#6BCB77'
+    },
+    {
+        num: '3',
+        titulo: 'Aprende',
+        desc: 'Ve cómo tu código cobra vida y aprende jugando.',
+        xolotl: xolotlP3,
+        color: '#FFD93D'
+    },
 ];
 
-// ─────────────────────────────────────────────────────────────────────────────
-// COMPONENTE PRINCIPAL
-// ─────────────────────────────────────────────────────────────────────────────
+
+/* ── RUTA DASHBOARD ────────────────────────────────────────── */
 
 const rutaDashboard = (rol) => {
     switch (rol) {
         case 'superadmin':
-        case 'admin_escuela': return '/admin?vista=proyectos';
-        case 'profesor':      return '/profesor?vista=proyectos';
-        case 'alumno':        return '/alumno?vista=proyectos';
-        default:              return '/login';
+        case 'admin_escuela':
+            return '/admin?vista=proyectos';
+
+        case 'profesor':
+            return '/profesor?vista=proyectos';
+
+        case 'alumno':
+            return '/alumno?vista=proyectos';
+
+        default:
+            return '/login';
     }
 };
+
+
+/* ── DIAPOSITIVAS DEL HERO ─────────────────────────────────── */
 
 const DIAPOSITIVAS_HERO = [
     {
@@ -138,13 +171,20 @@ const DIAPOSITIVAS_HERO = [
     },
 ];
 
+
+/* ── COMPONENTE PRINCIPAL ─────────────────────────────────── */
+
 const LandingPage = ({ session, rolPerfil }) => {
+
     useDocumentTitle('Inicio');
+
     const [diapositivaActual, setDiapositivaActual] = useState(0);
 
     useEffect(() => {
         const intervalo = window.setInterval(() => {
-            setDiapositivaActual((actual) => (actual + 1) % DIAPOSITIVAS_HERO.length);
+            setDiapositivaActual(
+                (actual) => (actual + 1) % DIAPOSITIVAS_HERO.length
+            );
         }, 5000);
 
         return () => window.clearInterval(intervalo);
@@ -152,41 +192,86 @@ const LandingPage = ({ session, rolPerfil }) => {
 
     const cambiarDiapositiva = (direccion) => {
         setDiapositivaActual((actual) =>
-            (actual + direccion + DIAPOSITIVAS_HERO.length) % DIAPOSITIVAS_HERO.length
+            (actual + direccion + DIAPOSITIVAS_HERO.length) %
+            DIAPOSITIVAS_HERO.length
         );
     };
 
-    const urlDashboard = session ? rutaDashboard(rolPerfil) : '/registro';
+    const urlDashboard = session
+        ? rutaDashboard(rolPerfil)
+        : '/registro';
+
 
     return (
         <div className={styles.landing}>
 
             {/* ══════════ NAVBAR ══════════ */}
+
             <Navbar urlDashboard={urlDashboard} />
 
+
             {/* ══════════ HERO ══════════ */}
+
             <section
                 id="inicio"
                 className={styles.hero}
                 style={{ backgroundImage: `url(${fondoNubes})` }}
             >
-                {/* Elementos decorativos flotantes */}
-                <img src={bloqueAzul} className={`${styles.deco} ${styles.decoB1}`} alt="" aria-hidden="true" />
-                <img src={bloqueVerde} className={`${styles.deco} ${styles.decoB2}`} alt="" aria-hidden="true" />
-                <img src={bloqueAmari} className={`${styles.deco} ${styles.decoB3}`} alt="" aria-hidden="true" />
-                <img src={bloqueRojo} className={`${styles.deco} ${styles.decoB4}`} alt="" aria-hidden="true" />
-                <img src={estrellaAm} className={`${styles.deco} ${styles.decoS1}`} alt="" aria-hidden="true" />
-                <img src={estrellaAm} className={`${styles.deco} ${styles.decoS2}`} alt="" aria-hidden="true" />
+
+                {/* Elementos decorativos */}
+
+                <img src={bloqueAzul}
+                    className={`${styles.deco} ${styles.decoB1}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
+                <img src={bloqueVerde}
+                    className={`${styles.deco} ${styles.decoB2}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
+                <img src={bloqueAmari}
+                    className={`${styles.deco} ${styles.decoB3}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
+                <img src={bloqueRojo}
+                    className={`${styles.deco} ${styles.decoB4}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
+                <img src={estrellaAm}
+                    className={`${styles.deco} ${styles.decoS1}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
+                <img src={estrellaAm}
+                    className={`${styles.deco} ${styles.decoS2}`}
+                    alt=""
+                    aria-hidden="true"
+                />
+
 
                 <div className={styles.heroContent}>
+
                     <div className={styles.heroLeft}>
+
                         <div className={styles.heroCarousel}>
+
                             <div className={styles.heroCarouselEncabezado}>
+
                                 <div className={styles.heroCarouselEtiqueta}>
                                     <span className={styles.heroCarouselPunto} />
                                     IDEAS QUE SE CONVIERTEN EN CÓDIGO
                                 </div>
+
                                 <div className={styles.heroCarouselControles}>
+
                                     <button
                                         type="button"
                                         className={styles.heroFlecha}
@@ -195,18 +280,31 @@ const LandingPage = ({ session, rolPerfil }) => {
                                     >
                                         ‹
                                     </button>
-                                    <div className={styles.heroIndicadores} aria-label="Seleccionar frase">
+
+                                    <div
+                                        className={styles.heroIndicadores}
+                                        aria-label="Seleccionar frase"
+                                    >
                                         {DIAPOSITIVAS_HERO.map((diapositiva, indice) => (
                                             <button
                                                 key={diapositiva.inicio}
                                                 type="button"
-                                                className={`${styles.heroIndicador} ${indice === diapositivaActual ? styles.heroIndicadorActivo : ''}`}
+                                                className={`${styles.heroIndicador} ${
+                                                    indice === diapositivaActual
+                                                        ? styles.heroIndicadorActivo
+                                                        : ''
+                                                }`}
                                                 onClick={() => setDiapositivaActual(indice)}
                                                 aria-label={`Mostrar frase ${indice + 1}`}
-                                                aria-current={indice === diapositivaActual ? 'true' : undefined}
+                                                aria-current={
+                                                    indice === diapositivaActual
+                                                        ? 'true'
+                                                        : undefined
+                                                }
                                             />
                                         ))}
                                     </div>
+
                                     <button
                                         type="button"
                                         className={styles.heroFlecha}
@@ -215,121 +313,241 @@ const LandingPage = ({ session, rolPerfil }) => {
                                     >
                                         ›
                                     </button>
+
                                 </div>
                             </div>
 
-                            <div className={styles.heroCarruselVentana} aria-label="Carrusel horizontal de bloques de programación y frases motivacionales">
+
+                            <div
+                                className={styles.heroCarruselVentana}
+                                aria-label="Carrusel horizontal de bloques de programación y frases motivacionales"
+                            >
                                 <div
                                     className={styles.heroCarruselPista}
-                                    style={{ transform: `translateX(-${diapositivaActual * 264}px)` }}
+                                    style={{
+                                        transform: `translateX(-${diapositivaActual * 264}px)`
+                                    }}
                                 >
-                                    {[...DIAPOSITIVAS_HERO, ...DIAPOSITIVAS_HERO].map((diapositiva, indiceTarjeta) => (
-                                        <article
-                                            key={`${diapositiva.inicio}-${indiceTarjeta}`}
-                                            className={styles.heroTarjeta}
-                                            aria-hidden={indiceTarjeta >= DIAPOSITIVAS_HERO.length}
-                                        >
-                                            <div className={styles.heroTarjetaBloques} aria-label="Bloques de programación">
-                                                {diapositiva.bloques.slice(0, 3).map((bloque, indice) => (
-                                                    <div
-                                                        key={`${indiceTarjeta}-${indice}`}
-                                                        className={`${styles.scratchBlock} ${styles[`scratch${bloque.tipo}`]}`}
-                                                        style={{ animationDelay: `${indice * 90}ms` }}
-                                                    >
-                                                        <span>{bloque.texto}</span>
-                                                        <strong>{bloque.detalle}</strong>
-                                                    </div>
-                                                ))}
-                                            </div>
-                                            <div className={styles.heroTarjetaTexto}>
-                                                <span className={styles.heroTarjetaEtiqueta}>BLOCKIDS TE INSPIRA</span>
-                                                <h2>
-                                                    {diapositiva.inicio}{' '}
-                                                    <span>{diapositiva.resaltado}</span>
-                                                </h2>
-                                                <p>Imagina, experimenta y crea algo increíble.</p>
-                                            </div>
-                                        </article>
-                                    ))}
+                                    {[...DIAPOSITIVAS_HERO, ...DIAPOSITIVAS_HERO].map(
+                                        (diapositiva, indiceTarjeta) => (
+
+                                            <article
+                                                key={`${diapositiva.inicio}-${indiceTarjeta}`}
+                                                className={styles.heroTarjeta}
+                                                aria-hidden={
+                                                    indiceTarjeta >= DIAPOSITIVAS_HERO.length
+                                                }
+                                            >
+
+                                                <div
+                                                    className={styles.heroTarjetaBloques}
+                                                    aria-label="Bloques de programación"
+                                                >
+                                                    {diapositiva.bloques.slice(0, 3).map(
+                                                        (bloque, indice) => (
+
+                                                            <div
+                                                                key={`${indiceTarjeta}-${indice}`}
+                                                                className={`${styles.scratchBlock} ${
+                                                                    styles[`scratch${bloque.tipo}`]
+                                                                }`}
+                                                                style={{
+                                                                    animationDelay: `${indice * 90}ms`
+                                                                }}
+                                                            >
+                                                                <span>{bloque.texto}</span>
+                                                                <strong>{bloque.detalle}</strong>
+                                                            </div>
+
+                                                        )
+                                                    )}
+                                                </div>
+
+
+                                                <div className={styles.heroTarjetaTexto}>
+
+                                                    <span className={styles.heroTarjetaEtiqueta}>
+                                                        BLOCKIDS TE INSPIRA
+                                                    </span>
+
+                                                    <h2>
+                                                        {diapositiva.inicio}{' '}
+                                                        <span>{diapositiva.resaltado}</span>
+                                                    </h2>
+
+                                                    <p>
+                                                        Imagina, experimenta y crea algo increíble.
+                                                    </p>
+
+                                                </div>
+
+                                            </article>
+
+                                        )
+                                    )}
                                 </div>
                             </div>
+
                         </div>
+
+
+                        {/* Botón principal */}
 
                         <div className={styles.heroButtons}>
-                            <Link to={urlDashboard} className={styles.btnPrimario}>
-                                {session ? 'Ir a mi panel →' : '¡Comienza a crear! →'}
+                            <Link
+                                to={urlDashboard}
+                                className={styles.btnPrimario}
+                            >
+                                {session
+                                    ? 'Ir a mi panel →'
+                                    : '¡Comienza a crear! →'}
                             </Link>
                         </div>
+
                     </div>
+
+
+                    {/* ══════════ NUEVA MASCOTA: GATO PROGRAMADOR ══════════ */}
 
                     <div className={styles.heroRight}>
-                        <img src={xolotlHero} alt="Xolotl Blockids saludando" className={styles.xolotlHero} />
+
+                        <img
+                            src={gatoProgramador}
+                            alt="Gato programador de BLOCKIDS"
+                            className={styles.xolotlHero}
+                        />
+
                     </div>
+
                 </div>
+
             </section>
 
-            {/* ══════════ BENEFICIOS (3 CARDS) ══════════ */}
+
+            {/* ══════════ BENEFICIOS ══════════ */}
+
             <section className={styles.beneficiosSection}>
                 <div className={styles.container}>
+
                     <div className={styles.beneficiosGrid}>
+
                         {BENEFICIOS.map((b) => (
-                            <div key={b.titulo} className={`${styles.benCard} ${styles[b.color]}`}>
-                                <img src={b.ico} alt={b.titulo} className={styles.benIco} />
-                                <h3 className={styles.benTitulo}>{b.titulo}</h3>
-                                <p className={styles.benDesc}>{b.desc}</p>
+                            <div
+                                key={b.titulo}
+                                className={`${styles.benCard} ${styles[b.color]}`}
+                            >
+                                <img
+                                    src={b.ico}
+                                    alt={b.titulo}
+                                    className={styles.benIco}
+                                />
+
+                                <h3 className={styles.benTitulo}>
+                                    {b.titulo}
+                                </h3>
+
+                                <p className={styles.benDesc}>
+                                    {b.desc}
+                                </p>
                             </div>
                         ))}
+
                     </div>
                 </div>
             </section>
 
+
             {/* ══════════ CÓMO FUNCIONA ══════════ */}
+
             <section className={styles.comoSection}>
                 <div className={styles.container}>
-                    <h2 className={styles.secTitulo}>¿Cómo funciona?</h2>
+
+                    <h2 className={styles.secTitulo}>
+                        ¿Cómo funciona?
+                    </h2>
+
                     <div className={styles.pasosGrid}>
+
                         {PASOS.map((p, i) => (
-                            <div key={p.titulo} className={styles.pasoCard}>
-                                <img src={p.xolotl} alt={p.titulo} className={styles.pasoXolotl} />
+
+                            <div
+                                key={p.titulo}
+                                className={styles.pasoCard}
+                            >
+
+                                <img
+                                    src={p.xolotl}
+                                    alt={p.titulo}
+                                    className={styles.pasoXolotl}
+                                />
+
                                 <div
                                     className={styles.pasoNum}
                                     style={{ background: p.color }}
                                 >
                                     {p.num}
                                 </div>
+
                                 <h3
                                     className={styles.pasoTitulo}
                                     style={{ color: p.color }}
                                 >
                                     {p.titulo}
                                 </h3>
-                                <p className={styles.pasoDesc}>{p.desc}</p>
+
+                                <p className={styles.pasoDesc}>
+                                    {p.desc}
+                                </p>
+
                                 {i < PASOS.length - 1 && (
-                                    <span className={styles.pasoArrow}>→</span>
-                                )} 
+                                    <span className={styles.pasoArrow}>
+                                        →
+                                    </span>
+                                )}
+
                             </div>
+
                         ))}
+
                     </div>
                 </div>
             </section>
 
+
             {/* ══════════ DEMO ══════════ */}
+
             <section id="demo" className={styles.demoSection}>
                 <div className={styles.container}>
+
                     <div className={styles.demoCard}>
+
                         <div className={styles.demoTexto}>
-                            <h2 className={styles.demoTitulo}>Mira cómo se usa el entorno de Blockids</h2>
+
+                            <h2 className={styles.demoTitulo}>
+                                Mira cómo se usa el entorno de Blockids
+                            </h2>
+
                             <p className={styles.demoDesc}>
                                 Un recorrido por el editor de bloques : BLOCKIDS cómo abrir un
                                 proyecto, armar tu lógica arrastrando bloques y ejecutar tu código.
                                 Los alumnos crean proyectos digitales y los maestros evalúan desde un solo
                                 lugar. Todo en la nube.
                             </p>
+
                             <div className={styles.demoButtons}>
-                                <Link to="/registro" className={styles.btnDemoSecundario}>Registrarse</Link>
+                                <Link
+                                    to="/registro"
+                                    className={styles.btnDemoSecundario}
+                                >
+                                    Registrarse
+                                </Link>
                             </div>
+
                         </div>
+
+
                         <div className={styles.demoImgWrap}>
+
                             <div className={styles.demoVideo}>
                                 <iframe
                                     className={styles.demoIframe}
@@ -341,44 +559,100 @@ const LandingPage = ({ session, rolPerfil }) => {
                                     allowFullScreen
                                 />
                             </div>
-                            <img src={xolotlDemo} alt="Xolotl Blockids" className={styles.demoXolotl} />
+
+                            <img
+                                src={xolotlDemo}
+                                alt="Xolotl Blockids"
+                                className={styles.demoXolotl}
+                            />
+
                         </div>
+
                     </div>
                 </div>
             </section>
 
+
             {/* ══════════ ALIADOS / COMUNIDAD ══════════ */}
+
             <Aliados />
 
+
             {/* ══════════ CTA FINAL ══════════ */}
+
             <section className={styles.ctaSection}>
-                <img src={xolotlCta}  alt="" aria-hidden="true" className={styles.ctaXolotl} />
-                <img src={cohete}     alt="" aria-hidden="true" className={styles.ctaCohete} />
-                <img src={estrellaAm} alt="" aria-hidden="true" className={styles.ctaEstrella1} />
-                <img src={estrellaAm} alt="" aria-hidden="true" className={styles.ctaEstrella2} />
-                <img src={diamantina} alt="" aria-hidden="true" className={styles.ctaDiamantina} />
+
+                <img
+                    src={xolotlCta}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.ctaXolotl}
+                />
+
+                <img
+                    src={cohete}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.ctaCohete}
+                />
+
+                <img
+                    src={estrellaAm}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.ctaEstrella1}
+                />
+
+                <img
+                    src={estrellaAm}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.ctaEstrella2}
+                />
+
+                <img
+                    src={diamantina}
+                    alt=""
+                    aria-hidden="true"
+                    className={styles.ctaDiamantina}
+                />
+
 
                 <div className={styles.ctaContenido}>
-                    <h2 className={styles.ctaTitulo}>¡Empieza hoy la aventura de aprender!</h2>
-                    <p className={styles.ctaDesc}>Cursos divertidos, retos increíbles y mucho por descubrir.</p>
+
+                    <h2 className={styles.ctaTitulo}>
+                        ¡Empieza hoy la aventura de aprender!
+                    </h2>
+
+                    <p className={styles.ctaDesc}>
+                        Cursos divertidos, retos increíbles y mucho por descubrir.
+                    </p>
+
                     <Link
                         to={urlDashboard}
                         className={styles.btnCta}
                     >
                         {session ? 'Ir a mi panel →' : 'Registro'}
                     </Link>
+
                 </div>
+
             </section>
 
+
             {/* ══════════ FOOTER ══════════ */}
+
             <Footer />
 
         </div>
     );
 };
 
+
 LandingPage.propTypes = {
     session: PropTypes.object,
 };
 
 export default LandingPage;
+
+
