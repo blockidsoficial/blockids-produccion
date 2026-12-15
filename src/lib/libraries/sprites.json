@@ -1,6 +1,6 @@
 [
   {
-    "name": "Gatito Normal",
+    "name": "Gatito Programador",
     "tags": [
       "gatitos",
       "blockids"
@@ -34,7 +34,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Constructor",
+    "name": "Gatito Saludando",
     "tags": [
       "gatitos",
       "blockids"
@@ -68,7 +68,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Ninja",
+    "name": "Gatito Pensando",
     "tags": [
       "gatitos",
       "blockids"
@@ -102,7 +102,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Astronauta",
+    "name": "Gatito Celebrando",
     "tags": [
       "gatitos",
       "blockids"
@@ -136,7 +136,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Científico",
+    "name": "Gatito Señalando",
     "tags": [
       "gatitos",
       "blockids"
@@ -170,7 +170,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Mago",
+    "name": "Gatito Leyendo",
     "tags": [
       "gatitos",
       "blockids"
@@ -204,7 +204,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Explorador",
+    "name": "Gatito Pulgar Arriba",
     "tags": [
       "gatitos",
       "blockids"
@@ -238,7 +238,7 @@
     "rotationStyle": "all around"
   },
   {
-    "name": "Gatito Gamer",
+    "name": "Gatito Sorprendido",
     "tags": [
       "gatitos",
       "blockids"

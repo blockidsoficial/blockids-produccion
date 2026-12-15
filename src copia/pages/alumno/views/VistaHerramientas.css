@@ -1,0 +1,1416 @@
+/* =========================================================
+   BLOCKIDS - HERRAMIENTAS
+========================================================= */
+
+.toolsContainer {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ENCABEZADO
+========================================================= */
+
+.toolsHeader {
+    margin-bottom: 25px;
+}
+
+.toolsHeader h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    color: #1f2937;
+}
+
+.toolsHeader p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+/* =========================================================
+   GRID DE HERRAMIENTAS
+========================================================= */
+
+.toolsGrid {
+    display: grid;
+    grid-template-columns: repeat(
+        2,
+        minmax(280px, 1fr)
+    );
+    gap: 20px;
+}
+
+/* =========================================================
+   TARJETAS
+========================================================= */
+
+.toolCard {
+    position: relative;
+
+    min-height: 190px;
+
+    padding: 25px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 18px;
+
+    background: white;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    justify-content: flex-start;
+
+    gap: 12px;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.toolCard:not(:disabled):hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 10px 25px
+        rgba(0, 0, 0, 0.08);
+
+    border-color: #2563eb;
+}
+
+.toolCard:disabled {
+    cursor: not-allowed;
+
+    opacity: 0.65;
+}
+
+/* =========================================================
+   ICONO
+========================================================= */
+
+.toolIcon {
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 15px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 30px;
+
+    background: #f3f4f6;
+}
+
+/* =========================================================
+   TEXTO DE TARJETAS
+========================================================= */
+
+.toolCard h2 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 20px;
+}
+
+.toolCard p {
+    margin: 6px 0 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   ESTILOS POR HERRAMIENTA
+========================================================= */
+
+.documents .toolIcon {
+    background: #dbeafe;
+}
+
+.spreadsheets .toolIcon {
+    background: #dcfce7;
+}
+
+.presentations .toolIcon {
+    background: #fef3c7;
+}
+
+.designs .toolIcon {
+    background: #fce7f3;
+}
+
+/* =========================================================
+   ESTADOS
+========================================================= */
+
+.openTool {
+    margin-top: auto;
+
+    font-weight: 700;
+
+    color: #2563eb;
+
+    font-size: 14px;
+}
+
+.comingSoon {
+    margin-top: auto;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    color: #9ca3af;
+
+    background: #f3f4f6;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+}
+
+/* =========================================================
+   INFO
+========================================================= */
+
+.infoBox {
+    margin-top: 25px;
+
+    padding: 18px 20px;
+
+    border-radius: 14px;
+
+    background: #eff6ff;
+
+    border: 1px solid #dbeafe;
+
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 12px;
+
+    color: #374151;
+}
+
+.infoBox > span {
+    font-size: 22px;
+}
+
+.infoBox strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: #1e3a8a;
+}
+
+.infoBox p {
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   EDITOR
+========================================================= */
+
+.editorContainer {
+    width: 100%;
+
+    min-height: 100vh;
+
+    background: #f3f4f6;
+
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   ENCABEZADO DEL EDITOR
+========================================================= */
+
+.editorHeader {
+    position: sticky;
+
+    top: 0;
+
+    z-index: 20;
+
+    min-height: 65px;
+
+    padding: 10px 18px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    box-sizing: border-box;
+}
+
+.editorHeaderLeft {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.backButton {
+    border: none;
+
+    background: transparent;
+
+    color: #2563eb;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    padding: 8px 10px;
+
+    border-radius: 8px;
+
+    white-space: nowrap;
+}
+
+.backButton:hover {
+    background: #eff6ff;
+}
+
+.documentName {
+    border: 1px solid transparent;
+
+    outline: none;
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: #111827;
+
+    padding: 8px 10px;
+
+    border-radius: 8px;
+
+    width: 230px;
+
+    background: transparent;
+}
+
+.documentName:hover {
+    border-color: #d1d5db;
+}
+
+.documentName:focus {
+    border-color: #2563eb;
+
+    background: white;
+}
+
+/* =========================================================
+   BOTONES DEL ENCABEZADO
+========================================================= */
+
+.headerActions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.secondaryButton,
+.wordButton,
+.downloadButton {
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 9px 13px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    white-space: nowrap;
+
+    transition:
+        transform 0.15s ease,
+        opacity 0.15s ease;
+}
+
+.secondaryButton:hover,
+.wordButton:hover,
+.downloadButton:hover {
+    transform: translateY(-1px);
+
+    opacity: 0.9;
+}
+
+.secondaryButton {
+    background: #f3f4f6;
+
+    color: #374151;
+}
+
+.wordButton {
+    background: #2563eb;
+
+    color: white;
+}
+
+.downloadButton {
+    background: #16a34a;
+
+    color: white;
+}
+
+/* =========================================================
+   BARRA DE HERRAMIENTAS
+========================================================= */
+
+.toolbar {
+    position: sticky;
+
+    top: 65px;
+
+    z-index: 19;
+
+    padding: 9px 14px;
+
+    background: white;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    box-shadow:
+        0 2px 5px
+        rgba(0, 0, 0, 0.03);
+}
+
+.toolbar button {
+    min-width: 36px;
+
+    height: 34px;
+
+    padding: 5px 9px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: #374151;
+
+    cursor: pointer;
+
+    font-size: 14px;
+}
+
+.toolbar button:hover {
+    background: #f3f4f6;
+
+    border-color: #9ca3af;
+}
+
+.toolbar select {
+    height: 34px;
+
+    padding: 4px 8px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background: white;
+
+    color: #374151;
+
+    cursor: pointer;
+
+    outline: none;
+}
+
+.toolbar select:focus {
+    border-color: #2563eb;
+}
+
+.toolbarGroup {
+    display: flex;
+
+    gap: 4px;
+}
+
+.toolbarSeparator {
+    width: 1px;
+
+    height: 25px;
+
+    background: #d1d5db;
+
+    margin: 0 3px;
+}
+
+/* =========================================================
+   COLOR
+========================================================= */
+
+.colorControl {
+    width: 36px;
+
+    height: 34px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 7px;
+
+    background: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    position: relative;
+
+    cursor: pointer;
+
+    overflow: hidden;
+}
+
+.colorControl span {
+    font-weight: 800;
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+.colorControl input {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PAPEL
+========================================================= */
+
+.paperWrapper {
+    width: 100%;
+
+    padding: 35px 20px 50px;
+
+    box-sizing: border-box;
+
+    overflow-x: auto;
+}
+
+.paper {
+    width: 850px;
+
+    min-height: 1100px;
+
+    margin: 0 auto;
+
+    padding: 70px;
+
+    box-sizing: border-box;
+
+    background: white;
+
+    box-shadow:
+        0 4px 20px
+        rgba(0, 0, 0, 0.08);
+
+    color: #111827;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    outline: none;
+
+    overflow-wrap: break-word;
+}
+
+.paper:focus {
+    box-shadow:
+        0 4px 25px
+        rgba(37, 99, 235, 0.12);
+}
+
+.paper h1 {
+    font-size: 32px;
+
+    margin-top: 0;
+
+    margin-bottom: 20px;
+}
+
+.paper h2 {
+    font-size: 25px;
+
+    margin-top: 22px;
+}
+
+.paper h3 {
+    font-size: 21px;
+
+    margin-top: 18px;
+}
+
+.paper p {
+    margin: 0 0 14px;
+}
+
+.paper ul,
+.paper ol {
+    margin-top: 10px;
+
+    margin-bottom: 15px;
+
+    padding-left: 30px;
+}
+
+.paper img {
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    margin: 12px auto;
+}
+
+.paper table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    margin: 20px 0;
+}
+
+.paper td,
+.paper th {
+    border: 1px solid #999;
+
+    padding: 8px;
+
+    min-width: 60px;
+
+    vertical-align: top;
+}
+
+.paper td:focus,
+.paper th:focus {
+    outline: 2px solid #2563eb;
+}
+
+/* =========================================================
+   PIE DEL EDITOR
+========================================================= */
+
+.editorFooter {
+    width: 850px;
+
+    max-width: calc(100% - 40px);
+
+    margin: 0 auto 25px;
+
+    padding: 12px 16px;
+
+    box-sizing: border-box;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    color: #6b7280;
+
+    font-size: 13px;
+}
+
+.editorFooter button {
+    border: none;
+
+    background: transparent;
+
+    color: #dc2626;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.editorFooter button:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .toolsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .editorHeader {
+        flex-direction: column;
+
+        align-items: stretch;
+    }
+
+    .editorHeaderLeft {
+        width: 100%;
+    }
+
+    .headerActions {
+        width: 100%;
+
+        justify-content: flex-end;
+    }
+
+    .toolbar {
+        position: static;
+    }
+
+    .paper {
+        width: 100%;
+
+        min-width: 650px;
+
+        padding: 45px;
+    }
+
+    .paperWrapper {
+        overflow-x: auto;
+    }
+
+    .editorFooter {
+        width: calc(100% - 40px);
+
+        max-width: none;
+
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .toolsContainer {
+        padding: 15px;
+    }
+
+    .toolCard {
+        min-height: 170px;
+
+        padding: 20px;
+    }
+
+    .editorHeaderLeft {
+        flex-wrap: wrap;
+    }
+
+    .documentName {
+        width: 100%;
+    }
+
+    .headerActions {
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+    }
+
+    .paper {
+        min-width: 600px;
+
+        padding: 30px;
+    }
+}
+
+/* =========================================================
+   IMPRESIÓN
+========================================================= */
+
+@media print {
+
+    .editorHeader,
+    .toolbar,
+    .editorFooter {
+        display: none !important;
+    }
+
+    .editorContainer {
+        background: white;
+    }
+
+    .paperWrapper {
+        padding: 0;
+    }
+
+    .paper {
+        width: 100%;
+
+        min-height: auto;
+
+        box-shadow: none;
+
+        padding: 0;
+    }
+}
+
+/* =========================================================
+   HOJAS DE CÁLCULO - BLOCKIDS
+========================================================= */
+
+.sheetContainer {
+    width: 100%;
+    min-height: 100vh;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #f5f7fb;
+    color: #243047;
+}
+
+.sheetHeader {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.sheetHeaderTop,
+.sheetActions,
+.formatBar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sheetName {
+    flex: 1;
+    min-width: 180px;
+    max-width: 420px;
+    padding: 10px 12px;
+    border: 1px solid #d7deea;
+    border-radius: 8px;
+    background: #fff;
+    color: #243047;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sheetActions button,
+.formatBar button {
+    padding: 9px 12px;
+    border: 1px solid #d7deea;
+    border-radius: 8px;
+    background: #fff;
+    color: #25344c;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.sheetActions button:hover,
+.formatBar button:hover {
+    background: #eef4ff;
+}
+
+.sheetActions .exportButton {
+    border-color: #16834a;
+    background: #16834a;
+    color: #fff;
+    font-weight: 700;
+}
+
+.sheetActions .exportButton:hover {
+    background: #116a3b;
+}
+
+.formulaBar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: 1px solid #dbe2ed;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.cellReference {
+    min-width: 48px;
+    padding: 8px;
+    border-radius: 6px;
+    background: #eaf1ff;
+    text-align: center;
+}
+
+.fxLabel {
+    color: #68758a;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.formulaBar input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #e0e5ed;
+    border-radius: 6px;
+    outline-color: #4b78e6;
+}
+
+.formatBar {
+    padding: 10px 12px;
+    border: 1px solid #dbe2ed;
+    border-radius: 10px 10px 0 0;
+    background: #fff;
+}
+
+.formatBar label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.formatBar input[type="color"] {
+    width: 34px;
+    height: 30px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.formatBar select {
+    padding: 7px;
+    border: 1px solid #d7deea;
+    border-radius: 6px;
+    background: #fff;
+}
+
+.formatBar .activeFormat {
+    border-color: #648be7;
+    background: #dce8ff;
+}
+
+.formatBar .clearButton {
+    margin-left: auto;
+    color: #b91c1c;
+}
+
+.gridWrapper {
+    max-width: 100%;
+    max-height: 60vh;
+    overflow: auto;
+    border: 1px solid #dbe2ed;
+    border-top: 0;
+    background: #fff;
+}
+
+.spreadsheet {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: fixed;
+    font-size: 14px;
+}
+
+.spreadsheet thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-width: 115px;
+    height: 34px;
+    border-right: 1px solid #dbe2ed;
+    border-bottom: 1px solid #cbd5e3;
+    background: #eaf0f8;
+    color: #40516a;
+    font-weight: 700;
+}
+
+.spreadsheet .cornerCell {
+    left: 0;
+    z-index: 4;
+    width: 45px;
+    min-width: 45px;
+}
+
+.spreadsheet .rowNumber {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    width: 45px;
+    min-width: 45px;
+    border-right: 1px solid #dbe2ed;
+    border-bottom: 1px solid #e2e7ef;
+    background: #eaf0f8;
+    color: #52627a;
+    font-weight: 600;
+}
+
+.spreadsheet td {
+    height: 34px;
+    padding: 0;
+    border-right: 1px solid #e2e7ef;
+    border-bottom: 1px solid #e2e7ef;
+}
+
+.spreadsheet td input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 115px;
+    height: 34px;
+    padding: 6px 8px;
+    border: 0;
+    outline: none;
+    color: #25344c;
+    font: inherit;
+}
+
+.spreadsheet td input:focus {
+    position: relative;
+    z-index: 1;
+    box-shadow: inset 0 0 0 2px #3975e8;
+}
+
+.spreadsheet .selectedCell {
+    outline: 2px solid #3975e8;
+    outline-offset: -2px;
+}
+
+.sheetFooter {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    border: 1px solid #dbe2ed;
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: #fff;
+    color: #66748a;
+    font-size: 12px;
+}
+
+.helpBox {
+    margin-top: 18px;
+    padding: 16px 18px;
+    border: 1px solid #dbe6f8;
+    border-radius: 12px;
+    background: #edf4ff;
+    line-height: 1.5;
+}
+
+.helpBox strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.helpBox p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.helpBox code {
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: #fff;
+    color: #2759b7;
+}
+
+@media (max-width: 700px) {
+    .sheetContainer {
+        padding: 12px;
+    }
+
+    .sheetName {
+        font-size: 16px;
+    }
+
+    .formulaBar {
+        gap: 6px;
+        padding: 7px;
+    }
+
+    .formatBar .clearButton {
+        margin-left: 0;
+    }
+
+    .sheetFooter {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+
+
+/* =========================================================
+   PRESENTACIONES - BLOCKIDS
+========================================================= */
+.presentationContainer {
+    width: 100%;
+    min-height: 100%;
+    padding: 22px;
+    box-sizing: border-box;
+    background: #f3f6fb;
+    color: #1f2937;
+}
+
+.presentationHeader {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.presentationName {
+    flex: 1 1 220px;
+    min-width: 160px;
+    padding: 10px 12px;
+    border: 1px solid #d7deea;
+    border-radius: 9px;
+    background: #fff;
+    color: #1f2937;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.presentationSaved {
+    color: #16804a;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.presentationToolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    margin-bottom: 16px;
+    background: #fff;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+}
+
+.presentationToolbar button,
+.presentationToolbar select,
+.presentationStageNav button,
+.presentationExit {
+    border: 1px solid #d7deea;
+    border-radius: 8px;
+    background: #fff;
+    color: #26364d;
+    padding: 9px 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.presentationToolbar label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.presentationToolbar button:disabled,
+.presentationStageNav button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.presentationToolbar .presentationPrimary {
+    background: #2563eb;
+    color: white;
+    border-color: #2563eb;
+    font-weight: 700;
+}
+
+.presentationWorkspace {
+    display: grid;
+    grid-template-columns: minmax(180px, 245px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+}
+
+.presentationSidebar {
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e1e7f0;
+    border-radius: 12px;
+    max-height: 72vh;
+    overflow: auto;
+}
+
+.presentationSidebar h3 {
+    margin: 2px 0 12px;
+    font-size: 14px;
+}
+
+.presentationThumbnail {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 5px 8px;
+    width: 100%;
+    padding: 9px;
+    margin-bottom: 8px;
+    text-align: left;
+    border: 1px solid #dce3ee;
+    border-radius: 9px;
+    background: #f8fafc;
+    color: #26364d;
+    cursor: pointer;
+}
+
+.presentationThumbnailActive {
+    border: 2px solid #3975e8;
+    background: #edf4ff;
+}
+
+.presentationThumbnail span {
+    grid-row: span 2;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.presentationThumbnail strong,
+.presentationThumbnail small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.presentationThumbnail strong { font-size: 12px; }
+.presentationThumbnail small { color: #718096; font-size: 11px; }
+
+.presentationEditorArea { min-width: 0; }
+
+.presentationCanvas {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 360px;
+    padding: clamp(24px, 5vw, 72px);
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 12px 32px #182d4a20;
+    border-top: 10px solid #2563eb;
+    box-sizing: border-box;
+}
+
+.themeazul { background: linear-gradient(135deg, #ffffff 0%, #eaf2ff 100%); border-top-color: #2563eb; }
+.thememorado { background: linear-gradient(135deg, #ffffff 0%, #f3eaff 100%); border-top-color: #8b5cf6; }
+.themeverde { background: linear-gradient(135deg, #ffffff 0%, #e8f8ed 100%); border-top-color: #16a34a; }
+.themeoscuro { background: linear-gradient(135deg, #111827 0%, #29364a 100%); border-top-color: #60a5fa; color: #f8fafc; }
+
+.presentationTitleInput {
+    width: 100%;
+    padding: 4px 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(24px, 3.2vw, 42px);
+    font-weight: 800;
+}
+
+.presentationTitleInput::placeholder,
+.presentationContentInput::placeholder { color: #8995a7; opacity: .8; }
+
+.presentationContentInput {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: clamp(15px, 1.7vw, 22px);
+    line-height: 1.65;
+}
+
+.presentationCanvasNumber {
+    position: absolute;
+    right: 22px;
+    bottom: 16px;
+    opacity: .65;
+    font-size: 12px;
+}
+
+.presentationHint {
+    margin: 12px 2px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.presentationStage {
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: clamp(24px, 8vw, 120px);
+    box-sizing: border-box;
+    overflow: auto;
+}
+
+.presentationStage h1 {
+    max-width: 1100px;
+    margin: 0;
+    font-size: clamp(36px, 6vw, 76px);
+    line-height: 1.12;
+    overflow-wrap: anywhere;
+}
+
+.presentationSlideContent {
+    max-width: 1050px;
+    font-size: clamp(20px, 3vw, 34px);
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.presentationSlideNumber {
+    position: absolute;
+    right: 30px;
+    top: 25px;
+    font-size: 14px;
+    opacity: .7;
+}
+
+.presentationExit {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 1;
+}
+
+.presentationStageNav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+@media (max-width: 760px) {
+    .presentationContainer { padding: 12px; }
+    .presentationWorkspace { grid-template-columns: 1fr; }
+    .presentationSidebar { max-height: 220px; }
+    .presentationSidebar h3 { position: sticky; top: 0; background: #fff; }
+    .presentationThumbnail { display: inline-grid; width: min(220px, 75%); vertical-align: top; margin-right: 8px; }
+    .presentationCanvas { min-height: 300px; aspect-ratio: auto; }
+    .presentationToolbar button { flex: 1 1 auto; }
+    .presentationStage { padding: 65px 22px 25px; }
+}
+
+
+/* =========================================================
+   EDITOR DE DISEÑOS - LIENZO TIPO CANVA
+========================================================= */
+.designEditor { min-height: 100vh; padding: 18px; background: #f3f5f9; color: #1f2937; box-sizing: border-box; }
+.designHeader { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 12px 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+.designHeader input { flex: 1; min-width: 180px; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 9px; font-size: 17px; font-weight: 700; }
+.designHeader span { color: #15803d; font-size: 13px; }
+.designBack, .designToolbar button, .designProperties button { border: 1px solid #dbe1ea; border-radius: 9px; padding: 9px 12px; background: #fff; color: #1f2937; cursor: pointer; font-weight: 600; }
+.designToolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 14px 0; padding: 12px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+.designToolbar button:hover, .designBack:hover { background: #eff6ff; border-color: #93c5fd; }
+.designColorLabel { display: flex; align-items: center; gap: 8px; padding: 5px 10px; border: 1px solid #dbe1ea; border-radius: 9px; font-size: 13px; font-weight: 700; }
+.designColorLabel input { width: 32px; height: 28px; border: 0; background: transparent; cursor: pointer; }
+.designLayout { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 16px; align-items: start; }
+.designCanvasWrap { min-width: 0; padding: clamp(10px, 2vw, 24px); background: #e5e7eb; border-radius: 14px; overflow: auto; }
+.designCanvas { position: relative; width: 100%; max-width: 1000px; aspect-ratio: 5 / 3; min-height: 360px; margin: auto; overflow: hidden; border-radius: 5px; box-shadow: 0 8px 25px #11182725; }
+.designElement { position: absolute; box-sizing: border-box; cursor: grab; user-select: none; overflow-wrap: anywhere; }
+.designElement:active { cursor: grabbing; }
+.designElement span { display: block; width: 100%; min-height: 1em; outline: none; white-space: pre-wrap; }
+.designElementActive { outline: 2px dashed #2563eb; outline-offset: 3px; }
+.designElement img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.designRectangle { min-height: 35px; border-radius: 10px; opacity: .92; }
+.designCircle { min-height: 35px; border-radius: 50%; opacity: .92; }
+.designProperties { padding: 16px; background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; }
+.designProperties h3 { margin: 0 0 14px; font-size: 17px; }
+.designProperties label { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; color: #4b5563; font-size: 13px; font-weight: 700; }
+.designProperties input:not([type="checkbox"]):not([type="color"]), .designProperties textarea, .designProperties select { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #d1d5db; border-radius: 8px; color: #111827; background: #fff; font: inherit; }
+.designProperties textarea { min-height: 90px; resize: vertical; }
+.designProperties input[type="color"] { width: 100%; height: 36px; border: 0; background: transparent; cursor: pointer; }
+.designProperties label:has(input[type="checkbox"]) { flex-direction: row; align-items: center; }
+.designDelete { width: 100%; margin-top: 10px; color: #b91c1c !important; border-color: #fecaca !important; }
+.designSavedNote { margin-top: 18px; color: #6b7280; font-size: 12px; line-height: 1.5; }
+@media (max-width: 850px) { .designLayout { grid-template-columns: 1fr; } .designProperties { order: -1; } .designCanvas { min-height: 320px; } }
+@media (max-width: 520px) { .designEditor { padding: 8px; } .designCanvas { min-height: 280px; } .designToolbar button { flex: 1 1 auto; } .designHeader input { order: 2; flex-basis: 100%; } }

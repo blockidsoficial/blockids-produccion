@@ -1,0 +1,453 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+/* =========================================
+   BLOCKIDS - DISEÑO DE PÁGINAS LEGALES
+========================================= */
+
+:root {
+    --legal-azul: #101b55;
+    --legal-morado: #7138e8;
+    --legal-morado-claro: #a78bfa;
+    --legal-turquesa: #16b8c5;
+    --legal-texto: #263252;
+    --legal-texto-secundario: #65718d;
+    --legal-borde: #e8eafa;
+}
+
+/* Fondo general */
+
+.pagina-legal {
+    min-height: 100vh;
+    padding: 45px 22px 90px;
+    background:
+        radial-gradient(ellipse at 5% 10%, rgba(116, 72, 255, .18), transparent 32%),
+        radial-gradient(ellipse at 95% 25%, rgba(24, 184, 213, .15), transparent 30%),
+        radial-gradient(ellipse at 50% 95%, rgba(139, 92, 246, .13), transparent 35%),
+        linear-gradient(135deg, #edf0ff 0%, #f7f8ff 48%, #eafaff 100%);
+    font-family: 'Nunito Sans', sans-serif;
+    color: var(--legal-texto);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Decoraciones del fondo */
+
+.pagina-legal::before,
+.pagina-legal::after {
+    content: "";
+    position: fixed;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: .22;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.pagina-legal::before {
+    background: #7948ff;
+    top: 12%;
+    left: -170px;
+}
+
+.pagina-legal::after {
+    background: #17c9dc;
+    right: -170px;
+    bottom: 8%;
+}
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
+
+.legal-container {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 55px 55px;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 28px;
+    box-shadow:
+        0 25px 80px rgba(40, 48, 110, .13),
+        0 5px 18px rgba(40, 48, 110, .06);
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+/* Encabezado visual */
+
+.legal-container::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 340px;
+    background:
+        radial-gradient(circle at 85% 25%, rgba(116, 91, 255, .4), transparent 25%),
+        radial-gradient(circle at 55% 100%, rgba(26, 194, 219, .22), transparent 35%),
+        linear-gradient(125deg, #10194e 0%, #182778 52%, #5427bd 100%);
+    border-radius: 0 0 45px 45px;
+    z-index: -1;
+}
+
+/* =========================================
+   BOTÓN VOLVER
+========================================= */
+
+.legal-volver {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 30px;
+    margin-bottom: 55px;
+    padding: 12px 21px;
+    color: white;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.32);
+    border-radius: 30px;
+    font-size: .92rem;
+    font-weight: 800;
+    text-decoration: none;
+    backdrop-filter: blur(12px);
+    transition: all .25s ease;
+}
+
+.legal-volver:hover {
+    color: white;
+    background: var(--legal-morado);
+    transform: translateX(-5px);
+    box-shadow: 0 8px 22px rgba(0,0,0,.2);
+}
+
+/* =========================================
+   TÍTULO PRINCIPAL
+========================================= */
+
+.legal-titulo {
+    max-width: 850px;
+    margin: 0 0 17px;
+    color: #ffffff;
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2.1rem, 4vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -1.5px;
+    text-shadow: 0 4px 15px rgba(0,0,0,.18);
+}
+
+.legal-subtitulo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 45px;
+    padding: 10px 17px;
+    color: #ffffff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 25px;
+    font-size: .94rem;
+    font-weight: 700;
+}
+
+/* Separador */
+
+.legal-divider {
+    display: none;
+}
+
+/* =========================================
+   INTRODUCCIÓN
+========================================= */
+
+.legal-container > p {
+    margin: 0 0 34px;
+    padding: 25px 30px;
+    color: #26366b;
+    background: linear-gradient(120deg, #edf1ff, #f4f0ff);
+    border: 1px solid #dfe4ff;
+    border-left: 5px solid var(--legal-morado);
+    border-radius: 17px;
+    font-size: 1.04rem;
+    line-height: 1.9;
+    box-shadow: 0 7px 20px rgba(79, 70, 180, .06);
+}
+
+.legal-container > p strong {
+    color: #5427bd;
+    font-weight: 900;
+}
+
+/* =========================================
+   TARJETAS DE SECCIONES
+========================================= */
+
+.legal-container section {
+    position: relative;
+    margin: 26px 0;
+    padding: 28px 32px;
+    background: #ffffff;
+    border: 1px solid var(--legal-borde);
+    border-radius: 20px;
+    box-shadow: 0 7px 24px rgba(38, 50, 100, .065);
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        border-color .25s ease;
+}
+
+.legal-container section:hover {
+    transform: translateY(-3px);
+    border-color: #c7b7ff;
+    box-shadow: 0 14px 32px rgba(90, 65, 190, .12);
+}
+
+/* Encabezados de las secciones */
+
+.legal-container section h2 {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 0 0 21px;
+    padding-bottom: 17px;
+    color: #17245e;
+    border-bottom: 2px solid #eeeaff;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.45;
+}
+
+/* Línea decorativa */
+
+.legal-container section h2::before {
+    content: "";
+    display: block;
+    flex-shrink: 0;
+    width: 7px;
+    height: 32px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #7444ee, #19bdd0);
+}
+
+/* Subapartados */
+
+.legal-container section h3 {
+    margin: 28px 0 12px;
+    padding-left: 14px;
+    color: #6739d2;
+    border-left: 4px solid #a78bfa;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+/* =========================================
+   TEXTOS
+========================================= */
+
+.legal-container section p {
+    margin: 0 0 16px;
+    color: var(--legal-texto-secundario);
+    font-size: 1rem;
+    line-height: 1.9;
+    font-weight: 500;
+}
+
+.legal-container strong {
+    color: #27346f;
+    font-weight: 900;
+}
+
+/* =========================================
+   LISTAS
+========================================= */
+
+.legal-container ul,
+.legal-container ol {
+    margin: 18px 0 20px;
+    padding-left: 25px;
+}
+
+.legal-container li {
+    margin-bottom: 12px;
+    padding-left: 7px;
+    color: #53617e;
+    font-size: .99rem;
+    line-height: 1.8;
+}
+
+.legal-container li::marker {
+    color: #7746e8;
+    font-weight: 900;
+}
+
+/* =========================================
+   ENLACES
+========================================= */
+
+.legal-container a:not(.legal-volver) {
+    color: #6938d5;
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(105, 56, 213, .3);
+    transition: all .2s ease;
+}
+
+.legal-container a:not(.legal-volver):hover {
+    color: #13a9b9;
+    border-color: #13a9b9;
+}
+
+/* =========================================
+   DETALLES DE LAS TARJETAS
+========================================= */
+
+.legal-container section:nth-of-type(3n + 1) h2::before {
+    background: linear-gradient(180deg, #7544ef, #a78bfa);
+}
+
+.legal-container section:nth-of-type(3n + 2) h2::before {
+    background: linear-gradient(180deg, #12b981, #65d9ae);
+}
+
+.legal-container section:nth-of-type(3n) h2::before {
+    background: linear-gradient(180deg, #0ea5e9, #53c8ec);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 768px) {
+    .pagina-legal {
+        padding: 25px 15px 50px;
+    }
+
+    .legal-container {
+        padding: 0 27px 35px;
+        border-radius: 22px;
+    }
+
+    .legal-container::before {
+        height: 320px;
+    }
+
+    .legal-volver {
+        margin-top: 23px;
+        margin-bottom: 45px;
+    }
+
+    .legal-titulo {
+        font-size: 2.25rem;
+        letter-spacing: -1px;
+    }
+
+    .legal-subtitulo {
+        margin-bottom: 35px;
+    }
+
+    .legal-container > p {
+        padding: 21px;
+        font-size: .98rem;
+    }
+
+    .legal-container section {
+        padding: 23px;
+        margin: 20px 0;
+    }
+
+    .legal-container section h2 {
+        font-size: 1.13rem;
+    }
+}
+
+/* =========================================
+   RESPONSIVE - CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+    .pagina-legal {
+        padding: 12px 9px 35px;
+    }
+
+    .legal-container {
+        padding: 0 17px 25px;
+        border-radius: 18px;
+    }
+
+    .legal-container::before {
+        height: 290px;
+        border-radius: 0 0 30px 30px;
+    }
+
+    .legal-volver {
+        margin-top: 18px;
+        margin-bottom: 38px;
+        padding: 10px 15px;
+        font-size: .82rem;
+    }
+
+    .legal-titulo {
+        font-size: 1.85rem;
+        line-height: 1.25;
+    }
+
+    .legal-subtitulo {
+        margin-bottom: 32px;
+        padding: 9px 13px;
+        font-size: .82rem;
+    }
+
+    .legal-container > p {
+        padding: 17px;
+        font-size: .92rem;
+        line-height: 1.75;
+        border-radius: 13px;
+    }
+
+    .legal-container section {
+        margin: 17px 0;
+        padding: 19px 16px;
+        border-radius: 15px;
+    }
+
+    .legal-container section h2 {
+        gap: 10px;
+        font-size: 1.02rem;
+        line-height: 1.45;
+    }
+
+    .legal-container section h2::before {
+        width: 5px;
+        height: 27px;
+    }
+
+    .legal-container section h3 {
+        font-size: .98rem;
+    }
+
+    .legal-container section p,
+    .legal-container li {
+        font-size: .92rem;
+        line-height: 1.75;
+    }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    .legal-container section,
+    .legal-volver {
+        transition: none;
+    }
+
+    .legal-container section:hover,
+    .legal-volver:hover {
+        transform: none;
+    }
+}
+

@@ -1,0 +1,233 @@
+[
+    {
+        "name": "Alerta",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "f62e3bfccab9c23eee781473c94a009c",
+        "dataFormat": "",
+        "md5ext": "f62e3bfccab9c23eee781473c94a009c.wav",
+        "sampleCount": 22374,
+        "rate": 22050
+    },
+    {
+        "name": "Trompeta",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "cad2bc57729942ed9b605145fc9ea65d",
+        "dataFormat": "",
+        "md5ext": "cad2bc57729942ed9b605145fc9ea65d.wav",
+        "sampleCount": 14704,
+        "rate": 22050
+    },
+    {
+        "name": "Ladrido",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "cd8fa8390b0efdd281882533fbfcfcfb",
+        "dataFormat": "",
+        "md5ext": "cd8fa8390b0efdd281882533fbfcfcfb.wav",
+        "sampleCount": 3168,
+        "rate": 22050
+    },
+    {
+        "name": "Balon",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "1727f65b5f22d151685b8e5917456a60",
+        "dataFormat": "",
+        "md5ext": "1727f65b5f22d151685b8e5917456a60.wav",
+        "sampleCount": 8136,
+        "rate": 22050
+    },
+    {
+        "name": "Big Boing",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "00d6e72ef8bf7088233e98fbcee0ec6d",
+        "dataFormat": "",
+        "md5ext": "00d6e72ef8bf7088233e98fbcee0ec6d.wav",
+        "sampleCount": 18306,
+        "rate": 22050
+    },
+    {
+        "name": "Bolos",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "32f3af03ddfbd9cc89c8565678a26813",
+        "dataFormat": "",
+        "md5ext": "32f3af03ddfbd9cc89c8565678a26813.wav",
+        "sampleCount": 27459,
+        "rate": 22050
+    },
+    {
+        "name": "Burbujas",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "934a1a0aaf80a4c03164493e24ca0b8b",
+        "dataFormat": "",
+        "md5ext": "934a1a0aaf80a4c03164493e24ca0b8b.wav",
+        "sampleCount": 83534,
+        "rate": 48000
+    },
+    {
+        "name": "Videojuego Retro",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "881f1bf5f301a36efcce4204a44af9ab",
+        "dataFormat": "",
+        "md5ext": "881f1bf5f301a36efcce4204a44af9ab.wav",
+        "sampleCount": 163737,
+        "rate": 22050
+    },
+    {
+        "name": "Apoyo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "170e05c29d50918ae0b482c2955768c0",
+        "dataFormat": "",
+        "md5ext": "170e05c29d50918ae0b482c2955768c0.wav",
+        "sampleCount": 109836,
+        "rate": 22050
+    },
+    {
+        "name": "Tranquilo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "c4e9e84fd9244ca43986c2bdb6669ae8",
+        "dataFormat": "",
+        "md5ext": "c4e9e84fd9244ca43986c2bdb6669ae8.wav",
+        "sampleCount": 176400,
+        "rate": 22050
+    },
+    {
+        "name": "Beep Computadora",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "1da43f6d52d0615da8a250e28100a80d",
+        "dataFormat": "",
+        "md5ext": "1da43f6d52d0615da8a250e28100a80d.wav",
+        "sampleCount": 19200,
+        "rate": 11025
+    },
+    {
+        "name": "Conectar",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "9aad12085708ccd279297d4bea9c5ae0",
+        "dataFormat": "",
+        "md5ext": "9aad12085708ccd279297d4bea9c5ae0.wav",
+        "sampleCount": 23391,
+        "rate": 22050
+    },
+    {
+        "name": "Grillos",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "a2b3cac37065c109aac17ed46005445e",
+        "dataFormat": "",
+        "md5ext": "a2b3cac37065c109aac17ed46005445e.wav",
+        "sampleCount": 3673,
+        "rate": 22050
+    },
+    {
+        "name": "Golpe Platillo",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "fa2c9da1d4fd70207ab749851853cb50",
+        "dataFormat": "",
+        "md5ext": "fa2c9da1d4fd70207ab749851853cb50.wav",
+        "sampleCount": 25219,
+        "rate": 22050
+    },
+    {
+        "name": "Pato",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "af5b039e1b05e0ccb12944f648a8884e",
+        "dataFormat": "",
+        "md5ext": "af5b039e1b05e0ccb12944f648a8884e.wav",
+        "sampleCount": 5792,
+        "rate": 22050
+    },
+    {
+        "name": "GOOOL!",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "a434069c58e79d42f5d21abb1c318919",
+        "dataFormat": "",
+        "md5ext": "a434069c58e79d42f5d21abb1c318919.wav",
+        "sampleCount": 84411,
+        "rate": 22050
+    },
+    {
+        "name": "POP",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "83a9787d4cb6f3b7632b4ddfebf74367",
+        "dataFormat": "",
+        "md5ext": "83a9787d4cb6f3b7632b4ddfebf74367.wav",
+        "sampleCount": 258,
+        "rate": 11025
+    },
+    {
+        "name": "Silbato de árbitro",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "8468b9b3f11a665ee4d215afd8463b97",
+        "dataFormat": "",
+        "md5ext": "8468b9b3f11a665ee4d215afd8463b97.wav",
+        "sampleCount": 14238,
+        "rate": 22050
+    },
+    {
+        "name": "Risa",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "8b1e025f38b0635f7e34e9afcace1b5e",
+        "dataFormat": "",
+        "md5ext": "8b1e025f38b0635f7e34e9afcace1b5e.wav",
+        "sampleCount": 14662,
+        "rate": 11025
+    },
+    {
+        "name": "Teletransporte",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "7e5019890a930f3535604cf9cad63ba4",
+        "dataFormat": "",
+        "md5ext": "7e5019890a930f3535604cf9cad63ba4.wav",
+        "sampleCount": 16272,
+        "rate": 22050
+    },
+    {
+        "name": "Zoop",
+        "tags": [
+            "blockids"
+        ],
+        "assetId": "01f5372ddac43001a2db4c82d71f37bb",
+        "dataFormat": "",
+        "md5ext": "01f5372ddac43001a2db4c82d71f37bb.wav",
+        "sampleCount": 2764,
+        "rate": 11025
+    }
+]
