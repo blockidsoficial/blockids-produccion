@@ -1,5 +1,4 @@
-﻿
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import ReactDOM from 'react-dom';
 import { supabase } from '../../../config/supabaseClient';
 import styles from './VistaMisAulas.css';
@@ -73,6 +72,14 @@ const contieneLenguajeInapropiado = (texto) => {
     });
 };
 
+const PREGUNTAS_DESEMPENO = [
+    '¿Explica los temas de manera clara?',
+    '¿Resuelve las dudas de los alumnos?',
+    '¿Trata a los alumnos con respeto?',
+    '¿Realiza actividades que ayudan a aprender?',
+    '¿Motiva a los alumnos a participar y aprender?'
+];
+
 const VistaMisAulas = ({
     userId,
     misAulas = [],
@@ -91,6 +98,7 @@ const VistaMisAulas = ({
     const [aulaSeleccionada, setAulaSeleccionada] = useState(null);
     const [modalEvaluacion, setModalEvaluacion] = useState(false);
     const [calificacion, setCalificacion] = useState(0);
+    const [respuestasDesempeno, setRespuestasDesempeno] = useState({});
     const [comentario, setComentario] = useState('');
     const [evaluacionPropia, setEvaluacionPropia] = useState(null);
     const [opiniones, setOpiniones] = useState([]);
@@ -340,6 +348,7 @@ const VistaMisAulas = ({
         setAulaSeleccionada(aula);
         setModalEvaluacion(true);
         setCalificacion(0);
+        setRespuestasDesempeno({});
         setComentario('');
         setEvaluacionPropia(null);
         setOpiniones([]);
@@ -392,7 +401,7 @@ const VistaMisAulas = ({
             const { data, error: opinionesError } = await supabase
                 .from('evaluaciones_profesores')
                 .select(
-                    'id, aula_id, alumno_id, profesor_id, calificacion, comentario, fecha_creacion'
+                    'id, aula_id, alumno_id, profesor_id, calificacion, comentario, respuestas_desempeno, fecha_creacion'
                 )
                 .eq('aula_id', aula.id)
                 .order('fecha_creacion', { ascending: false });
@@ -409,7 +418,8 @@ const VistaMisAulas = ({
             if (propia) {
                 setEvaluacionPropia(propia);
                 setCalificacion(propia.calificacion);
-                setComentario(propia.comentario);
+                setRespuestasDesempeno(propia.respuestas_desempeno || {});
+                setComentario(propia.comentario || '');
             }
         } catch (err) {
             console.error('Error cargando evaluaciones:', err);
@@ -446,6 +456,15 @@ const VistaMisAulas = ({
             return;
         }
 
+        const preguntasSinCalificar = PREGUNTAS_DESEMPENO.some(
+            (_, indice) => !(Number(respuestasDesempeno[indice + 1]) >= 1 && Number(respuestasDesempeno[indice + 1]) <= 5)
+        );
+
+        if (preguntasSinCalificar) {
+            setErrorEvaluacion('Califica las cinco preguntas sobre el desempeño del profesor.');
+            return;
+        }
+
         const comentarioLimpio = comentario.trim();
 
         if (!comentarioLimpio) {
@@ -477,7 +496,8 @@ const VistaMisAulas = ({
                 alumno_id: userId,
                 profesor_id: aulaSeleccionada.profesor_id,
                 calificacion,
-                comentario: comentarioLimpio
+                comentario: comentarioLimpio,
+                respuestas_desempeno: respuestasDesempeno
             };
 
             let resultado;
@@ -487,7 +507,8 @@ const VistaMisAulas = ({
                     .from('evaluaciones_profesores')
                     .update({
                         calificacion: datos.calificacion,
-                        comentario: datos.comentario
+                        comentario: datos.comentario,
+                        respuestas_desempeno: datos.respuestas_desempeno
                     })
                     .eq('id', evaluacionPropia.id)
                     .select()
@@ -509,7 +530,7 @@ const VistaMisAulas = ({
                 await supabase
                     .from('evaluaciones_profesores')
                     .select(
-                        'id, aula_id, alumno_id, profesor_id, calificacion, comentario, fecha_creacion'
+                        'id, aula_id, alumno_id, profesor_id, calificacion, comentario, respuestas_desempeno, fecha_creacion'
                     )
                     .eq('aula_id', aulaSeleccionada.id)
                     .order('fecha_creacion', { ascending: false });
@@ -711,6 +732,57 @@ const VistaMisAulas = ({
                                                 ? 'Selecciona las estrellas'
                                                 : `${calificacion} de 5 estrellas`}
                                         </p>
+
+                                        <div className={styles.preguntasDesempeno}>
+                                            <h4 className={styles.tituloPreguntasDesempeno}>
+                                                Desempeño del profesor
+                                            </h4>
+                                            <p className={styles.descripcionPreguntasDesempeno}>
+                                                Califica cada aspecto del 1 al 5.
+                                            </p>
+
+                                            {PREGUNTAS_DESEMPENO.map((pregunta, indice) => {
+                                                const numeroPregunta = indice + 1;
+                                                const valor = Number(respuestasDesempeno[numeroPregunta] || 0);
+
+                                                return (
+                                                    <div className={styles.preguntaDesempeno} key={numeroPregunta}>
+                                                        <label className={styles.textoPreguntaDesempeno}>
+                                                            {numeroPregunta}. {pregunta}
+                                                        </label>
+                                                        <div
+                                                            className={styles.estrellasPregunta}
+                                                            role="group"
+                                                            aria-label={`Calificación de la pregunta ${numeroPregunta}`}
+                                                        >
+                                                            {[1, 2, 3, 4, 5].map((estrella) => (
+                                                                <button
+                                                                    key={estrella}
+                                                                    type="button"
+                                                                    className={estrella <= valor ? styles.estrellaActiva : styles.estrella}
+                                                                    onClick={() => {
+                                                                        setRespuestasDesempeno((actuales) => ({
+                                                                            ...actuales,
+                                                                            [numeroPregunta]: estrella
+                                                                        }));
+                                                                        setErrorEvaluacion('');
+                                                                        setExitoEvaluacion('');
+                                                                    }}
+                                                                    aria-label={`${estrella} de 5 estrellas`}
+                                                                    aria-pressed={valor === estrella}
+                                                                    disabled={guardandoEvaluacion}
+                                                                >
+                                                                    ★
+                                                                </button>
+                                                            ))}
+                                                        </div>
+                                                        <span className={styles.valorPreguntaDesempeno}>
+                                                            {valor ? `${valor} de 5` : 'Sin calificar'}
+                                                        </span>
+                                                    </div>
+                                                );
+                                            })}
+                                        </div>
 
                                         <label
                                             className={styles.evalLabel}

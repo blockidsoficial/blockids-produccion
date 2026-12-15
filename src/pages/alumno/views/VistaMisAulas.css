@@ -1033,4 +1033,85 @@
     }
 }
 
+/* ── Preguntas sobre el desempeño del profesor ───────────── */
+.preguntasDesempeno {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 8px 0 14px;
+}
+
+.tituloPreguntasDesempeno {
+    margin: 4px 0 0;
+    color: var(--color-texto-oscuro);
+    font-family: var(--font-principal);
+    font-size: .98rem;
+    font-weight: 800;
+}
+
+.descripcionPreguntasDesempeno {
+    margin: -7px 0 0;
+    color: var(--color-texto-muted);
+    font-family: var(--font-principal);
+    font-size: .8rem;
+}
+
+.preguntaDesempeno {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 11px 12px;
+    border: 1px solid var(--color-borde-suave);
+    border-radius: var(--radio-md);
+    background: var(--color-blanco);
+}
+
+.textoPreguntaDesempeno {
+    color: var(--color-texto-oscuro);
+    font-family: var(--font-principal);
+    font-size: .84rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.estrellasPregunta {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+}
+
+.estrellasPregunta .estrella,
+.estrellasPregunta .estrellaActiva {
+    font-size: 1.55rem;
+    padding: 0 1px;
+}
+
+.valorPreguntaDesempeno {
+    grid-column: 1 / -1;
+    text-align: right;
+    color: var(--color-texto-muted);
+    font-family: var(--font-principal);
+    font-size: .72rem;
+    font-weight: 700;
+}
+
+@media (max-width: 480px) {
+    .preguntaDesempeno {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .estrellasPregunta {
+        justify-content: flex-start;
+    }
+
+    .valorPreguntaDesempeno {
+        text-align: left;
+    }
+}
+
+
 
