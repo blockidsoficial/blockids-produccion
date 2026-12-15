@@ -1,4 +1,7 @@
-﻿/* ============================================================
+﻿
+
+
+/* ============================================================
    BLOCKIDS — Alumno / VistaMisAulas
    Estilos originales + evaluaciones de profesores
 ============================================================ */
@@ -66,17 +69,22 @@
 
 .aulasGrid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 400px));
+    gap: 20px;
+    align-items: start;
 }
 
 .aulaCard {
     background: var(--color-blanco);
     border-radius: var(--radio-lg);
-    padding: 20px;
-    display: flex;
+    padding: 22px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
     align-items: center;
-    gap: 14px;
+    gap: 14px 16px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     border: 1px solid var(--color-borde-suave);
     transition: box-shadow .2s, transform .2s;
@@ -88,8 +96,8 @@
 }
 
 .aulaIconWrap {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
     background: var(--color-verde-bg);
     border-radius: var(--radio-md);
     display: flex;
@@ -158,11 +166,13 @@
 /* ── Acciones de cada aula ─────────────────────────────────── */
 
 .aulaAcciones {
-    display: flex;
-    flex-direction: column;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
-    gap: 8px;
-    flex-shrink: 0;
+    gap: 10px;
 }
 
 /* ── Botón Calificar profesor ──────────────────────────────── */
@@ -767,26 +777,29 @@
 ============================================================ */
 
 @media (max-width: 640px) {
-    .aulasGrid {
+   .aulasGrid {
         grid-template-columns: 1fr;
     }
 
     .aulaCard {
-        flex-wrap: wrap;
+        grid-template-columns: 44px minmax(0, 1fr);
+        padding: 18px;
+        gap: 12px;
     }
 
     .aulaInfo {
-        flex: 1 1 calc(100% - 70px);
+        min-width: 0;
     }
 
     .aulaAcciones {
-        width: 100%;
-        flex-direction: row;
-        flex-wrap: wrap;
+        grid-template-columns: 1fr;
+        gap: 9px;
     }
 
     .aulaAcciones button {
-        flex: 1 1 auto;
+        width: 100%;
+        white-space: normal;
+        min-height: 42px;
     }
 
     .construccionCard {
@@ -884,6 +897,7 @@
 }
 
 .asistenciaAlumno {
+    grid-column: 1 / -1;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -1110,6 +1124,35 @@
 
     .valorPreguntaDesempeno {
         text-align: left;
+    }
+}
+
+
+/* ── Tarjetas de aula: distribución amplia y legible ───────── */
+.aulaNombre {
+    font-size: 1.02rem;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.aulaCodigo {
+    margin-top: 3px;
+    padding: 4px 9px;
+    letter-spacing: 1.2px;
+}
+
+.aulaAcciones .btnVerAula,
+.aulaAcciones .btnCalificar {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: .84rem;
+}
+
+@media (max-width: 640px) {
+    .aulasGrid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 

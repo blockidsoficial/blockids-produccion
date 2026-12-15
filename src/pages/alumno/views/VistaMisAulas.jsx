@@ -77,7 +77,7 @@ const PREGUNTAS_DESEMPENO = [
     '¿Resuelve las dudas de los alumnos?',
     '¿Trata a los alumnos con respeto?',
     '¿Realiza actividades que ayudan a aprender?',
-    '¿Motiva a los alumnos a participar y aprender?'
+    '¿Llega a tiempo a clases?'
 ];
 
 const VistaMisAulas = ({
