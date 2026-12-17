@@ -1,0 +1,475 @@
+.donaciones {
+    min-height: 100vh;
+    padding-top: 80px;
+    font-family: var(--font-principal);
+    color: var(--color-texto-oscuro);
+    background: var(--color-fondo-claro);
+    overflow-x: hidden;
+}
+
+.donaciones * {
+    box-sizing: border-box;
+}
+
+/* PORTADA */
+.hero {
+    min-height: 480px;
+    padding: 5rem 8%;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 3rem;
+    background:
+        radial-gradient(circle at 80% 30%, #e7d9ff 0, transparent 35%),
+        linear-gradient(120deg, #f7f5ff, #edf5ff);
+}
+
+.heroContenido {
+    max-width: 650px;
+}
+
+.etiqueta {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    color: #7843c8;
+    font-size: .8rem;
+    font-weight: 900;
+    letter-spacing: .08em;
+}
+
+.hero h1 {
+    margin: 1.2rem 0;
+    font-size: clamp(2.3rem, 5vw, 3.8rem);
+    line-height: 1.12;
+    font-weight: 900;
+    color: #303044;
+}
+
+.hero h1 span {
+    color: #8148ca;
+}
+
+.heroContenido > p {
+    max-width: 550px;
+    color: #697386;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.botonPrincipal {
+    display: inline-flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding: .95rem 2rem;
+    border-radius: 50px;
+    background: #8045c7;
+    color: white;
+    text-decoration: none;
+    font-weight: 800;
+    box-shadow: 0 8px 22px #8045c744;
+    transition: .2s;
+}
+
+.botonPrincipal:hover {
+    background: #6934ad;
+    transform: translateY(-3px);
+}
+
+.heroDecoracion {
+    min-height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.circulo {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .5rem;
+    background: white;
+    box-shadow: 0 15px 45px #7040bb25;
+    border: 9px solid #e7dcff;
+}
+
+.circulo span {
+    color: #7843c8;
+    font-weight: 900;
+    letter-spacing: .12em;
+}
+
+.circulo strong {
+    font-size: 5rem;
+}
+
+.circulo small {
+    color: #73768a;
+    font-weight: 700;
+}
+
+.corazon {
+    position: absolute;
+    top: 5%;
+    left: 15%;
+    color: #ef75a8;
+    font-size: 3rem;
+    animation: flotarDonacion 3s infinite ease-in-out;
+}
+
+.estrella {
+    position: absolute;
+    right: 12%;
+    bottom: 12%;
+    color: #f4bc25;
+    font-size: 3.5rem;
+}
+
+@keyframes flotarDonacion {
+    50% { transform: translateY(-12px) rotate(10deg); }
+}
+
+/* MOTIVO */
+.motivo {
+    padding: 5rem 1.5rem;
+    background: white;
+}
+
+.contenedor {
+    max-width: 1160px;
+    margin: auto;
+}
+
+.motivo h2 {
+    text-align: center;
+    font-size: clamp(1.7rem, 3vw, 2.5rem);
+    font-weight: 900;
+    margin: 0 0 1rem;
+}
+
+.motivo > .contenedor > p {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    color: #74788a;
+    line-height: 1.7;
+}
+
+.beneficios {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.beneficio {
+    padding: 2rem 1.5rem;
+    border: 1px solid #eee9f7;
+    border-radius: 20px;
+    background: #fbfaff;
+    box-shadow: 0 8px 24px #30204c0a;
+    transition: .2s;
+}
+
+.beneficio:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #30204c15;
+}
+
+.beneficio > span {
+    font-size: 2.5rem;
+}
+
+.beneficio h3 {
+    font-size: 1.1rem;
+    margin: 1rem 0 .5rem;
+}
+
+.beneficio p {
+    margin: 0;
+    color: #74788a;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+/* DONAR */
+.donarSection {
+    padding: 5rem 1.5rem;
+    background: #f5f2fc;
+}
+
+.donarContenedor {
+    max-width: 1080px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 3rem;
+    align-items: start;
+}
+
+.donarTexto h2 {
+    margin: .8rem 0;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 900;
+}
+
+.donarTexto > p {
+    color: #73768a;
+    line-height: 1.7;
+}
+
+.cantidades {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: .9rem;
+    margin: 2rem 0;
+}
+
+.cantidad,
+.cantidadActiva {
+    min-height: 58px;
+    border: 2px solid #e6def2;
+    border-radius: 13px;
+    background: white;
+    color: #464158;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cantidad:hover,
+.cantidadActiva {
+    border-color: #8148ca;
+    background: #eee5fc;
+    color: #7040bb;
+}
+
+.labelCantidad {
+    display: block;
+    margin-bottom: .6rem;
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.inputCantidad {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: 0 1rem;
+    height: 55px;
+    background: white;
+    border: 1px solid #ded8e9;
+    border-radius: 12px;
+}
+
+.inputCantidad span {
+    color: #7843c8;
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.inputCantidad input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #353044;
+    font-size: 1rem;
+}
+
+.resumen {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 0;
+    margin-top: 1rem;
+    border-bottom: 1px solid #ded8e9;
+}
+
+.resumen span {
+    color: #74788a;
+    font-weight: 700;
+}
+
+.resumen strong {
+    color: #7843c8;
+    font-size: 1.5rem;
+}
+
+/* TRANSFERENCIA */
+.transferencia {
+    padding: 2rem;
+    border-radius: 22px;
+    background: white;
+    box-shadow: 0 12px 35px #30204c12;
+}
+
+.transferenciaIcono {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: #eee6ff;
+    font-size: 2rem;
+}
+
+.transferencia h3 {
+    margin: 1.3rem 0 .7rem;
+    font-size: 1.35rem;
+    line-height: 1.35;
+}
+
+.transferencia > p {
+    color: #74788a;
+    font-size: .92rem;
+    line-height: 1.7;
+}
+
+.aviso {
+    display: flex;
+    gap: .8rem;
+    padding: 1.2rem;
+    margin: 1.5rem 0;
+    border-radius: 13px;
+    background: #fff8e8;
+    border: 1px solid #f4e2b5;
+}
+
+.aviso > span {
+    font-size: 1.3rem;
+}
+
+.aviso strong {
+    font-size: .9rem;
+    color: #725318;
+}
+
+.aviso p {
+    margin: .4rem 0 0;
+    color: #806c46;
+    font-size: .83rem;
+    line-height: 1.6;
+}
+
+.botonDonar {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 50px;
+    background: #b9a7d0;
+    color: white;
+    font-size: .9rem;
+    font-weight: 800;
+    cursor: not-allowed;
+}
+
+.transferencia > small {
+    display: block;
+    margin-top: 1rem;
+    color: #818496;
+    font-size: .78rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* AGRADECIMIENTO */
+.gracias {
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background: white;
+}
+
+.gracias > span {
+    font-size: 3rem;
+}
+
+.gracias h2 {
+    margin: 1rem 0;
+    color: #7843c8;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 900;
+}
+
+.gracias p {
+    max-width: 600px;
+    margin: auto;
+    color: #74788a;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE */
+@media (max-width: 850px) {
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 4rem 1.5rem;
+    }
+
+    .heroContenido {
+        margin: auto;
+    }
+
+    .heroContenido > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .heroDecoracion {
+        min-height: 260px;
+    }
+
+    .beneficios {
+        grid-template-columns: 1fr;
+    }
+
+    .donarContenedor {
+        grid-template-columns: 1fr;
+        max-width: 650px;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+
+    .circulo {
+        width: 210px;
+        height: 210px;
+    }
+
+    .circulo strong {
+        font-size: 4rem;
+    }
+
+    .donarSection {
+        padding: 3.5rem 1rem;
+    }
+
+    .transferencia {
+        padding: 1.4rem;
+    }
+
+    .cantidad,
+    .cantidadActiva {
+        font-size: .9rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .corazon,
+    .beneficio,
+    .botonPrincipal {
+        animation: none;
+        transition: none;
+    }
+}
