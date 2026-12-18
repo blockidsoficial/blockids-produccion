@@ -561,8 +561,8 @@ const LandingPage = ({ session, rolPerfil }) => {
                             </div>
 
                             <img
-                                src={xolotlDemo}
-                                alt="Gatito Blockids"
+                                src={gatoCelebrando}
+                                alt="Gato programador de BLOCKIDS"
                                 className={styles.demoGatito}
                             />
 
