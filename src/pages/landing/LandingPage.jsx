@@ -14,15 +14,15 @@ import Aliados from './Aliados.jsx';
 import gatoProgramador from '../../assets/mascota/Gatito programador con laptop y auriculares.png';
 
 //seccion 3 ¿como funciona?
-import xolotlP1 from '../../assets/xolotl/xolotl-explicando-2.svg';
-import xolotlP2 from '../../assets/xolotl/xolotl-programando.svg';
-import xolotlP3 from '../../assets/xolotl/xolotl-aprendiendo.svg';
+import gatoConstruye from '../../assets/mascota/poses/gato-programador.png';
+import gatoConecta from '../../assets/mascota/poses/gato-senalando';
+import gatoAprende from '../../assets/mascota/poses/gato-leyendo.png';
 
 //seccion 6 demo video
-import xolotlDemo from '../../assets/xolotl/xolotl-logro.svg';
+import gatoCelebrando from '../../assets/xolotl/xolotl-logro.svg';
 
 //seccion 8 conocenos - registrarse
-import xolotlCta from '../../assets/xolotl/xolotl-saludando.svg';
+import xolotlCta from '../../assets/mascota/poses/gato-celebrando.png';
 
 
 /* ── Iconos ────────────────────────────────────────────────── */
@@ -86,21 +86,21 @@ const PASOS = [
         num: '1',
         titulo: 'Construye',
         desc: 'Usa bloques digitales para crear tu idea.',
-        xolotl: xolotlP1,
+        xolotl: gatoConstruye,
         color: '#4D96FF'
     },
     {
         num: '2',
         titulo: 'Conecta',
         desc: 'Conecta los bloques con la app de Blockids.',
-        xolotl: xolotlP2,
+        xolotl: gatoConecta,
         color: '#6BCB77'
     },
     {
         num: '3',
         titulo: 'Aprende',
         desc: 'Ve cómo tu código cobra vida y aprende jugando.',
-        xolotl: xolotlP3,
+        xolotl: gatoAprende,
         color: '#FFD93D'
     },
 ];
