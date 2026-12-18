@@ -14,15 +14,15 @@ import Aliados from './Aliados.jsx';
 import gatoProgramador from '../../assets/mascota/Gatito programador con laptop y auriculares.png';
 
 //seccion 3 ¿como funciona?
-import gatoConstruye from '../../assets/mascota/poses/gato-programador.png';
-import gatoConecta from '../../assets/mascota/poses/gato-senalando';
+import gatoConstruye from '../../assets/mascota/poses/gato-programando.png';
+import gatoConecta from '../../assets/mascota/poses/gato-senalando.png';
 import gatoAprende from '../../assets/mascota/poses/gato-leyendo.png';
 
 //seccion 6 demo video
-import gatoCelebrando from '../../assets/xolotl/xolotl-logro.svg';
+import gatoCelebrando from '../../assets/mascota/gato-celebrando.png';
 
 //seccion 8 conocenos - registrarse
-import xolotlCta from '../../assets/mascota/poses/gato-celebrando.png';
+import gatosaludando from '../../assets/mascota/poses/gato-saludando.png';
 
 
 /* ── Iconos ────────────────────────────────────────────────── */
@@ -583,8 +583,8 @@ const LandingPage = ({ session, rolPerfil }) => {
             <section className={styles.ctaSection}>
 
                 <img
-                    src={xolotlCta}
-                    alt=""
+                    src={gatosaludando}
+                    alt="Gato Programador Saludando"
                     aria-hidden="true"
                     className={styles.ctaGatito}
                 />
