@@ -19,10 +19,10 @@ import gatoConecta from '../../assets/mascota/poses/gato-senalando.png';
 import gatoAprende from '../../assets/mascota/poses/gato-leyendo.png';
 
 //seccion 6 demo video
-import gatoCelebrando from '../../assets/mascota/gato-celebrando.png';
+import gatoCelebrando from '../../assets/mascota/poses/gato-celebrando.png';
 
 //seccion 8 conocenos - registrarse
-import gatosaludando from '../../assets/mascota/poses/gato-saludando.png';
+import gatoSaludando from '../../assets/mascota/poses/gato-saludando.png';
 
 
 /* ── Iconos ────────────────────────────────────────────────── */
@@ -583,7 +583,7 @@ const LandingPage = ({ session, rolPerfil }) => {
             <section className={styles.ctaSection}>
 
                 <img
-                    src={gatosaludando}
+                    src={gatoSaludando}
                     alt="Gato Programador Saludando"
                     aria-hidden="true"
                     className={styles.ctaGatito}
