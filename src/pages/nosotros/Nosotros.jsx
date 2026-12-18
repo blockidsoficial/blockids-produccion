@@ -8,10 +8,10 @@ import Footer from '../landing/Footer.jsx';
 import Aliados from '../landing/Aliados.jsx';
 
 /* ── Gatito ───────────────────────────────────────────────── */
-import xolotlN1      from '../../assets/xolotl/xolotl-explorando.svg';
-import xolotlN4     from '../../assets/xolotl/xolotl-excelente.svg';
-import xolotlN2      from '../../assets/xolotl/xolotl-levantandobloque.svg';
-import xolotlN3      from '../../assets/xolotl/xolotl-explicando-codigo.svg';
+import gatoConoce       from '../../assets/mascota/poses/gato-senalando.png';
+import gatoSeguridad    from '../../assets/mascota/poses/gato-pulgar-arriba.png';
+import gatoEntorno      from '../../assets/mascota/poses/gato-programando.png';
+import gatoGestion      from '../../assets/mascota/poses/gato-senalando.png';
 
 /* ── Iconos ────────────────────────────────────────────────── */
 import xolotlPadres from '../../assets/elementos/profe-alumno-computadora.svg';
@@ -31,7 +31,7 @@ const NIVELES = [
         titulo: 'Acceso sin complicaciones',
         edad: 'Para todos los niveles',
         desc: 'Olvídate de gestionar correos electrónicos para menores. Los maestros generan códigos de clase únicos y los alumnos acceden solo con su nombre de usuario. Privacidad total garantizada.',
-        xolotl: xolotlN4,
+        xolotl: gatoSeguridad,
         btnColor: '#6BCB77',
         btnText: 'Saber más',
         features: ['Sin correo electrónico requerido', 'Código de clase único por grupo', 'Acceso solo con nombre de usuario'],
@@ -42,7 +42,7 @@ const NIVELES = [
         titulo: 'Optimizado para Compturadoras o Laptops',
         edad: 'Para niños de primaria.',
         desc: 'Los estudiantes arrastran bloques para dar vida a sus ideas. Juegos e historias interactivas que desarrollan la lógica computacional esde el navegador de internet, no necesitan instalación.',
-        xolotl: xolotlN2,
+        xolotl: gatoEntorno,
         btnColor: '#4D96FF',
         btnText: 'Ver Editor',
         features: ['Editor de bloques visual e intuitivo', 'Proyectos animados e interactivos', 'Optimizado para computadora'],
@@ -53,7 +53,7 @@ const NIVELES = [
         titulo: 'Control del Maestro',
         edad: 'Para docentes y mentores',
         desc: 'Adiós al caos de archivos en USB. Los proyectos se entregan con un clic. El profesor califica, comenta y gestiona el progreso de todo el grupo desde un panel centralizado tipo Teams.',
-        xolotl: xolotlN3,
+        xolotl: gatoGestion,
         btnColor: '#9B5DE5',
         btnText: 'Panel Docente',
         features: ['Entrega de proyectos con un clic', 'Calificación y comentarios centralizados', 'Seguimiento de progreso por alumno'],
@@ -179,7 +179,9 @@ const Nosotros = ({ session, rolPerfil }) => {
                             </p>
                         </div>
                         <div className={styles.nosotrosHeroImagen}>
-                            <img src={xolotlN1} alt="Gatito explorando ideas de programación" />
+                            <img src={gatoConoce} alt="Gato programador de BLOCKIDS" 
+                             className={styles.nosotrosHeroGatito}
+                            />
                         </div>
                     </div>
                 </div>
